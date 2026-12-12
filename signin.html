@@ -185,7 +185,14 @@
               await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ access_key: cfg.web3formsKey, subject: 'Chewii.dev Waitlist Signup', ...payload })
+                body: JSON.stringify({
+                  access_key: cfg.web3formsKey,
+                  subject: `New Chewii.dev Early Access Reservation (${plan})`,
+                  from_name: 'Chewii.dev Waitlist',
+                  email,
+                  botcheck: false,
+                  message: `Email: ${email}\nPlan: ${plan}\nPrimary Engine: ${engine || 'Not specified'}\nSource: chewii.dev early access page`
+                })
               });
             } else {
               const resp = await fetch('/api/waitlist', {
