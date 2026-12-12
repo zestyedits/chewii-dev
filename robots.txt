@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chewii.dev/sitemap.xml

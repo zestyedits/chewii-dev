@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing | Chewii.dev</title>
+  <meta name="description" content="Free local Spider models on your own GPU, or optional Chewii Cloud for lighter laptops and cloud-exclusive Goliath." />
+  <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
+  <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-halo" aria-hidden="true"></div>
+
+  <header class="topbar-wrap" role="banner">
+    <nav class="whisper-island" aria-label="Primary navigation">
+      <a href="index.html#top" class="island-brand-link" aria-label="Chewii.dev home">
+        <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
+        <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
+      </a>
+
+      <div class="island-links">
+        <a href="index.html#features" class="island-link">Harness</a>
+        <a href="index.html#models" class="island-link">Spiders</a>
+        <a href="pricing.html" class="island-link is-current">Pricing</a>
+      </div>
+
+      <div class="island-right">
+        <a href="signin.html" class="island-link island-signin">Sign in</a>
+        <a href="index.html#waitlist" class="btn-nav-cta">Join Waitlist</a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html#features" class="mobile-link">Harness</a>
+      <a href="index.html#models" class="mobile-link">Spiders</a>
+      <a href="pricing.html" class="mobile-link">Pricing</a>
+      <a href="signin.html" class="mobile-link">Sign in</a>
+      <a href="index.html#waitlist" class="btn-primary mobile-cta-btn">Join Early Access</a>
+    </div>
+  </div>
+
+  <main class="subpage-main">
+    <!-- BAND 1: OPEN 3-SPIDER SPOTLIGHT PRICING STAGE (No Boxes, No Pills, No Boring List!) -->
+    <section class="pricing-band">
+      <div class="container">
+        <div class="pricing-header-split">
+          <div>
+            <span class="chapter-eyebrow">Pricing · Coming Soon</span>
+            <h1 class="pricing-display">Free on your GPU.<br />Fair in the cloud.</h1>
+            <p class="pricing-intro">
+              Planned launch tiers while we finish early access. Run Dart and local Weaver free forever on your own hardware, or reserve Chewii Cloud for zero-VRAM speed and Goliath.
+            </p>
+          </div>
+
+          <div class="billing-toggle" role="group" aria-label="Billing interval">
+            <button type="button" class="billing-opt is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="billing-opt" data-billing="yearly" aria-pressed="false">
+              Yearly <span class="billing-save">-20%</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Three Open Spotlighted Spider Pedestals (All 8 Legs Intact + Hover Scale & Glowing Fang Glint!) -->
+        <div class="spider-tiers-stage">
+          <!-- Tier 1: Dart / Local Indie -->
+          <article class="spider-tier spider-tier--dart" style="--stagger-delay: 0ms;">
+            <div class="tier-mascot-stage">
+              <div class="tier-spider-wrap tier-spider-wrap--dart">
+                <img src="assets/spider_dart_portrait.png" alt="Chewii Dart" class="tier-spider-img" />
+                <svg class="fang-trace-svg fang-trace--dart" viewBox="40 320 430 375" fill="none" aria-hidden="true">
+                  <path class="fang-glow" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
+                  <path class="fang-glow" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="tier-pedestal-rule" aria-hidden="true"></div>
+            <div class="tier-head-line">
+              <h2 class="tier-stage-name">Local Indie</h2>
+              <span class="tier-stage-price">$0 <small>forever</small></span>
+            </div>
+            <p class="tier-stage-copy">
+              The full Chewii Studio app, live Blender 5.2 bridge, and local <strong>Dart (9B)</strong> &amp; <strong>Weaver (35B MoE)</strong> running privately on your own GPU. Always free for indie devs.
+            </p>
+            <p class="tier-stage-meta">Unlimited local builds · Vision QA · Save Gold / Flag DPO</p>
+            <a href="index.html#waitlist" class="tier-btn tier-btn--ghost tier-stage-cta">Join Free Local Waitlist</a>
+          </article>
+
+          <!-- Tier 2: Weaver / Chewii Cloud -->
+          <article class="spider-tier spider-tier--weaver" style="--stagger-delay: 110ms;">
+            <div class="tier-mascot-stage">
+              <div class="tier-spider-wrap tier-spider-wrap--weaver">
+                <img src="assets/spider_weaver_portrait.png" alt="Chewii Weaver" class="tier-spider-img" />
+                <svg class="fang-trace-svg fang-trace--weaver" viewBox="420 260 495 455" fill="none" aria-hidden="true">
+                  <path class="fang-glow" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                  <path class="fang-glow" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="tier-pedestal-rule" aria-hidden="true"></div>
+            <div class="tier-head-line">
+              <h2 class="tier-stage-name">Chewii Cloud</h2>
+              <span class="tier-stage-price">
+                <span data-price-monthly="$19" data-price-yearly="$15">$19</span>
+                <small data-cadence-monthly="/mo" data-cadence-yearly="/mo yearly">/mo</small>
+              </span>
+            </div>
+            <p class="tier-stage-copy">
+              Same 45 MB desktop app, zero 36 GB weight downloads. Streams hosted <strong>Weaver 3.1</strong> (1M context) on any laptop while Blender 5.2 still forges locally for free.
+            </p>
+            <p class="tier-stage-meta">Zero VRAM limits · Hard monthly caps · Cancel in 2 clicks</p>
+            <a href="signin.html?plan=cloud" class="tier-btn tier-btn--emerald tier-stage-cta">Reserve Cloud Access</a>
+          </article>
+
+          <!-- Tier 3: Goliath / Studio Goliath -->
+          <article class="spider-tier spider-tier--goliath" style="--stagger-delay: 220ms;">
+            <div class="tier-mascot-stage">
+              <div class="tier-spider-wrap tier-spider-wrap--goliath">
+                <img src="assets/spider_goliath_portrait.png" alt="Chewii Goliath" class="tier-spider-img" />
+                <svg class="fang-trace-svg fang-trace--goliath" viewBox="0 0 640 499" fill="none" aria-hidden="true">
+                  <path class="fang-glow" pathLength="100" d="M 307 229 C 294 224, 279 231, 275 247 C 272 264, 283 288, 299 294 C 309 297, 314 282, 314 263 C 314 247, 312 234, 307 229 Z"/>
+                  <path class="fang-glow" pathLength="100" d="M 333 229 C 346 224, 361 231, 365 247 C 368 264, 357 288, 341 294 C 331 297, 326 282, 326 263 C 326 247, 328 234, 333 229 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 307 229 C 294 224, 279 231, 275 247 C 272 264, 283 288, 299 294 C 309 297, 314 282, 314 263 C 314 247, 312 234, 307 229 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 333 229 C 346 224, 361 231, 365 247 C 368 264, 357 288, 341 294 C 331 297, 326 282, 326 263 C 326 247, 328 234, 333 229 Z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="tier-pedestal-rule" aria-hidden="true"></div>
+            <div class="tier-head-line">
+              <h2 class="tier-stage-name">Studio Goliath</h2>
+              <span class="tier-stage-price">
+                <span data-price-monthly="$39" data-price-yearly="$31">$39</span>
+                <small data-cadence-monthly="/mo" data-cadence-yearly="/mo yearly">/mo</small>
+              </span>
+            </div>
+            <p class="tier-stage-copy">
+              Cloud-exclusive <strong>Goliath</strong> multi-pass pipeline (web moodboard, 2D floorplan, Blender build, 4-angle Vision QA auto-fix) for full worlds without a $30k rig.
+            </p>
+            <p class="tier-stage-meta">Coming soon · Multi-pass worlds · Optional $10 top-ups</p>
+            <a href="signin.html?plan=goliath" class="tier-btn tier-btn--ghost tier-stage-cta">Reserve Goliath</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: VISUAL COMPUTE-SCALE CONSCIENCE CENTERPIECE -->
+    <section class="section section--band-alt footprint-section" aria-labelledby="footprint-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="conscience-split">
+          <div class="conscience-story">
+            <span class="chapter-eyebrow">Built With Conscience</span>
+            <h2 id="footprint-heading" class="footprint-open-title">Smaller brains.<br />Fewer retries.<br />Lighter on the planet.</h2>
+            <p class="footprint-open-lead">
+              A lot of devs love what AI unlocks and still feel uneasy about its environmental toll. So do we. You should not need a sprawling datacenter cluster burning watts all night just to sculpt a lantern or fix a Godot shader.
+            </p>
+          </div>
+
+          <!-- Visual Active-Compute Scale Graphic (See the 300x Gap in 1 Second!) -->
+          <div class="scale-visual" aria-label="Compute efficiency visual comparison">
+            <div class="scale-bar-group">
+              <div class="scale-bar-head">
+                <span class="scale-bar-name scale-bar-name--chewii">Chewii Weaver (Sparse MoE)</span>
+                <span class="scale-bar-val scale-bar-val--chewii">~3B active / token</span>
+              </div>
+              <div class="scale-track">
+                <div class="scale-fill scale-fill--chewii" style="width: 4.5%;"></div>
+              </div>
+              <p class="scale-caption">Wakes up a tiny sliver of its brain per word. Dart runs compactly at 9B right on hardware you already own.</p>
+            </div>
+
+            <div class="scale-bar-group">
+              <div class="scale-bar-head">
+                <span class="scale-bar-name">Typical Frontier Cloud Giant</span>
+                <span class="scale-bar-val">~1,000B+ datacenter class</span>
+              </div>
+              <div class="scale-track">
+                <div class="scale-fill scale-fill--giant" style="width: 100%;"></div>
+              </div>
+              <p class="scale-caption">Generalist megamodels running always-on clusters and burning ten retries guessing 3D coordinates.</p>
+            </div>
+
+            <div class="scale-trio">
+              <div class="scale-mini">
+                <span class="scale-mini-num">0W idle</span>
+                <span class="scale-mini-lbl">Scale-to-zero cloud GPUs sleep when unused</span>
+              </div>
+              <div class="scale-mini">
+                <span class="scale-mini-num">Local 3D</span>
+                <span class="scale-mini-lbl">Blender 5.2 renders on your desk, not farms</span>
+              </div>
+              <div class="scale-mini">
+                <span class="scale-mini-num">Vision QA</span>
+                <span class="scale-mini-lbl">Catches floating meshes before you retry</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: QUIET SINGLE-LINE PROMISE STRIP -->
+    <section class="pricing-promises">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="quick-notes-row">
+          <div class="quick-note">
+            <span class="quick-note-title">One app for local &amp; cloud</span>
+            <p class="quick-note-body">Sign in inside Chewii Studio and switch between free local Spiders and Cloud models from one dropdown.</p>
+          </div>
+          <div class="quick-note">
+            <span class="quick-note-title">Zero surprise overage bills</span>
+            <p class="quick-note-body">Clean monthly caps, two-click cancellation, no sales calls, and no dark-pattern renewals.</p>
+          </div>
+          <div class="quick-note">
+            <span class="quick-note-title">You own everything you build</span>
+            <p class="quick-note-body">Every Blender mesh, shader, texture, and game script Chewii generates belongs 100% to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="index.html#top" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html#features">Harness</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="signin.html">Early Access</a>
+        <a href="index.html#waitlist">Waitlist</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="motion.js"></script>
+  <script>
+    (() => {
+      const burger = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (burger && menu) {
+        burger.addEventListener('click', () => {
+          const open = !menu.classList.contains('is-open');
+          menu.classList.toggle('is-open', open);
+          burger.classList.toggle('is-open', open);
+          burger.setAttribute('aria-expanded', String(open));
+          menu.setAttribute('aria-hidden', String(!open));
+        });
+      }
+
+      document.querySelectorAll('[data-billing]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-billing');
+          document.querySelectorAll('[data-billing]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          document.querySelectorAll('[data-price-monthly]').forEach((el) => {
+            el.textContent = mode === 'yearly'
+              ? el.getAttribute('data-price-yearly')
+              : el.getAttribute('data-price-monthly');
+          });
+          document.querySelectorAll('[data-cadence-monthly]').forEach((el) => {
+            el.textContent = mode === 'yearly'
+              ? el.getAttribute('data-cadence-yearly')
+              : el.getAttribute('data-cadence-monthly');
+          });
+        });
+      });
+
+      // Re-trigger crisp fang highlight trace whenever hovering a tier OR sweeping directly onto its spider
+      document.querySelectorAll('.spider-tier').forEach((tier) => {
+        const triggerFang = () => {
+          tier.classList.remove('is-fang-flashing');
+          tier.classList.add('is-fang-reset');
+          void tier.offsetWidth;
+          tier.classList.remove('is-fang-reset');
+          tier.classList.add('is-fang-flashing');
+        };
+        tier.addEventListener('mouseenter', triggerFang);
+        const stage = tier.querySelector('.tier-mascot-stage');
+        if (stage) stage.addEventListener('mouseenter', triggerFang);
+        tier.addEventListener('mouseleave', () => {
+          tier.classList.remove('is-fang-flashing');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

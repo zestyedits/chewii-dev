@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="spGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="fangGrad" x1="26" y1="36" x2="38" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <!-- Upper legs (left & right) -->
+  <path d="M18 24 C11 19 8 22 7 30" stroke="url(#spGrad)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M46 24 C53 19 56 22 57 30" stroke="url(#spGrad)" stroke-width="4.2" stroke-linecap="round"/>
+  <!-- Mid legs -->
+  <path d="M16 32 C9 30 6 35 8 44" stroke="url(#spGrad)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M48 32 C55 30 58 35 56 44" stroke="url(#spGrad)" stroke-width="4.2" stroke-linecap="round"/>
+  <!-- Front cute pedipalps -->
+  <path d="M21 40 C16 42 15 47 18 52" stroke="url(#spGrad)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M43 40 C48 42 49 47 46 52" stroke="url(#spGrad)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Head / carapace dome -->
+  <path d="M16 32 C16 19 23 13 32 13 C41 13 48 19 48 32 C48 41 42 46 32 46 C22 46 16 41 16 32 Z" fill="url(#spGrad)"/>
+  <!-- Subtle fuzzy ear-tuft / crown accent -->
+  <path d="M25 14 L22 9 M39 14 L42 9" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- 4 iconic vision eyes (2 huge center lenses + 2 cute side lenses) -->
+  <circle cx="26.5" cy="29.5" r="5.3" fill="#0A0B0E"/>
+  <circle cx="37.5" cy="29.5" r="5.3" fill="#0A0B0E"/>
+  <circle cx="19.5" cy="28" r="2.4" fill="#0A0B0E"/>
+  <circle cx="44.5" cy="28" r="2.4" fill="#0A0B0E"/>
+  <!-- Glossy puppy-dog eye highlights -->
+  <circle cx="28.1" cy="27.7" r="1.8" fill="#F4F4F5"/>
+  <circle cx="39.1" cy="27.7" r="1.8" fill="#F4F4F5"/>
+  <circle cx="24.9" cy="31.3" r="0.85" fill="#A78BFA"/>
+  <circle cx="35.9" cy="31.3" r="0.85" fill="#A78BFA"/>
+  <circle cx="20.1" cy="27.2" r="0.8" fill="#F4F4F5"/>
+  <circle cx="45.1" cy="27.2" r="0.8" fill="#F4F4F5"/>
+  <!-- Iridescent emerald-teal chelicerae (fangs) -->
+  <rect x="25.8" y="38.2" width="5.2" height="9.2" rx="2.6" fill="#0A0B0E"/>
+  <rect x="33.0" y="38.2" width="5.2" height="9.2" rx="2.6" fill="#0A0B0E"/>
+  <rect x="26.6" y="39.0" width="3.6" height="7.6" rx="1.8" fill="url(#fangGrad)"/>
+  <rect x="33.8" y="39.0" width="3.6" height="7.6" rx="1.8" fill="url(#fangGrad)"/>
+</svg>

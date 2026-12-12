@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chewii.dev | Local AI Studio &amp; Spider Models for Games &amp; 3D</title>
+  <meta name="description" content="Meet Chewii.dev. A local-first desktop AI harness and custom-trained Spider models built for game devs and 3D creators. Live Blender 5.2 forging, 360 previews, local vision QA, and zero cloud API bills. Coming soon." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chewii.dev/" />
+  <meta property="og:title" content="Chewii.dev | Local AI built for games &amp; 3D" />
+  <meta property="og:description" content="Custom-trained Spider models, live Blender 5.2 forging, and local vision QA in one desktop studio. Run free on your GPU or tap Chewii Cloud. Join the early access waitlist." />
+  <meta property="og:image" content="https://chewii.dev/assets/spider_stage_lights.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chewii.dev | Local AI built for games &amp; 3D" />
+  <meta name="twitter:description" content="Custom Spider models, live Blender 5.2 forging, and local Vision QA in one desktop studio. Early access coming soon." />
+  <link rel="canonical" href="https://chewii.dev/" />
+  <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
+  <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
+
+  <!-- Exact Chewii Studio Desktop Harness Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Single Whisper-Soft Top-Center Emerald Halo (Exact Harness Atmosphere) -->
+  <div class="ambient-halo" aria-hidden="true"></div>
+
+  <!-- Whisper Dynamic Island Top Bar -->
+  <header class="topbar-wrap" role="banner">
+    <nav class="whisper-island" aria-label="Primary navigation">
+      <a href="#top" class="island-brand-link" aria-label="Chewii.dev home">
+        <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
+        <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
+      </a>
+
+      <div class="island-links">
+        <a href="#features" class="island-link">Harness</a>
+        <a href="#models" class="island-link">Spiders</a>
+        <a href="pricing.html" class="island-link">Pricing</a>
+      </div>
+
+      <div class="island-right">
+        <a href="signin.html" class="island-link island-signin">Sign in</a>
+        <a href="#waitlist" class="btn-nav-cta">Join Waitlist</a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Minimal Mobile Menu Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="#features" class="mobile-link">Harness</a>
+      <a href="#models" class="mobile-link">Spiders</a>
+      <a href="pricing.html" class="mobile-link">Pricing</a>
+      <a href="signin.html" class="mobile-link">Sign in</a>
+      <a href="#waitlist" class="btn-primary mobile-cta-btn">Join Early Access</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- SECTION 1: HERO — 3-SPIDER SPOTLIGHT CENTERPIECE SEAMLESSLY BLENDED AT TOP OF PAGE -->
+    <section class="hero hero--lineup" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <h1 id="hero-heading" class="hero-title">
+          Meet Chewii.<br />
+          Local AI built for games &amp; 3D.
+        </h1>
+
+        <p class="hero-subtitle">
+          Run free on your own GPU or tap Chewii Cloud from any laptop. Custom Spider models, live Blender 5.2 forging, and vision QA in one desktop studio.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#waitlist" class="btn-primary">
+            <span>Join Early Access</span>
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.25V11.75M8 11.75L4.75 8.5M8 11.75L11.25 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#features" class="btn-secondary">
+            <span>Explore the harness</span>
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Seamless Transparent-Blended 3-Spider Spotlight Centerpiece (Shared Stationary Stage Lights + Independent Spider Hover Scale & Fang Trace!) -->
+        <div class="spider-stage spider-stage--hero" id="spiderStage" data-active="weaver">
+          <div class="spider-frame">
+            <img
+              src="assets/spider_stage_lights.png"
+              alt=""
+              aria-hidden="true"
+              class="spider-shared-lights"
+            />
+            <div class="spider-unit spider-unit--dart">
+              <img
+                src="assets/spider_lineup_spiders.png"
+                alt="Chewii Dart, small agile jumping spider under sky-blue spotlight"
+                class="spider-stage-img"
+              />
+              <svg class="fang-trace-svg fang-trace--dart" viewBox="0 0 1344 756" fill="none" aria-hidden="true">
+                <path class="fang-glow" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
+                <path class="fang-glow" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
+                <path class="fang-core" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
+                <path class="fang-core" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
+              </svg>
+            </div>
+
+            <div class="spider-unit spider-unit--weaver">
+              <img
+                src="assets/spider_lineup_spiders.png"
+                alt="Chewii Weaver, flagship emerald-fanged jumping spider under emerald spotlight"
+                class="spider-stage-img"
+              />
+              <svg class="fang-trace-svg fang-trace--weaver" viewBox="0 0 1344 756" fill="none" aria-hidden="true">
+                <path class="fang-glow" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                <path class="fang-glow" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+                <path class="fang-core" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                <path class="fang-core" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+              </svg>
+            </div>
+
+            <div class="spider-unit spider-unit--goliath">
+              <img
+                src="assets/spider_lineup_spiders.png"
+                alt="Chewii Goliath, towering amber-lit boss spider silhouette"
+                class="spider-stage-img"
+              />
+              <svg class="fang-trace-svg fang-trace--goliath" viewBox="0 0 1344 756" fill="none" aria-hidden="true">
+                <path class="fang-glow" pathLength="100" d="M 1034 404 C 1022 395, 1007 401, 1003 418 C 999 438, 1009 464, 1026 471 C 1036 474, 1040 460, 1040 441 C 1040 424, 1039 411, 1034 404 Z"/>
+                <path class="fang-glow" pathLength="100" d="M 1055 404 C 1067 395, 1082 401, 1086 418 C 1090 438, 1080 464, 1063 471 C 1053 474, 1049 460, 1049 441 C 1049 424, 1050 411, 1055 404 Z"/>
+                <path class="fang-core" pathLength="100" d="M 1034 404 C 1022 395, 1007 401, 1003 418 C 999 438, 1009 464, 1026 471 C 1036 474, 1040 460, 1040 441 C 1040 424, 1039 411, 1034 404 Z"/>
+                <path class="fang-core" pathLength="100" d="M 1055 404 C 1067 395, 1082 401, 1086 418 C 1090 438, 1080 464, 1063 471 C 1053 474, 1049 460, 1049 441 C 1049 424, 1050 411, 1055 404 Z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="spider-stage-hotspots" aria-label="Hover or click a Spider in the lineup">
+            <button type="button" class="stage-zone" data-spider-pick="dart" aria-label="Select Chewii Dart"></button>
+            <button type="button" class="stage-zone is-active" data-spider-pick="weaver" aria-label="Select Chewii Weaver"></button>
+            <button type="button" class="stage-zone" data-spider-pick="goliath" aria-label="Select Chewii Goliath"></button>
+          </div>
+        </div>
+
+        <!-- Subtle Borderless Lineup Caption Strip Directly Beneath Each Spider -->
+        <div class="hero-lineup-labels" role="tablist" aria-label="Chewii Spider tiers">
+          <button type="button" class="lineup-label" data-spider-pick="dart">
+            <span class="lineup-label-name">Dart</span>
+            <span class="lineup-label-sub">9B · Free local daily driver</span>
+          </button>
+          <button type="button" class="lineup-label is-active" data-spider-pick="weaver">
+            <span class="lineup-label-name">Weaver</span>
+            <span class="lineup-label-sub">35B MoE · Local or Cloud flagship</span>
+          </button>
+          <button type="button" class="lineup-label" data-spider-pick="goliath">
+            <span class="lineup-label-name">Goliath</span>
+            <span class="lineup-label-sub">Cloud powerhouse · Coming soon</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 01: THE CHEWII STUDIO HARNESS (Recessed Tonal Band) -->
+    <section id="features" class="section section--band-alt" aria-labelledby="features-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="chapter-eyebrow">01 · Studio Harness</span>
+            <h2 id="features-heading" class="section-title">A real dev harness. Not a chat wrapper.</h2>
+            <p class="section-lead">Anyone can slap a text box on a local model and call it an app. Chewii Studio wires live Blender 5.2 forging, real photo moodboards, multi-angle Vision QA, and one-click model training into one desktop workshop.</p>
+          </div>
+
+          <!-- Interactive Chewii Mascot Companion -->
+          <div class="mascot-inline" style="margin-top: 0;">
+            <button type="button" class="mascot-btn mascot-btn--compact" id="mascotBtn" aria-label="Say hi to Chewii the spider">
+              <img
+                src="assets/spider_idle.png"
+                alt="Chewii, a cute fuzzy jumping spider with emerald iridescent fangs"
+                class="mascot-sprite mascot-sprite--sm"
+                id="mascotSprite"
+                width="64"
+                height="64"
+              />
+              <span class="mascot-shadow mascot-shadow--sm" aria-hidden="true"></span>
+            </button>
+            <p class="speech-whisper" id="mascotSpeech" aria-live="polite">Ready to build something that actually touches the floor?</p>
+          </div>
+        </div>
+
+        <div class="highlights-grid highlights-grid--six">
+          <article class="highlight-card highlight-card--web-tr reveal">
+            <svg class="card-web card-web--tr" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-4.5 50.3"/>
+                <path d="M160 0 L20.8 101.1"/>
+                <path d="M160 0 L61.3 140.9"/>
+                <path d="M160 0 L112.6 165.3"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M132.0 0.0 Q135.9 3.6 133.2 8.2 Q138.2 10.9 137.3 16.5 Q142.9 17.4 143.9 22.9 Q149.5 22.0 152.3 26.9 Q156.6 24.1 160.0 28.0"/>
+                <path d="M104.0 0.0 Q111.8 7.2 106.4 16.4 Q116.4 21.7 114.7 32.9 Q125.9 34.7 127.9 45.9 Q139.0 44.0 144.6 53.8 Q153.2 48.2 160.0 56.0"/>
+                <path d="M72.0 0.0 Q84.3 11.3 75.8 25.7 Q91.5 34.2 88.8 51.7 Q106.3 54.6 109.5 72.1 Q127.0 69.1 135.7 84.6 Q149.3 75.8 160.0 88.0"/>
+                <path d="M36.0 0.0 Q53.3 15.9 41.4 36.3 Q63.5 48.1 59.7 72.9 Q84.4 76.9 88.9 101.6 Q113.6 97.4 125.8 119.2 Q145.0 106.8 160.0 124.0"/>
+                <path d="M6.0 0.0 Q27.5 19.8 12.7 45.0 Q40.1 59.8 35.4 90.5 Q66.1 95.6 71.7 126.1 Q102.3 120.9 117.6 148.0 Q141.4 132.7 160.0 154.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="114.7" cy="32.9" r="1.35"/><circle cx="109.5" cy="72.1" r="1.4"/><circle cx="41.4" cy="36.3" r="1.2"/></g>
+            </svg>
+            <div class="highlight-head">
+              <span class="highlight-num">01</span>
+              <span class="highlight-silk-rule" aria-hidden="true"></span>
+            </div>
+            <h3 class="highlight-title">Live Blender 5.2 Forge + 360° Turntable</h3>
+            <p class="highlight-body">
+              Describe a room, prop, or road in plain English. Chewii drives headless Blender 5.2 behind the scenes, grounds multi-part PBR meshes cleanly on <code>Z=0</code>, and hands you a rotatable 360° turntable (<code>Lit · Clay · Wire · 1.8m Scale</code>) right inside your workspace.
+            </p>
+          </article>
+
+          <article class="highlight-card highlight-card--web-br reveal">
+            <svg class="card-web card-web--br" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L13.4 53.4"/>
+                <path d="M160 0 L42.3 102.3"/>
+                <path d="M160 0 L89.2 139.0"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
+                <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0"/>
+                <path d="M60.0 0.0 Q74.3 15.1 66.0 34.2 Q85.0 44.2 84.5 65.6 Q106.4 68.6 114.6 89.1 Q139.7 84.6 160.0 100.0"/>
+                <path d="M22.0 0.0 Q41.8 20.8 30.3 47.2 Q56.6 60.9 55.9 90.5 Q86.1 94.6 97.3 123.0 Q132.0 116.7 160.0 138.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="111.7" cy="42.0" r="1.4"/><circle cx="114.6" cy="89.1" r="1.3"/></g>
+            </svg>
+            <div class="highlight-head">
+              <span class="highlight-num">02</span>
+              <span class="highlight-silk-rule" aria-hidden="true"></span>
+            </div>
+            <h3 class="highlight-title">Real Photo Moodboards Before Modeling</h3>
+            <p class="highlight-body">
+              Stop letting AI hallucinate a courthouse lobby or retro diner from blurry memory. Toggle <code>Web + 3D</code> and Chewii pulls real photographic references first, studies them with its own vision eyes, and models with real architectural proportions and detail.
+            </p>
+          </article>
+
+          <article class="highlight-card highlight-card--web-tr reveal">
+            <svg class="card-web card-web--tr" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-2.3 43.5"/>
+                <path d="M160 0 L19.1 91.5"/>
+                <path d="M160 0 L56.6 132.4"/>
+                <path d="M160 0 L108.1 159.8"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M134.0 0.0 Q137.6 3.0 134.9 6.7 Q139.3 9.2 138.2 14.2 Q143.3 15.3 144.0 20.5 Q149.4 20.0 152.0 24.7 Q156.5 22.3 160.0 26.0"/>
+                <path d="M108.0 0.0 Q115.1 5.9 109.8 13.5 Q118.7 18.4 116.4 28.3 Q126.6 30.6 128.0 41.0 Q138.8 39.9 143.9 49.5 Q152.9 44.7 160.0 52.0"/>
+                <path d="M78.0 0.0 Q89.3 9.3 80.8 21.2 Q94.8 29.0 91.2 44.7 Q107.4 48.2 109.5 64.6 Q126.5 63.0 134.7 78.0 Q148.8 70.5 160.0 82.0"/>
+                <path d="M42.0 0.0 Q58.2 13.4 46.0 30.5 Q66.2 41.8 61.0 64.3 Q84.3 69.4 87.4 93.0 Q111.8 90.6 123.5 112.2 Q143.9 101.4 160.0 118.0"/>
+                <path d="M10.0 0.0 Q30.6 17.0 15.1 38.8 Q40.8 53.1 34.2 81.7 Q63.8 88.2 67.7 118.2 Q98.7 115.2 113.6 142.7 Q139.6 128.9 160.0 150.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="128.0" cy="41.0" r="1.35"/><circle cx="91.2" cy="44.7" r="1.4"/></g>
+            </svg>
+            <div class="highlight-head">
+              <span class="highlight-num">03</span>
+              <span class="highlight-silk-rule" aria-hidden="true"></span>
+            </div>
+            <h3 class="highlight-title">Self-Inspecting Vision QA &amp; Surgical Edits</h3>
+            <p class="highlight-body">
+              Before you ever see a render, Chewii inspects multiple camera angles for floating props, clipped geometry, and dark display cases. Need to tweak just one lantern? It surgically edits that single mesh instead of regenerating your entire scene.
+            </p>
+          </article>
+
+          <article class="highlight-card highlight-card--web-br reveal">
+            <svg class="card-web card-web--br" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-4.5 50.3"/>
+                <path d="M160 0 L20.8 101.1"/>
+                <path d="M160 0 L61.3 140.9"/>
+                <path d="M160 0 L112.6 165.3"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M132.0 0.0 Q135.9 3.6 133.2 8.2 Q138.2 10.9 137.3 16.5 Q142.9 17.4 143.9 22.9 Q149.5 22.0 152.3 26.9 Q156.6 24.1 160.0 28.0"/>
+                <path d="M104.0 0.0 Q111.8 7.2 106.4 16.4 Q116.4 21.7 114.7 32.9 Q125.9 34.7 127.9 45.9 Q139.0 44.0 144.6 53.8 Q153.2 48.2 160.0 56.0"/>
+                <path d="M72.0 0.0 Q84.3 11.3 75.8 25.7 Q91.5 34.2 88.8 51.7 Q106.3 54.6 109.5 72.1 Q127.0 69.1 135.7 84.6 Q149.3 75.8 160.0 88.0"/>
+                <path d="M36.0 0.0 Q53.3 15.9 41.4 36.3 Q63.5 48.1 59.7 72.9 Q84.4 76.9 88.9 101.6 Q113.6 97.4 125.8 119.2 Q145.0 106.8 160.0 124.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="114.7" cy="32.9" r="1.35"/><circle cx="109.5" cy="72.1" r="1.35"/></g>
+            </svg>
+            <div class="highlight-head">
+              <span class="highlight-num">04</span>
+              <span class="highlight-silk-rule" aria-hidden="true"></span>
+            </div>
+            <h3 class="highlight-title">Click-a-Vibe Visual Clarifier</h3>
+            <p class="highlight-body">
+              Zero desire to memorize polycount math or write 4-paragraph prompt essays? Before big builds, Chewii pops up visual reference cards so you click your exact aesthetic, detail tier, and modular layout in two seconds.
+            </p>
+          </article>
+
+          <article class="highlight-card highlight-card--web-tr reveal">
+            <svg class="card-web card-web--tr" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L13.4 53.4"/>
+                <path d="M160 0 L42.3 102.3"/>
+                <path d="M160 0 L89.2 139.0"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
+                <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0"/>
+                <path d="M60.0 0.0 Q74.3 15.1 66.0 34.2 Q85.0 44.2 84.5 65.6 Q106.4 68.6 114.6 89.1 Q139.7 84.6 160.0 100.0"/>
+                <path d="M22.0 0.0 Q41.8 20.8 30.3 47.2 Q56.6 60.9 55.9 90.5 Q86.1 94.6 97.3 123.0 Q132.0 116.7 160.0 138.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="99.9" cy="21.9" r="1.3"/><circle cx="114.6" cy="89.1" r="1.4"/></g>
+            </svg>
+            <div class="highlight-head">
+              <span class="highlight-num">05</span>
+              <span class="highlight-silk-rule" aria-hidden="true"></span>
+            </div>
+            <h3 class="highlight-title">Blender + Native Engine Smarts</h3>
+            <p class="highlight-body">
+              Not everything belongs in Blender. Built for Godot 4.7+, Unreal 5.5, Roblox, Unity 6, and Three.js, Chewii knows when to forge hero PBR props in Blender and when to ship native engine terrain, shaders, and gameplay systems instead.
+            </p>
+          </article>
+
+          <article class="highlight-card highlight-card--web-br reveal">
+            <svg class="card-web card-web--br" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-2.3 43.5"/>
+                <path d="M160 0 L19.1 91.5"/>
+                <path d="M160 0 L56.6 132.4"/>
+                <path d="M160 0 L108.1 159.8"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M134.0 0.0 Q137.6 3.0 134.9 6.7 Q139.3 9.2 138.2 14.2 Q143.3 15.3 144.0 20.5 Q149.4 20.0 152.0 24.7 Q156.5 22.3 160.0 26.0"/>
+                <path d="M108.0 0.0 Q115.1 5.9 109.8 13.5 Q118.7 18.4 116.4 28.3 Q126.6 30.6 128.0 41.0 Q138.8 39.9 143.9 49.5 Q152.9 44.7 160.0 52.0"/>
+                <path d="M78.0 0.0 Q89.3 9.3 80.8 21.2 Q94.8 29.0 91.2 44.7 Q107.4 48.2 109.5 64.6 Q126.5 63.0 134.7 78.0 Q148.8 70.5 160.0 82.0"/>
+                <path d="M42.0 0.0 Q58.2 13.4 46.0 30.5 Q66.2 41.8 61.0 64.3 Q84.3 69.4 87.4 93.0 Q111.8 90.6 123.5 112.2 Q143.9 101.4 160.0 118.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="128.0" cy="41.0" r="1.35"/><circle cx="91.2" cy="44.7" r="1.4"/></g>
+            </svg>
+            <div class="highlight-head">
+              <span class="highlight-num">06</span>
+              <span class="highlight-silk-rule" aria-hidden="true"></span>
+            </div>
+            <h3 class="highlight-title">Train Your Own Studio Brain</h3>
+            <p class="highlight-body">
+              Every asset and script comes with one-click <code>Save Gold</code> and <code>Flag DPO</code> buttons underneath. Keep what nails your art style, flag what misses, and Chewii quietly builds a clean training dataset for your studio (plus hooks straight into local ComfyUI).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02: PICK YOUR SPIDER & EARLY ACCESS WAITLIST (Obsidian Finale Band) -->
+    <section id="models" class="section section--band-finale section--download" aria-labelledby="download-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="chapter-eyebrow">02 · Early Access Coming Soon</span>
+          <h2 id="download-heading" class="section-title">Pick your Spider. Reserve your spot.</h2>
+          <p class="section-lead">Public builds are cooking right now. Pick the setup you want at launch, preview the upcoming manifest, and drop your email so we ping you the second Chewii opens up.</p>
+        </div>
+
+        <!-- 3-Column Clean Spider Selector -->
+        <div class="spider-grid reveal" role="radiogroup" aria-label="Choose a Chewii Spider model">
+          <button type="button" class="spider-card spider-card--dart" role="radio" aria-checked="false" data-spider="dart">
+            <svg class="card-web card-web--br card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L18.1 54.5"/>
+                <path d="M160 0 L48.8 103.7"/>
+                <path d="M160 0 L98.2 138.9"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M130.0 0.0 Q134.3 4.8 132.0 10.8 Q137.9 13.8 138.1 20.5 Q144.8 21.2 147.8 27.4 Q154.6 25.5 160.0 30.0"/>
+                <path d="M98.0 0.0 Q107.0 9.8 102.1 22.2 Q114.3 28.6 114.7 42.3 Q128.7 43.9 134.8 56.6 Q148.8 52.8 160.0 62.0"/>
+                <path d="M62.0 0.0 Q76.2 15.5 68.5 35.1 Q87.7 45.2 88.3 66.8 Q110.5 69.4 120.1 89.5 Q142.3 83.4 160.0 98.0"/>
+                <path d="M26.0 0.0 Q45.4 21.2 34.9 48.0 Q61.1 61.8 62.0 91.4 Q92.3 94.9 105.5 122.4 Q135.8 114.0 160.0 134.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="114.7" cy="42.3" r="1.35"/><circle cx="120.1" cy="89.5" r="1.2"/></g>
+            </svg>
+            <div class="spider-card-top">
+              <h3 class="spider-name">Chewii Dart</h3>
+              <span class="spider-spec-label">Free · Local GPU</span>
+            </div>
+            <div class="spider-card-body">
+              <p class="spider-desc">Fast 9B daily driver for shader fixes, snappy scripts, and rapid iteration. Always free locally for the indie dev community.</p>
+            </div>
+            <div class="spider-meta">
+              <span>12–16 GB VRAM · Q8_0</span>
+              <span class="spider-check">Select</span>
+            </div>
+          </button>
+
+          <button type="button" class="spider-card spider-card--weaver is-selected" role="radio" aria-checked="true" data-spider="weaver">
+            <svg class="card-web card-web--br card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L13.4 53.4"/>
+                <path d="M160 0 L42.3 102.3"/>
+                <path d="M160 0 L89.2 139.0"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
+                <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0"/>
+                <path d="M60.0 0.0 Q74.3 15.1 66.0 34.2 Q85.0 44.2 84.5 65.6 Q106.4 68.6 114.6 89.1 Q139.7 84.6 160.0 100.0"/>
+                <path d="M22.0 0.0 Q41.8 20.8 30.3 47.2 Q56.6 60.9 55.9 90.5 Q86.1 94.6 97.3 123.0 Q132.0 116.7 160.0 138.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="111.7" cy="42.0" r="1.4"/><circle cx="114.6" cy="89.1" r="1.25"/></g>
+            </svg>
+            <div class="spider-card-top">
+              <h3 class="spider-name">Chewii Weaver</h3>
+              <span class="spider-spec-label">Local Free · Cloud Pro</span>
+            </div>
+            <div class="spider-card-body">
+              <p class="spider-desc">Flagship 35B MoE for full 3D rooms, game architecture, and sharp Vision QA. Run free on your own rig or stream via Chewii Cloud from any laptop.</p>
+            </div>
+            <div class="spider-meta">
+              <span>Local GGUF or Cloud</span>
+              <span class="spider-check">Selected</span>
+            </div>
+          </button>
+
+          <button type="button" class="spider-card spider-card--goliath spider-card--soon" role="radio" aria-checked="false" data-spider="goliath">
+            <svg class="card-web card-web--br card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L18.1 54.5"/>
+                <path d="M160 0 L48.8 103.7"/>
+                <path d="M160 0 L98.2 138.9"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M130.0 0.0 Q134.3 4.8 132.0 10.8 Q137.9 13.8 138.1 20.5 Q144.8 21.2 147.8 27.4 Q154.6 25.5 160.0 30.0"/>
+                <path d="M98.0 0.0 Q107.0 9.8 102.1 22.2 Q114.3 28.6 114.7 42.3 Q128.7 43.9 134.8 56.6 Q148.8 52.8 160.0 62.0"/>
+                <path d="M62.0 0.0 Q76.2 15.5 68.5 35.1 Q87.7 45.2 88.3 66.8 Q110.5 69.4 120.1 89.5 Q142.3 83.4 160.0 98.0"/>
+                <path d="M26.0 0.0 Q45.4 21.2 34.9 48.0 Q61.1 61.8 62.0 91.4 Q92.3 94.9 105.5 122.4 Q135.8 114.0 160.0 134.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="120.1" cy="89.5" r="1.4"/></g>
+            </svg>
+            <div class="spider-card-top">
+              <h3 class="spider-name">Chewii Goliath</h3>
+              <span class="spider-spec-label spider-spec-label--soon">Cloud · Coming soon</span>
+            </div>
+            <div class="spider-card-body">
+              <p class="spider-desc">Massive multi-pass frontier brain hosted on Chewii Cloud so you can build full worlds without owning a $30k workstation.</p>
+            </div>
+            <div class="spider-meta">
+              <span>Chewii Cloud Pro</span>
+              <span class="spider-check">View Spec</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Clean Unified Early-Access Waitlist & Release Preview Console -->
+        <div class="download-panel reveal" id="waitlist">
+          <div class="download-panel-top">
+            <div class="package-line-tabs" role="tablist" aria-label="Upcoming release package">
+              <button type="button" class="pkg-line-tab is-active" role="tab" aria-selected="true" data-pkg="bundle">
+                Local Free
+              </button>
+              <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="cloud">
+                Chewii Cloud
+              </button>
+              <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="harness">
+                Harness Only
+              </button>
+              <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="models">
+                GGUF Weights
+              </button>
+            </div>
+            <span class="dl-chewii-quip" id="dlQuip">Flagship 3D brain. Your GPU is gonna love this.</span>
+          </div>
+
+          <div class="download-panel-body">
+            <div class="download-info">
+              <h3 class="download-summary-title" id="dlTitle">Chewii Studio + Chewii Weaver (Coming Soon)</h3>
+              <p class="download-summary-desc" id="dlDesc">
+                Free local desktop app, pre-wired Blender 5.2 bridge, Weaver 35B MoE weights, and matching local vision encoder (<code>mmproj</code>).
+              </p>
+
+              <!-- Friendly Harness-Only Callout (Visible only when Harness Only is selected) -->
+              <div class="harness-note" id="harnessNote" hidden>
+                <p>
+                  <strong>Fair warning:</strong> Chewii Studio is tuned exclusively for Chewii Spider models right now (other-agent support is coming later, let us be special for five minutes). Open it without weights and Chewii will wave you right back to <code>chewii.dev/#models</code>.
+                </p>
+                <button type="button" class="inline-link-btn" id="openFirstLaunchBtn">
+                  <span>Preview first-launch screen</span>
+                  <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="download-cta-col waitlist-cta-col">
+              <form class="waitlist-inline-form" id="waitlistForm" novalidate>
+                <label class="sr-only" for="waitlistEmail">Email address for Chewii early access</label>
+                <input
+                  type="email"
+                  id="waitlistEmail"
+                  class="waitlist-input"
+                  placeholder="you@studio.dev"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="btn-primary waitlist-submit-btn" id="waitlistSubmitBtn">
+                  <span id="dlBtnLabel">Join Early Access</span>
+                </button>
+              </form>
+              <div class="waitlist-status" id="waitlistStatus" hidden></div>
+              <div class="waitlist-meta-row">
+                <span class="download-meta-line" id="dlMetaLine">Coming soon · Windows 10/11 · ~20.9 GB</span>
+                <button type="button" class="waitlist-manifest-link" id="openDownloadModalBtn">Release specs ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Airy Borderless Companion Engine Strip & 3 Breezy PC Reality Notes (Zero Heavy Boxes!) -->
+        <div class="studio-footnotes reveal" aria-label="Companion tools and quick hardware notes">
+          <div class="engine-strip">
+            <span class="engine-strip-label">Pairs with</span>
+            <div class="engine-strip-links">
+              <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
+                Blender 5.2 LTS <span class="engine-tag">needed for 3D ↗</span>
+              </a>
+              <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.7+ ↗</a>
+              <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal 5.5 ↗</a>
+              <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity 6 ↗</a>
+              <a href="https://create.roblox.com/" target="_blank" rel="noopener noreferrer" class="engine-link">Roblox Studio ↗</a>
+            </div>
+          </div>
+
+          <div class="quick-notes-row">
+            <div class="quick-note">
+              <span class="quick-note-title">Zero VRAM tug-of-war</span>
+              <p class="quick-note-body">Blender runs headlessly for a few seconds to forge your mesh, then closes right away so it never fights the model for GPU memory.</p>
+            </div>
+            <div class="quick-note">
+              <span class="quick-note-title">Lighter laptop?</span>
+              <p class="quick-note-body">Start with <strong>Dart</strong> free locally, or toggle <strong>Chewii Cloud</strong> inside the same desktop app for zero-VRAM Weaver &amp; Goliath.</p>
+            </div>
+            <div class="quick-note">
+              <span class="quick-note-title">No Blender needed for code</span>
+              <p class="quick-note-body">Skip 3D anytime. Game architecture, shaders, engine scripts, and Vision screenshot critiques all work out of the box.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Grounded Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="#top" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="#features">Harness</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="signin.html">Early Access</a>
+        <a href="#waitlist">Waitlist</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- HONEST RELEASE PREVIEW / DOWNLOAD MANIFEST MODAL -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <span class="modal-pill" id="modalPill">Release Preview</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">
+          <svg class="ico" viewBox="0 0 16 16" fill="none">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <h3 class="modal-title" id="modalTitle">Chewii Studio + Chewii Weaver</h3>
+      <p class="modal-desc" id="modalDesc">
+        Public download mirrors are being staged right now. Here is the exact file manifest and hardware checklist for this release.
+      </p>
+
+      <div class="manifest-list" id="modalManifest"></div>
+
+      <div class="modal-hw-row" id="modalHw"></div>
+
+      <div class="modal-harness-inline" id="modalHarnessInline" hidden>
+        <p>Installing Harness Only? See the guided screen Chewii Studio shows if no Spider weights are found yet.</p>
+        <button type="button" class="inline-link-btn" id="switchToFirstLaunchBtn">
+          <span>Preview first-launch redirect</span>
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary btn-sm" id="copyManifestBtn">Copy manifest</button>
+        <button type="button" class="btn-primary btn-sm" data-close-modal>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE HARNESS-ONLY FIRST-LAUNCH REDIRECT PREVIEW MODAL -->
+  <div class="modal-backdrop" id="firstLaunchModal" role="dialog" aria-modal="true" aria-labelledby="flTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog--compact">
+      <div class="modal-top">
+        <span class="modal-pill">Chewii Studio · First Launch Preview</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">
+          <svg class="ico" viewBox="0 0 16 16" fill="none">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="fl-window">
+        <div class="fl-mascot-wrap">
+          <img src="assets/spider_wave.png" alt="Chewii spider waving" width="76" height="76" />
+        </div>
+        <h3 class="fl-title" id="flTitle">Your studio is ready. Just missing its spider.</h3>
+        <p class="fl-body">
+          Chewii Studio installed cleanly! Right now it is crafted exclusively for Chewii models (multi-agent support is on the roadmap), so grab <strong>Weaver</strong> or <strong>Dart</strong> and drop it into your models folder to wake Chewii up.
+        </p>
+        <div class="fl-buttons">
+          <a href="#models" class="btn-primary btn-block" id="flGoModelsBtn">
+            <span>Go to chewii.dev/#models</span>
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <button type="button" class="btn-secondary btn-block" id="flSwitchBundleBtn">Switch to Full Bundle instead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="waitlist-config.js"></script>
+  <script src="motion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
