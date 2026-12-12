@@ -292,7 +292,13 @@
       const cfg = window.CHEWII_WAITLIST || {};
       const payload = { email, spider: selectedSpider, pkg: selectedPkg, plan, source: 'home-waitlist' };
       try {
-        if (cfg.formspreeUrl) {
+        if (cfg.apiUrl) {
+          await fetch(cfg.apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } else if (cfg.formspreeUrl) {
           await fetch(cfg.formspreeUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
