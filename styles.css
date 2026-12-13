@@ -3539,3 +3539,144 @@ html.page-ready .auth-wrap {
     gap: 20px;
   }
 }
+
+/* ==========================================================================
+   Pick Your Spider — De-Cluttered High-Contrast Obsidian Overhaul
+   ========================================================================== */
+.section-head--center {
+  text-align: center;
+  margin-inline: auto;
+  margin-bottom: 42px;
+}
+
+#models .spider-grid {
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+#models .spider-card {
+  padding: 26px 24px 22px;
+  border-radius: 18px;
+  background: rgba(16, 19, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+  gap: 12px;
+}
+
+#models .spider-card:hover {
+  background: rgba(20, 24, 33, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+#models .spider-card.is-selected {
+  background: linear-gradient(180deg, rgba(46, 230, 166, 0.075) 0%, rgba(14, 17, 24, 0.92) 72%);
+  border-color: rgba(46, 230, 166, 0.36);
+  box-shadow: inset 0 2px 0 rgba(46, 230, 166, 0.72), 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+#models .spider-card--dart.is-selected {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.075) 0%, rgba(14, 17, 24, 0.92) 72%);
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow: inset 0 2px 0 rgba(56, 189, 248, 0.72), 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+#models .spider-card--goliath.is-selected {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.075) 0%, rgba(14, 17, 24, 0.92) 72%);
+  border-color: rgba(251, 191, 36, 0.36);
+  box-shadow: inset 0 2px 0 rgba(251, 191, 36, 0.72), 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+.spider-tier-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  opacity: 0.45;
+  transition: opacity 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.spider-tier-dot--dart { background: #38bdf8; }
+.spider-tier-dot--weaver { background: #2ee6a6; }
+.spider-tier-dot--goliath { background: #fbbf24; }
+
+#models .spider-card.is-selected .spider-tier-dot {
+  opacity: 1;
+  transform: scale(1.15);
+  box-shadow: 0 0 12px currentColor;
+}
+
+#models .spider-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+#models .spider-desc {
+  margin-top: 0;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: #9ca2b2;
+}
+
+#models .spider-meta {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #7c8294;
+}
+
+#models .download-panel {
+  border-radius: 22px;
+  background: rgba(14, 17, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
+}
+
+#models .download-panel-top {
+  padding: 0 28px;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+#models .dl-chewii-quip {
+  display: none;
+}
+
+#models .download-panel-body {
+  padding: 28px 30px;
+  gap: 32px;
+}
+
+#models .studio-footnotes {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+#models .engine-strip {
+  justify-content: center;
+  gap: 14px;
+}
+
+#models .engine-link {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: #9aa0b0;
+}
+
+#models .engine-link:hover {
+  color: var(--text);
+  background: transparent;
+}
+
+#models .quick-notes-row {
+  margin-top: 26px;
+  gap: 28px;
+}
+
+#models .quick-note-body {
+  font-size: 13px;
+  color: #8b91a2;
+}

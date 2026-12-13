@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261213b" />
+  <link rel="stylesheet" href="styles.css?v=20261213c" />
 </head>
 <body>
   <!-- Single Whisper-Soft Top-Center Emerald Halo (Exact Harness Atmosphere) -->
@@ -386,95 +386,47 @@
     <section id="models" class="section section--band-finale section--download" aria-labelledby="download-heading">
       <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
       <div class="container">
-        <div class="section-head reveal">
-          <span class="chapter-eyebrow">02 · Early Access Coming Soon</span>
-          <h2 id="download-heading" class="section-title">Pick your Spider. Reserve your spot.</h2>
-          <p class="section-lead">Public builds are cooking right now. Pick the setup you want at launch, preview the upcoming manifest, and drop your email so we ping you the second Chewii opens up.</p>
+        <div class="section-head section-head--center reveal">
+          <span class="chapter-eyebrow">02 · Early Access</span>
+          <h2 id="download-heading" class="section-title">Pick your Spider.</h2>
+          <p class="section-lead">Choose how you want to run Chewii at launch and drop your email for early access.</p>
         </div>
 
         <!-- 3-Column Clean Spider Selector -->
         <div class="spider-grid reveal" role="radiogroup" aria-label="Choose a Chewii Spider model">
           <button type="button" class="spider-card spider-card--dart" role="radio" aria-checked="false" data-spider="dart">
-            <svg class="card-web card-web--br card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
-                <path d="M160 0 L18.1 54.5"/>
-                <path d="M160 0 L48.8 103.7"/>
-                <path d="M160 0 L98.2 138.9"/>
-              </g>
-              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
-                <path d="M130.0 0.0 Q134.3 4.8 132.0 10.8 Q137.9 13.8 138.1 20.5 Q144.8 21.2 147.8 27.4 Q154.6 25.5 160.0 30.0"/>
-                <path d="M98.0 0.0 Q107.0 9.8 102.1 22.2 Q114.3 28.6 114.7 42.3 Q128.7 43.9 134.8 56.6 Q148.8 52.8 160.0 62.0"/>
-                <path d="M62.0 0.0 Q76.2 15.5 68.5 35.1 Q87.7 45.2 88.3 66.8 Q110.5 69.4 120.1 89.5 Q142.3 83.4 160.0 98.0"/>
-                <path d="M26.0 0.0 Q45.4 21.2 34.9 48.0 Q61.1 61.8 62.0 91.4 Q92.3 94.9 105.5 122.4 Q135.8 114.0 160.0 134.0" opacity="0.52"/>
-              </g>
-              <g class="web-dew" fill="currentColor"><circle cx="114.7" cy="42.3" r="1.35"/><circle cx="120.1" cy="89.5" r="1.2"/></g>
-            </svg>
             <div class="spider-card-top">
-              <h3 class="spider-name">Chewii Dart</h3>
-              <span class="spider-spec-label">Free · Local GPU</span>
+              <h3 class="spider-name">Dart</h3>
+              <span class="spider-tier-dot spider-tier-dot--dart" aria-hidden="true"></span>
             </div>
-            <div class="spider-card-body">
-              <p class="spider-desc">Fast 9B daily driver for shader fixes, snappy scripts, and rapid iteration. Always free locally for the indie dev community.</p>
-            </div>
+            <p class="spider-desc">Fast 9B daily driver for snappy scripts, shader fixes, and rapid iteration on laptops.</p>
             <div class="spider-meta">
-              <span>12–16 GB VRAM · Q8_0</span>
-              <span class="spider-check">Select</span>
+              <span>9B · Free Local</span>
+              <span class="spider-check">12–16 GB VRAM</span>
             </div>
           </button>
 
           <button type="button" class="spider-card spider-card--weaver is-selected" role="radio" aria-checked="true" data-spider="weaver">
-            <svg class="card-web card-web--br card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
-                <path d="M160 0 L13.4 53.4"/>
-                <path d="M160 0 L42.3 102.3"/>
-                <path d="M160 0 L89.2 139.0"/>
-              </g>
-              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
-                <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
-                <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0"/>
-                <path d="M60.0 0.0 Q74.3 15.1 66.0 34.2 Q85.0 44.2 84.5 65.6 Q106.4 68.6 114.6 89.1 Q139.7 84.6 160.0 100.0"/>
-                <path d="M22.0 0.0 Q41.8 20.8 30.3 47.2 Q56.6 60.9 55.9 90.5 Q86.1 94.6 97.3 123.0 Q132.0 116.7 160.0 138.0" opacity="0.52"/>
-              </g>
-              <g class="web-dew" fill="currentColor"><circle cx="111.7" cy="42.0" r="1.4"/><circle cx="114.6" cy="89.1" r="1.25"/></g>
-            </svg>
             <div class="spider-card-top">
-              <h3 class="spider-name">Chewii Weaver</h3>
-              <span class="spider-spec-label">Local Free · Cloud Pro</span>
+              <h3 class="spider-name">Weaver</h3>
+              <span class="spider-tier-dot spider-tier-dot--weaver" aria-hidden="true"></span>
             </div>
-            <div class="spider-card-body">
-              <p class="spider-desc">Flagship 35B MoE for full 3D rooms, game architecture, and sharp Vision QA. Run free on your own rig or stream via Chewii Cloud from any laptop.</p>
-            </div>
+            <p class="spider-desc">Flagship 35B MoE for full 3D assets, game architecture, and sharp Vision QA.</p>
             <div class="spider-meta">
-              <span>Local GGUF or Cloud</span>
-              <span class="spider-check">Selected</span>
+              <span>35B MoE · Flagship</span>
+              <span class="spider-check">Local Free or Cloud</span>
             </div>
           </button>
 
           <button type="button" class="spider-card spider-card--goliath spider-card--soon" role="radio" aria-checked="false" data-spider="goliath">
-            <svg class="card-web card-web--br card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
-                <path d="M160 0 L18.1 54.5"/>
-                <path d="M160 0 L48.8 103.7"/>
-                <path d="M160 0 L98.2 138.9"/>
-              </g>
-              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
-                <path d="M130.0 0.0 Q134.3 4.8 132.0 10.8 Q137.9 13.8 138.1 20.5 Q144.8 21.2 147.8 27.4 Q154.6 25.5 160.0 30.0"/>
-                <path d="M98.0 0.0 Q107.0 9.8 102.1 22.2 Q114.3 28.6 114.7 42.3 Q128.7 43.9 134.8 56.6 Q148.8 52.8 160.0 62.0"/>
-                <path d="M62.0 0.0 Q76.2 15.5 68.5 35.1 Q87.7 45.2 88.3 66.8 Q110.5 69.4 120.1 89.5 Q142.3 83.4 160.0 98.0"/>
-                <path d="M26.0 0.0 Q45.4 21.2 34.9 48.0 Q61.1 61.8 62.0 91.4 Q92.3 94.9 105.5 122.4 Q135.8 114.0 160.0 134.0" opacity="0.52"/>
-              </g>
-              <g class="web-dew" fill="currentColor"><circle cx="120.1" cy="89.5" r="1.4"/></g>
-            </svg>
             <div class="spider-card-top">
-              <h3 class="spider-name">Chewii Goliath</h3>
-              <span class="spider-spec-label spider-spec-label--soon">Cloud · Coming soon</span>
+              <h3 class="spider-name">Goliath</h3>
+              <span class="spider-tier-dot spider-tier-dot--goliath" aria-hidden="true"></span>
             </div>
-            <div class="spider-card-body">
-              <p class="spider-desc">Massive multi-pass frontier brain hosted on Chewii Cloud so you can build full worlds without owning a $30k workstation.</p>
-            </div>
+            <p class="spider-desc">Multi-pass frontier brain hosted on Chewii Cloud for full worlds with zero local VRAM.</p>
             <div class="spider-meta">
-              <span>Chewii Cloud Pro</span>
-              <span class="spider-check">View Spec</span>
+              <span>Cloud Pro</span>
+              <span class="spider-check">Coming soon</span>
             </div>
           </button>
         </div>
@@ -562,15 +514,15 @@
           <div class="quick-notes-row">
             <div class="quick-note">
               <span class="quick-note-title">Zero VRAM tug-of-war</span>
-              <p class="quick-note-body">Blender runs headlessly for a few seconds to forge your mesh, then closes right away so it never fights the model for GPU memory.</p>
+              <p class="quick-note-body">Headless Blender runs for seconds, exports, and closes immediately.</p>
             </div>
             <div class="quick-note">
-              <span class="quick-note-title">Lighter laptop?</span>
-              <p class="quick-note-body">Start with <strong>Dart</strong> free locally, or toggle <strong>Chewii Cloud</strong> inside the same desktop app for zero-VRAM Weaver &amp; Goliath.</p>
+              <span class="quick-note-title">Laptop-ready</span>
+              <p class="quick-note-body">Run <strong>Dart</strong> free locally on Mac/PC, or stream <strong>Weaver</strong> via Cloud.</p>
             </div>
             <div class="quick-note">
-              <span class="quick-note-title">No Blender needed for code</span>
-              <p class="quick-note-body">Skip 3D anytime. Game architecture, shaders, engine scripts, and Vision screenshot critiques all work out of the box.</p>
+              <span class="quick-note-title">Optional 3D</span>
+              <p class="quick-note-body">Code, shaders, compiler checks, and Vision QA work without Blender.</p>
             </div>
           </div>
         </div>
