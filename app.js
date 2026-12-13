@@ -174,6 +174,13 @@
 
     const stage = document.getElementById('spiderStage');
     if (stage) stage.setAttribute('data-active', selectedSpider);
+    const rosterSplit = document.getElementById('rosterSplit');
+    if (rosterSplit) rosterSplit.setAttribute('data-active', selectedSpider);
+    const portraitStage = document.getElementById('rosterPortraitStage');
+    if (portraitStage) portraitStage.setAttribute('data-active', selectedSpider);
+    document.querySelectorAll('[data-portrait]').forEach((img) => {
+      img.classList.toggle('is-active', img.getAttribute('data-portrait') === selectedSpider);
+    });
     document.querySelectorAll('[data-spider-pick]').forEach((zone) => {
       zone.classList.toggle('is-active', zone.getAttribute('data-spider-pick') === selectedSpider);
     });
@@ -206,12 +213,12 @@
       if (dlTitle) dlTitle.textContent = `Chewii Studio + ${spider.name} (Coming Soon)`;
       if (dlDesc) dlDesc.innerHTML = `Free local desktop app, pre-wired Blender 5.2 bridge, ${spider.short} weights, and matching local vision encoder (<code>mmproj</code>).`;
       if (dlBtnLabel) dlBtnLabel.textContent = 'Join Early Access';
-      if (dlMetaLine) dlMetaLine.textContent = `Coming soon · Windows 10/11 · ${spider.bundleSize}`;
+      if (dlMetaLine) dlMetaLine.textContent = `Coming soon · Windows & macOS · ${spider.bundleSize}`;
     } else if (selectedPkg === 'harness') {
       if (dlTitle) dlTitle.textContent = 'Chewii Studio Harness Only (Coming Soon)';
-      if (dlDesc) dlDesc.textContent = 'Just the lightweight Windows desktop app (~45 MB). Best if you already grabbed Weaver or Dart weights separately.';
+      if (dlDesc) dlDesc.textContent = 'Just the lightweight native desktop app (~45 MB). Best if you already grabbed Weaver or Dart weights separately.';
       if (dlBtnLabel) dlBtnLabel.textContent = 'Join Early Access';
-      if (dlMetaLine) dlMetaLine.textContent = 'Coming soon · Windows 10/11 x64 · ~45.2 MB';
+      if (dlMetaLine) dlMetaLine.textContent = 'Coming soon · Windows & macOS · ~45 MB';
     } else {
       if (dlTitle) dlTitle.textContent = `${spider.name} Weights Only (Coming Soon)`;
       if (dlDesc) dlDesc.innerHTML = `Direct quantized GGUF weights and frozen <code>mmproj</code> vision adapter for creators already running LM Studio or <code>llama.cpp</code>.`;

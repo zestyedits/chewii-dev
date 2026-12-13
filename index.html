@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261213d" />
+  <link rel="stylesheet" href="styles.css?v=20261213e" />
 </head>
 <body>
   <!-- Single Whisper-Soft Top-Center Emerald Halo (Exact Harness Atmosphere) -->
@@ -382,98 +382,96 @@
       </div>
     </section>
 
-    <!-- CHAPTER 02: PICK YOUR SPIDER & EARLY ACCESS WAITLIST (Obsidian Finale Band) -->
+    <!-- CHAPTER 02: ASYMMETRIC EDITORIAL SPIDER ROSTER & EARLY ACCESS -->
     <section id="models" class="section section--band-finale section--download" aria-labelledby="download-heading">
       <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <span class="chapter-eyebrow">02 · Early Access</span>
-          <h2 id="download-heading" class="section-title">Pick your Spider.</h2>
-          <p class="section-lead">Choose how you want to run Chewii at launch and drop your email for early access.</p>
-        </div>
+        <div class="roster-split reveal" id="rosterSplit" data-active="weaver">
+          <!-- LEFT: Editorial Heading + Frameless Architectural Index Rows -->
+          <div class="roster-left">
+            <div class="roster-head">
+              <span class="chapter-eyebrow">02 · Early Access</span>
+              <h2 id="download-heading" class="section-title">Pick your Spider.</h2>
+              <p class="section-lead">Run free on your own GPU or tap Chewii Cloud. Select a tier to preview its specs and reserve early access.</p>
+            </div>
 
-        <!-- 3-Column Clean Spider Selector -->
-        <div class="spider-grid reveal" role="radiogroup" aria-label="Choose a Chewii Spider model">
-          <button type="button" class="spider-card spider-card--dart" role="radio" aria-checked="false" data-spider="dart">
-            <div class="spider-card-top">
-              <h3 class="spider-name">Dart</h3>
-              <span class="spider-tier-dot spider-tier-dot--dart" aria-hidden="true"></span>
-            </div>
-            <p class="spider-desc">Fast 9B daily driver for snappy scripts, shader fixes, and rapid iteration on laptops.</p>
-            <div class="spider-meta">
-              <span>9B · Free Local</span>
-              <span class="spider-check">12–16 GB VRAM</span>
-            </div>
-          </button>
-
-          <button type="button" class="spider-card spider-card--weaver is-selected" role="radio" aria-checked="true" data-spider="weaver">
-            <div class="spider-card-top">
-              <h3 class="spider-name">Weaver</h3>
-              <span class="spider-tier-dot spider-tier-dot--weaver" aria-hidden="true"></span>
-            </div>
-            <p class="spider-desc">Flagship 35B MoE for full 3D assets, game architecture, and sharp Vision QA.</p>
-            <div class="spider-meta">
-              <span>35B MoE · Flagship</span>
-              <span class="spider-check">Local Free or Cloud</span>
-            </div>
-          </button>
-
-          <button type="button" class="spider-card spider-card--goliath spider-card--soon" role="radio" aria-checked="false" data-spider="goliath">
-            <div class="spider-card-top">
-              <h3 class="spider-name">Goliath</h3>
-              <span class="spider-tier-dot spider-tier-dot--goliath" aria-hidden="true"></span>
-            </div>
-            <p class="spider-desc">Multi-pass frontier brain hosted on Chewii Cloud for full worlds with zero local VRAM.</p>
-            <div class="spider-meta">
-              <span>Cloud Pro</span>
-              <span class="spider-check">Coming soon</span>
-            </div>
-          </button>
-        </div>
-
-        <!-- Clean Unified Early-Access Waitlist & Release Preview Console -->
-        <div class="download-panel reveal" id="waitlist">
-          <div class="download-panel-top">
-            <div class="package-line-tabs" role="tablist" aria-label="Upcoming release package">
-              <button type="button" class="pkg-line-tab is-active" role="tab" aria-selected="true" data-pkg="bundle">
-                Local Free
+            <div class="roster-list" role="radiogroup" aria-label="Choose a Chewii Spider model">
+              <button type="button" class="roster-row roster-row--dart" role="radio" aria-checked="false" data-spider="dart">
+                <div class="roster-row-head">
+                  <span class="roster-idx">01</span>
+                  <span class="roster-name">Dart</span>
+                  <span class="roster-tag">9B · Free Local</span>
+                </div>
+                <div class="roster-row-body">
+                  <p class="roster-desc">Zippy 9B daily driver for fast scripts, shader fixes, and rapid iteration on laptops and Apple Silicon.</p>
+                  <span class="roster-spec">12–16 GB VRAM / Unified · Q8_0 · Free forever locally</span>
+                </div>
               </button>
-              <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="cloud">
-                Chewii Cloud
+
+              <button type="button" class="roster-row roster-row--weaver is-selected" role="radio" aria-checked="true" data-spider="weaver">
+                <div class="roster-row-head">
+                  <span class="roster-idx">02</span>
+                  <span class="roster-name">Weaver</span>
+                  <span class="roster-tag">35B MoE · Flagship</span>
+                </div>
+                <div class="roster-row-body">
+                  <p class="roster-desc">Flagship 35B MoE for full Blender 5.2 assets, multi-engine architecture, and sharp 768px Vision QA.</p>
+                  <span class="roster-spec">Local Free GGUF (24 GB+ / 32 GB Unified) or Chewii Cloud</span>
+                </div>
               </button>
-              <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="harness">
-                Harness Only
-              </button>
-              <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="models">
-                GGUF Weights
+
+              <button type="button" class="roster-row roster-row--goliath" role="radio" aria-checked="false" data-spider="goliath">
+                <div class="roster-row-head">
+                  <span class="roster-idx">03</span>
+                  <span class="roster-name">Goliath</span>
+                  <span class="roster-tag">Cloud Pro · Soon</span>
+                </div>
+                <div class="roster-row-body">
+                  <p class="roster-desc">Massive multi-pass frontier brain hosted on Chewii Cloud for full environments with zero local VRAM.</p>
+                  <span class="roster-spec">Chewii Cloud Exclusive · Coming soon</span>
+                </div>
               </button>
             </div>
-            <span class="dl-chewii-quip" id="dlQuip">Flagship 3D brain. Your GPU is gonna love this.</span>
           </div>
 
-          <div class="download-panel-body">
-            <div class="download-info">
-              <h3 class="download-summary-title" id="dlTitle">Chewii Studio + Chewii Weaver (Coming Soon)</h3>
-              <p class="download-summary-desc" id="dlDesc">
-                Free local desktop app, pre-wired Blender 5.2 bridge, Weaver 35B MoE weights, and matching local vision encoder (<code>mmproj</code>).
-              </p>
-
-              <!-- Friendly Harness-Only Callout (Visible only when Harness Only is selected) -->
-              <div class="harness-note" id="harnessNote" hidden>
-                <p>
-                  <strong>Fair warning:</strong> Chewii Studio is tuned exclusively for Chewii Spider models right now (other-agent support is coming later, let us be special for five minutes). Open it without weights and Chewii will wave you right back to <code>chewii.dev/#models</code>.
-                </p>
-                <button type="button" class="inline-link-btn" id="openFirstLaunchBtn">
-                  <span>Preview first-launch screen</span>
-                  <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-              </div>
+          <!-- RIGHT: Borderless Live Spider Portrait Spotlight + Frameless Waitlist Console -->
+          <div class="roster-right" id="waitlist">
+            <div class="roster-portrait-stage" id="rosterPortraitStage" data-active="weaver">
+              <div class="roster-portrait-glow" aria-hidden="true"></div>
+              <img src="assets/spider_dart_portrait.png" alt="Chewii Dart 9B Spider" class="roster-portrait-img" data-portrait="dart" />
+              <img src="assets/spider_weaver_portrait.png" alt="Chewii Weaver 35B MoE Flagship Spider" class="roster-portrait-img is-active" data-portrait="weaver" />
+              <img src="assets/spider_goliath_portrait.png" alt="Chewii Goliath Frontier Cloud Spider" class="roster-portrait-img" data-portrait="goliath" />
             </div>
 
-            <div class="download-cta-col waitlist-cta-col">
-              <form class="waitlist-inline-form" id="waitlistForm" novalidate>
+            <div class="roster-console">
+              <div class="package-line-tabs roster-tabs" role="tablist" aria-label="Upcoming release package">
+                <button type="button" class="pkg-line-tab is-active" role="tab" aria-selected="true" data-pkg="bundle">Local Free</button>
+                <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="cloud">Chewii Cloud</button>
+                <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="harness">Harness Only</button>
+                <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="models">GGUF Weights</button>
+              </div>
+              <span class="dl-chewii-quip" id="dlQuip" hidden></span>
+
+              <div class="roster-console-copy">
+                <h3 class="download-summary-title" id="dlTitle">Chewii Studio + Chewii Weaver (Coming Soon)</h3>
+                <p class="download-summary-desc" id="dlDesc">
+                  Free local desktop app, pre-wired Blender 5.2 bridge, Weaver 35B MoE weights, and matching local vision encoder (<code>mmproj</code>).
+                </p>
+
+                <div class="harness-note" id="harnessNote" hidden>
+                  <p>
+                    <strong>Fair warning:</strong> Chewii Studio is tuned exclusively for Chewii Spider models right now. Open it without weights and Chewii will point you right back to <code>chewii.dev/#models</code>.
+                  </p>
+                  <button type="button" class="inline-link-btn" id="openFirstLaunchBtn">
+                    <span>Preview first-launch screen</span>
+                    <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <form class="waitlist-inline-form roster-form" id="waitlistForm" novalidate>
                 <label class="sr-only" for="waitlistEmail">Email address for Chewii early access</label>
                 <input
                   type="email"
@@ -488,21 +486,21 @@
                 </button>
               </form>
               <div class="waitlist-status" id="waitlistStatus" hidden></div>
-              <div class="waitlist-meta-row">
-                <span class="download-meta-line" id="dlMetaLine">Coming soon · Windows 10/11 &amp; macOS Apple Silicon</span>
+              <div class="roster-meta-row">
+                <span class="download-meta-line" id="dlMetaLine">Coming soon · Windows &amp; macOS · ~20.9 GB</span>
                 <button type="button" class="waitlist-manifest-link" id="openDownloadModalBtn">Release specs ↗</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Airy Borderless Companion Engine Strip & 3 Breezy PC Reality Notes (Zero Heavy Boxes!) -->
-        <div class="studio-footnotes reveal" aria-label="Companion tools and quick hardware notes">
+        <!-- Quiet Single-Line Companion Engine Strip -->
+        <div class="studio-footnotes reveal" aria-label="Companion engines">
           <div class="engine-strip">
             <span class="engine-strip-label">Pairs with</span>
             <div class="engine-strip-links">
               <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
-                Blender 5.2 LTS / 5.3 <span class="engine-tag">needed for 3D ↗</span>
+                Blender 5.2 LTS / 5.3 <span class="engine-tag">3D Forge ↗</span>
               </a>
               <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.8 ↗</a>
               <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal 5.9 ↗</a>
@@ -609,6 +607,6 @@
 
   <script src="waitlist-config.js"></script>
   <script src="motion.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261213e"></script>
 </body>
 </html>
