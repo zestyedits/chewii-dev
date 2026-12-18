@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Early Access &amp; Sign in | Chewii.dev</title>
-  <meta name="description" content="Reserve your spot on the Chewii.dev early access waitlist for local Spider models, Chewii Cloud, and Goliath." />
+  <title>Early Access | Chewii.dev</title>
+  <meta name="description" content="Reserve your spot on the free Chewii.dev early access list for Chewii Studio, Weaver (35B MoE), and Dart (9B)." />
   <meta name="theme-color" content="#0a0b0e" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
@@ -13,10 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
 </head>
 <body>
   <div class="ambient-halo" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <header class="topbar-wrap" role="banner">
     <nav class="whisper-island" aria-label="Primary navigation">
@@ -26,14 +27,20 @@
       </a>
 
       <div class="island-links">
+        <a href="index.html#workflow" class="island-link">Workflow</a>
         <a href="index.html#features" class="island-link">Harness</a>
         <a href="index.html#models" class="island-link">Spiders</a>
-        <a href="pricing.html" class="island-link">Pricing</a>
       </div>
 
       <div class="island-right">
-        <a href="signin.html" class="island-link island-signin is-current">Sign in</a>
-        <a href="index.html#waitlist" class="btn-nav-cta">Join Waitlist</a>
+        <a href="index.html#waitlist" class="btn-nav-cta">
+          <span>Get Early Access</span>
+          <span class="btn-well btn-well--sm" aria-hidden="true">
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
       </div>
     </nav>
   </header>
@@ -41,139 +48,110 @@
   <main class="auth-stage">
     <div class="auth-wrap">
       <div class="auth-mascot">
-        <img src="assets/spider_wave.png" alt="Chewii waving hello" width="72" height="72" class="auth-mascot-img" />
+        <img src="assets/spider_wave.png" alt="Chewii waving hello" width="76" height="76" class="auth-mascot-img" />
       </div>
 
-      <div class="auth-card">
-        <svg class="card-web card-web--tr card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-          <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
-            <path d="M160 0 L13.4 53.4"/>
-            <path d="M160 0 L42.3 102.3"/>
-            <path d="M160 0 L89.2 139.0"/>
-          </g>
-          <g class="web-rings" stroke="currentColor" stroke-width="0.75">
-            <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
-            <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0"/>
-            <path d="M60.0 0.0 Q74.3 15.1 66.0 34.2 Q85.0 44.2 84.5 65.6 Q106.4 68.6 114.6 89.1 Q139.7 84.6 160.0 100.0" opacity="0.55"/>
-          </g>
-          <g class="web-dew" fill="currentColor"><circle cx="111.7" cy="42.0" r="1.4"/></g>
-        </svg>
+      <div class="bezel-shell auth-bezel">
+        <div class="auth-card">
+          <svg class="card-web card-web--tr card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+              <path d="M160 0 L13.4 53.4"/>
+              <path d="M160 0 L42.3 102.3"/>
+              <path d="M160 0 L89.2 139.0"/>
+            </g>
+            <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+              <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
+              <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0"/>
+              <path d="M60.0 0.0 Q74.3 15.1 66.0 34.2 Q85.0 44.2 84.5 65.6 Q106.4 68.6 114.6 89.1 Q139.7 84.6 160.0 100.0" opacity="0.55"/>
+            </g>
+            <g class="web-dew" fill="currentColor"><circle cx="111.7" cy="42.0" r="1.4"/></g>
+          </svg>
 
-        <div class="auth-tabs" role="tablist" aria-label="Account mode">
-          <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" data-auth-mode="waitlist">Early Access</button>
-          <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="signin">Sign in</button>
+          <span class="chapter-eyebrow" style="margin-bottom: 10px;">Free Local Release · $0 Forever</span>
+          <h1 class="auth-title" id="authTitle">Join the free early access list.</h1>
+          <p class="auth-sub" id="authSub">Chewii Studio, Weaver (35B MoE), and Dart (9B) are completely free to run locally. Drop your email and we will send one clean link the moment public downloads open.</p>
+
+          <form class="auth-form" id="authForm" novalidate style="margin-top: 22px;">
+            <label class="auth-field">
+              <span class="auth-label">Email</span>
+              <input type="email" id="authEmail" class="auth-input" placeholder="you@studio.dev" autocomplete="email" required />
+            </label>
+
+            <label class="auth-field">
+              <span class="auth-label">Which Spider fits your rig?</span>
+              <select id="authSpider" class="auth-input">
+                <option value="weaver">Chewii Weaver — 35B MoE (24 GB+ VRAM)</option>
+                <option value="dart">Chewii Dart — 9B Dense (12–16 GB VRAM)</option>
+                <option value="both">Both Weaver + Dart (Dual-Spider)</option>
+              </select>
+            </label>
+
+            <label class="auth-field">
+              <span class="auth-label">What do you build with? <span style="color:#6b7080;">(optional)</span></span>
+              <select id="authEngine" class="auth-input">
+                <option value="Blender + Godot">Blender + Godot</option>
+                <option value="Blender + Unreal Engine">Blender + Unreal Engine</option>
+                <option value="Blender + Unity">Blender + Unity</option>
+                <option value="Roblox Studio">Roblox Studio</option>
+                <option value="Full-Stack / Everyday Dev">Full-Stack / Everyday Dev</option>
+                <option value="Blender 3D Art & Design">Blender 3D Art &amp; Design</option>
+              </select>
+            </label>
+
+            <button type="submit" class="btn-primary btn-block auth-submit" id="authSubmitBtn">
+              <span id="authSubmitLabel">Reserve Free Early Access</span>
+              <span class="btn-well" aria-hidden="true">
+                <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </form>
+
+          <div class="auth-status" id="authStatus" hidden></div>
+
+          <p class="auth-foot-note">
+            No subscriptions. No telemetry. One launch ping when the spiders are loose. <a href="index.html#models" class="auth-inline-link">Back to chewii.dev ↗</a>
+          </p>
         </div>
-
-        <h1 class="auth-title" id="authTitle">Join the Chewii waitlist.</h1>
-        <p class="auth-sub" id="authSub">Public builds are cooking right now. Drop your email and we will ping you the moment early access opens.</p>
-
-        <div class="auth-plan-note" id="authPlanNote" hidden></div>
-
-        <form class="auth-form" id="authForm" novalidate style="margin-top: 20px;">
-          <label class="auth-field">
-            <span class="auth-label">Email</span>
-            <input type="email" id="authEmail" class="auth-input" placeholder="you@studio.dev" autocomplete="email" required />
-          </label>
-
-          <label class="auth-field" id="engineField">
-            <span class="auth-label">What do you build with? <span style="color:#6b7080;">(optional)</span></span>
-            <select id="authEngine" class="auth-input">
-              <option value="Blender + Godot">Blender + Godot</option>
-              <option value="Blender + Unreal Engine">Blender + Unreal Engine</option>
-              <option value="Blender + Unity">Blender + Unity</option>
-              <option value="Roblox Studio">Roblox Studio</option>
-              <option value="Blender 3D Art Only">Blender 3D Art Only</option>
-              <option value="Multiple / Exploring">Multiple / Just curious</option>
-            </select>
-          </label>
-
-          <label class="auth-field" id="passwordField" hidden>
-            <span class="auth-label">Password</span>
-            <input type="password" id="authPassword" class="auth-input" placeholder="••••••••" autocomplete="current-password" />
-          </label>
-
-          <button type="submit" class="btn-primary btn-block auth-submit" id="authSubmitBtn">Reserve Early Access</button>
-        </form>
-
-        <div class="auth-status" id="authStatus" hidden></div>
-
-        <p class="auth-foot-note">
-          Zero spam, ever. One launch ping when the spiders are loose. <a href="pricing.html" class="auth-inline-link">Compare planned tiers ↗</a>
-        </p>
       </div>
     </div>
   </main>
 
   <script src="waitlist-config.js"></script>
-  <script src="motion.js"></script>
+  <script src="motion.js?v=20261218a"></script>
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
-      const plan = params.get('plan') || 'local';
-      const planNote = document.getElementById('authPlanNote');
-      const authTitle = document.getElementById('authTitle');
-      const authSub = document.getElementById('authSub');
-      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const spiderParam = params.get('spider');
+      const authSpider = document.getElementById('authSpider');
+      if (authSpider && spiderParam && ['weaver', 'dart', 'both'].includes(spiderParam)) {
+        authSpider.value = spiderParam;
+      }
+
       const authStatus = document.getElementById('authStatus');
-      const engineField = document.getElementById('engineField');
-      const passwordField = document.getElementById('passwordField');
-      let mode = 'waitlist';
-
-      function setMode(next) {
-        mode = next;
-        document.querySelectorAll('[data-auth-mode]').forEach((t) => {
-          const active = t.getAttribute('data-auth-mode') === mode;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        authStatus.hidden = true;
-        if (mode === 'waitlist') {
-          authTitle.textContent = plan === 'goliath'
-            ? 'Reserve Studio Goliath.'
-            : (plan === 'cloud' ? 'Reserve Chewii Cloud.' : 'Join the Chewii waitlist.');
-          authSub.textContent = 'Public builds are cooking right now. Drop your email and we will ping you the moment early access opens.';
-          authSubmitBtn.textContent = plan === 'goliath'
-            ? 'Reserve Goliath Spot'
-            : (plan === 'cloud' ? 'Reserve Cloud Spot' : 'Reserve Early Access');
-          if (engineField) engineField.hidden = false;
-          if (passwordField) passwordField.hidden = true;
-        } else {
-          authTitle.textContent = 'Cloud accounts unlock at launch.';
-          authSub.textContent = 'Sign in once here to link Chewii Studio on your desktop with Chewii Cloud as soon as early access opens.';
-          authSubmitBtn.textContent = 'Notify me when sign-in opens';
-          if (engineField) engineField.hidden = true;
-          if (passwordField) passwordField.hidden = true;
-        }
-      }
-
-      if (params.get('plan') && planNote) {
-        planNote.hidden = false;
-        planNote.innerHTML = plan === 'goliath'
-          ? 'Reserving <strong>Studio Goliath</strong> early cloud access (planned $39/mo).'
-          : 'Reserving <strong>Chewii Cloud</strong> hosted Weaver access (planned $19/mo).';
-      }
-      setMode(mode);
-
-      document.querySelectorAll('[data-auth-mode]').forEach((tab) => {
-        tab.addEventListener('click', () => setMode(tab.getAttribute('data-auth-mode')));
-      });
-
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const authSubmitLabel = document.getElementById('authSubmitLabel');
       const form = document.getElementById('authForm');
+
       if (form) {
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const email = (document.getElementById('authEmail')?.value || '').trim();
+          const spider = (authSpider?.value || 'weaver').trim();
           const engine = (document.getElementById('authEngine')?.value || '').trim();
           if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             authStatus.hidden = false;
-            authStatus.textContent = 'Drop a valid email address so Chewii knows where to ping you.';
+            authStatus.classList.add('is-error');
+            authStatus.textContent = 'Enter a valid email address so Chewii knows where to send your release link.';
             return;
           }
+          authStatus.classList.remove('is-error');
           authSubmitBtn.disabled = true;
-          const prevTxt = authSubmitBtn.textContent;
-          authSubmitBtn.textContent = 'Saving spot...';
+          const prevTxt = authSubmitLabel.textContent;
+          authSubmitLabel.textContent = 'Saving spot...';
           const cfg = window.CHEWII_WAITLIST || {};
-          const payload = { email, plan, engine, source: 'signin-page' };
+          const payload = { email, spider, pkg: 'bundle', plan: 'local-free', engine, source: 'early-access-page' };
           try {
             if (cfg.apiUrl) {
               await fetch(cfg.apiUrl, {
@@ -193,37 +171,32 @@
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
                   access_key: cfg.web3formsKey,
-                  subject: `New Chewii.dev Early Access Reservation (${plan})`,
-                  from_name: 'Chewii.dev Waitlist',
+                  subject: `New Chewii.dev Free Early Access Signup (${spider})`,
+                  from_name: 'Chewii.dev Early Access',
                   email,
                   botcheck: false,
-                  message: `Email: ${email}\nPlan: ${plan}\nPrimary Engine: ${engine || 'Not specified'}\nSource: chewii.dev early access page`
+                  message: `Email: ${email}\nSpider: ${spider}\nPrimary Stack: ${engine || 'Not specified'}\nSource: chewii.dev early access page`
                 })
               });
             } else {
-              const resp = await fetch('/api/waitlist', {
+              await fetch('/api/waitlist', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
               });
-              if (!resp.ok && resp.status !== 404 && resp.status !== 501) {
-                throw new Error('Waitlist endpoint error');
-              }
             }
-          } catch (_) {
-            // Static local preview fallback
-          }
+          } catch (_) {}
           try {
             const saved = JSON.parse(localStorage.getItem('chewii_waitlist') || '[]');
-            saved.push({ email, plan, engine, at: new Date().toISOString() });
+            saved.push({ email, spider, plan: 'local-free', engine, at: new Date().toISOString() });
             localStorage.setItem('chewii_waitlist', JSON.stringify(saved.slice(-20)));
           } catch (_) {}
           authStatus.hidden = false;
-          authStatus.innerHTML = `You are on the list, <strong>${email.replace(/</g, '&lt;')}</strong>! We will send one clean email the moment Chewii early access opens.`;
-          authSubmitBtn.textContent = 'Spot Reserved ✓';
+          authStatus.innerHTML = `Spot saved for <strong>${email.replace(/</g, '&lt;')}</strong>. One clean email when public builds drop.`;
+          authSubmitLabel.textContent = 'Spot Reserved';
           setTimeout(() => {
             authSubmitBtn.disabled = false;
-            authSubmitBtn.textContent = prevTxt;
+            authSubmitLabel.textContent = prevTxt;
           }, 2800);
         });
       }

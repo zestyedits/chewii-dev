@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Chewii.dev | Playful Mascot, Real Render Showcase, Comparison & Downloads
+   Chewii.dev | Dual-Spider Spotlight, Live Workflow Console, Mascot & Free Release
    ========================================================================== */
 
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Animated Chewii Spider Mascot (Blink, Hover Wave, Click Hop & Lines)
+     1. Animated Chewii Spider Mascot (Blink, Hover Wave, Click Hop & Quips)
      ------------------------------------------------------------------------ */
   const SPRITES = {
     idle: 'assets/spider_idle.png',
@@ -15,7 +15,6 @@
     chewing: 'assets/spider_chewing.png'
   };
 
-  // Preload sprites so swaps never flicker
   Object.values(SPRITES).forEach((src) => {
     const img = new Image();
     img.src = src;
@@ -26,10 +25,10 @@
   const mascotSpeech = document.getElementById('mascotSpeech');
 
   const QUIPS = [
-    'Hey! Ready to build something that actually touches the floor?',
-    '100% local on your GPU. Your cloud bill can cry about it.',
+    'Ready to build something that actually touches the floor?',
+    '100% free and local on your GPU. Zero monthly bills.',
     'Nom nom... chewing through 40,000 Blender triangles.',
-    'Zero API tokens harmed in the making of this scene.',
+    'Interrupt me mid-render — Dart answers side questions in 0.6s.',
     'Eyes on your viewport. No floating chairs on my watch.',
     'I promise not to write "// TODO: finish game" and vanish.',
     'Yes, I have 8 legs. Still faster than cloud queues.'
@@ -61,7 +60,6 @@
     }, durationMs);
   }
 
-  // Natural periodic blink when idle
   setInterval(() => {
     if (isHoveringMascot || busyTimer) return;
     setMascotSprite('blink');
@@ -92,48 +90,79 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Unified Spider Selector + Early Access Waitlist + Release Preview Modal
+     2. Interactive Live Workflow Console (#workflow)
+     ------------------------------------------------------------------------ */
+  const WF_META = {
+    steer: {
+      title: 'Chewii Studio · Live Steering & Side-Talk',
+      chip: 'AUTO · WEAVER + WARM DART'
+    },
+    detective: {
+      title: 'Chewii Studio · 8-Tool Detective Loop',
+      chip: 'VERIFY GATE · SHADOW-GIT ON'
+    },
+    forge: {
+      title: 'Chewii Studio · Blender 5.2 Forge + Vision QA',
+      chip: 'FORGEKIT PBR · 768PX AUDIT'
+    }
+  };
+
+  const studioConsole = document.getElementById('studioConsole');
+  const consoleTitle = document.getElementById('consoleTitle');
+  const consoleChip = document.getElementById('consoleChip');
+
+  function setWorkflowTab(key) {
+    const meta = WF_META[key] || WF_META.steer;
+    if (studioConsole) studioConsole.setAttribute('data-mode', key);
+    if (consoleTitle) consoleTitle.textContent = meta.title;
+    if (consoleChip) consoleChip.textContent = meta.chip;
+
+    document.querySelectorAll('[data-wf]').forEach((btn) => {
+      const on = btn.getAttribute('data-wf') === key;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll('[data-wf-pane]').forEach((pane) => {
+      pane.classList.toggle('is-active', pane.getAttribute('data-wf-pane') === key);
+    });
+  }
+
+  document.querySelectorAll('[data-wf]').forEach((btn) => {
+    btn.addEventListener('click', () => setWorkflowTab(btn.getAttribute('data-wf') || 'steer'));
+  });
+
+  /* ------------------------------------------------------------------------
+     3. Dual-Spider Selector (Dart & Weaver ONLY) + Local Free Release Panel
      ------------------------------------------------------------------------ */
   const SPIDERS = {
     weaver: {
       name: 'Chewii Weaver',
-      short: 'Weaver 35B MoE',
+      short: 'Weaver 35B Sparse MoE',
       vram: '24 GB+ VRAM / 32 GB Unified',
       bundleSize: '~20.9 GB',
       modelSize: '~20.8 GB',
       files: [
         { name: 'chewii-weaver-35b-moe-Q4_K_M.gguf', size: '19.9 GB', sha: 'SHA256 locks at public CDN release' },
-        { name: 'chewii-weaver-mmproj-f16.gguf', size: '0.88 GB', sha: 'Frozen local vision encoder' }
+        { name: 'chewii-weaver-mmproj-f16.gguf', size: '0.88 GB', sha: 'Frozen native vision encoder' }
       ]
     },
     dart: {
       name: 'Chewii Dart',
-      short: 'Dart 9B',
-      vram: '12–16 GB VRAM',
+      short: 'Dart 9B Dense',
+      vram: '12–16 GB VRAM / Unified',
       bundleSize: '~10.0 GB',
       modelSize: '~9.9 GB',
       files: [
         { name: 'chewii-dart-9b-Q8_0.gguf', size: '9.1 GB', sha: 'SHA256 locks at public CDN release' },
-        { name: 'chewii-dart-mmproj-f16.gguf', size: '0.79 GB', sha: 'Frozen local vision encoder' }
-      ]
-    },
-    goliath: {
-      name: 'Chewii Goliath',
-      short: 'Goliath · Coming Soon',
-      vram: 'Multi-GPU / 64 GB+ Workstation',
-      bundleSize: 'Upcoming',
-      modelSize: 'Upcoming',
-      files: [
-        { name: 'chewii-goliath-frontier-Q4_K_M.gguf', size: 'In Training', sha: 'Workstation frontier tier (coming soon)' },
-        { name: 'chewii-goliath-mmproj-f16.gguf', size: 'In Eval', sha: 'Frozen local vision encoder' }
+        { name: 'chewii-dart-mmproj-f16.gguf', size: '0.79 GB', sha: 'Frozen native vision encoder' }
       ]
     }
   };
 
   const HARNESS_FILE = {
-    name: 'Chewii-Studio-Setup-1.0.0-win-x64.exe',
+    name: 'Chewii-Studio-Setup-win-x64.exe',
     size: '45.2 MB',
-    sha: 'Lightweight Windows desktop installer'
+    sha: 'Lightweight native desktop harness (Windows & macOS)'
   };
 
   let selectedSpider = 'weaver';
@@ -147,29 +176,31 @@
   const harnessNote = document.getElementById('harnessNote');
 
   const SPIDER_QUIPS = {
-    dart: 'Zippy little 9B daily driver. Zero chill, zero cloud bills.',
-    weaver: 'Flagship 3D brain. Your GPU is gonna love this.',
-    goliath: 'Big boss energy. Lifting weights in the cloud right now.'
+    dart: 'Zippy 9B daily driver & 0.6s sidekick. Runs smooth on laptops.',
+    weaver: 'Flagship 35B MoE brain (~3B active). Your GPU is going to love this.'
   };
 
-  function updateDownloadPanel() {
-    const spider = SPIDERS[selectedSpider];
+  function flashFangTrace(el) {
+    if (!el) return;
+    el.classList.remove('is-fang-flashing');
+    el.classList.add('is-fang-reset');
+    void el.offsetWidth;
+    el.classList.remove('is-fang-reset');
+    el.classList.add('is-fang-flashing');
+  }
+
+  function updateDownloadPanel(triggerFang = false) {
+    const spider = SPIDERS[selectedSpider] || SPIDERS.weaver;
     if (dlQuip) {
-      dlQuip.textContent = selectedPkg === 'cloud'
-        ? 'No 20 GB downloads. Same desktop app, zero VRAM panic.'
-        : (SPIDER_QUIPS[selectedSpider] || '');
+      dlQuip.textContent = SPIDER_QUIPS[selectedSpider] || '';
+      dlQuip.hidden = !dlQuip.textContent;
     }
 
-    document.querySelectorAll('[data-spider]').forEach((card) => {
-      const key = card.getAttribute('data-spider');
+    document.querySelectorAll('[data-spider]').forEach((row) => {
+      const key = row.getAttribute('data-spider');
       const isSel = key === selectedSpider;
-      card.classList.toggle('is-selected', isSel);
-      card.setAttribute('aria-checked', String(isSel));
-      const checkEl = card.querySelector('.spider-check');
-      if (checkEl) {
-        if (key === 'goliath') checkEl.textContent = isSel ? 'Selected' : 'View Spec';
-        else checkEl.textContent = isSel ? 'Selected' : 'Select';
-      }
+      row.classList.toggle('is-selected', isSel);
+      row.setAttribute('aria-checked', String(isSel));
     });
 
     const stage = document.getElementById('spiderStage');
@@ -178,11 +209,15 @@
     if (rosterSplit) rosterSplit.setAttribute('data-active', selectedSpider);
     const portraitStage = document.getElementById('rosterPortraitStage');
     if (portraitStage) portraitStage.setAttribute('data-active', selectedSpider);
-    document.querySelectorAll('[data-portrait]').forEach((img) => {
-      img.classList.toggle('is-active', img.getAttribute('data-portrait') === selectedSpider);
+
+    document.querySelectorAll('[data-portrait]').forEach((unit) => {
+      const isMatch = unit.getAttribute('data-portrait') === selectedSpider;
+      unit.classList.toggle('is-active', isMatch);
+      if (isMatch && triggerFang) flashFangTrace(unit);
     });
-    document.querySelectorAll('[data-spider-pick]').forEach((zone) => {
-      zone.classList.toggle('is-active', zone.getAttribute('data-spider-pick') === selectedSpider);
+
+    document.querySelectorAll('[data-spider-pick]').forEach((pedestal) => {
+      pedestal.classList.toggle('is-active', pedestal.getAttribute('data-spider-pick') === selectedSpider);
     });
 
     document.querySelectorAll('[data-pkg]').forEach((tab) => {
@@ -193,87 +228,56 @@
 
     if (harnessNote) harnessNote.hidden = selectedPkg !== 'harness';
 
-    if (selectedPkg === 'cloud') {
-      if (dlTitle) dlTitle.textContent = 'Chewii Studio + Chewii Cloud (Coming Soon)';
-      if (dlDesc) dlDesc.innerHTML = 'Same lightweight desktop app (~45 MB), zero 20 GB weight downloads. Sign in with <code>chewii.dev</code> to stream hosted <strong>Weaver</strong> &amp; cloud-exclusive <strong>Goliath</strong> from any laptop while Blender 5.2 runs locally.';
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Reserve Cloud';
-      if (dlMetaLine) dlMetaLine.textContent = 'Coming soon · Any laptop · Zero VRAM limits';
-      return;
-    }
-
-    if (selectedSpider === 'goliath' && selectedPkg !== 'harness') {
-      if (dlTitle) dlTitle.textContent = 'Chewii Goliath (Cloud Exclusive · Coming Soon)';
-      if (dlDesc) dlDesc.innerHTML = 'Our massive multi-pass frontier tier lives in <strong>Chewii Cloud</strong> so you never need a $30k multi-GPU rig at home. Reserve early access below or check out free local <strong>Weaver</strong> / <strong>Dart</strong>.';
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Reserve Goliath';
-      if (dlMetaLine) dlMetaLine.textContent = 'Coming soon · Chewii Cloud Pro · Multi-pass worlds';
-      return;
-    }
-
     if (selectedPkg === 'bundle') {
-      if (dlTitle) dlTitle.textContent = `Chewii Studio + ${spider.name} (Coming Soon)`;
-      if (dlDesc) dlDesc.innerHTML = `Free local desktop app, pre-wired Blender 5.2 bridge, ${spider.short} weights, and matching local vision encoder (<code>mmproj</code>).`;
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Join Early Access';
-      if (dlMetaLine) dlMetaLine.textContent = `Coming soon · Windows & macOS · ${spider.bundleSize}`;
+      if (dlTitle) dlTitle.textContent = `Chewii Studio + ${spider.name} (Free)`;
+      if (dlDesc) dlDesc.innerHTML = `Free local desktop studio, pre-wired Blender 5.2 bridge, ${spider.short} weights, and matching local vision encoder (<code>mmproj</code>).`;
+      if (dlBtnLabel) dlBtnLabel.textContent = 'Join Free Waitlist';
+      if (dlMetaLine) dlMetaLine.textContent = `$0 forever · Windows & macOS · ${spider.bundleSize}`;
     } else if (selectedPkg === 'harness') {
-      if (dlTitle) dlTitle.textContent = 'Chewii Studio Harness Only (Coming Soon)';
-      if (dlDesc) dlDesc.textContent = 'Just the lightweight native desktop app (~45 MB). Best if you already grabbed Weaver or Dart weights separately.';
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Join Early Access';
-      if (dlMetaLine) dlMetaLine.textContent = 'Coming soon · Windows & macOS · ~45 MB';
+      if (dlTitle) dlTitle.textContent = 'Chewii Studio Harness Only (Free)';
+      if (dlDesc) dlDesc.textContent = 'Just the lightweight native desktop studio (~45 MB). Best if you already downloaded Weaver or Dart weights separately.';
+      if (dlBtnLabel) dlBtnLabel.textContent = 'Join Free Waitlist';
+      if (dlMetaLine) dlMetaLine.textContent = '$0 forever · Windows & macOS · ~45 MB';
     } else {
-      if (dlTitle) dlTitle.textContent = `${spider.name} Weights Only (Coming Soon)`;
-      if (dlDesc) dlDesc.innerHTML = `Direct quantized GGUF weights and frozen <code>mmproj</code> vision adapter for creators already running LM Studio or <code>llama.cpp</code>.`;
+      if (dlTitle) dlTitle.textContent = `${spider.name} Weights Only (Free GGUF)`;
+      if (dlDesc) dlDesc.innerHTML = `Direct quantized GGUF weights and frozen <code>mmproj</code> vision encoder for creators already running LM Studio or <code>llama.cpp</code>.`;
       if (dlBtnLabel) dlBtnLabel.textContent = 'Notify at Release';
-      if (dlMetaLine) dlMetaLine.textContent = `Coming soon · GGUF + mmproj · ${spider.modelSize}`;
+      if (dlMetaLine) dlMetaLine.textContent = `$0 forever · GGUF + mmproj · ${spider.modelSize}`;
     }
   }
 
-  document.querySelectorAll('[data-spider]').forEach((card) => {
-    card.addEventListener('click', () => {
-      selectedSpider = card.getAttribute('data-spider') || 'weaver';
-      updateDownloadPanel();
-
+  document.querySelectorAll('[data-spider]').forEach((row) => {
+    row.addEventListener('click', () => {
+      selectedSpider = row.getAttribute('data-spider') || 'weaver';
+      updateDownloadPanel(true);
     });
   });
 
-  const spiderStageEl = document.getElementById('spiderStage');
-  document.querySelectorAll('[data-spider-pick]').forEach((zone) => {
-    const key = zone.getAttribute('data-spider-pick') || 'weaver';
-    zone.addEventListener('click', () => {
+  // Hero Dual-Spider Pedestal interactions (hover fang trace + click selects & syncs!)
+  document.querySelectorAll('[data-spider-pick]').forEach((pedestal) => {
+    const key = pedestal.getAttribute('data-spider-pick') || 'weaver';
+    pedestal.addEventListener('mouseenter', () => flashFangTrace(pedestal));
+    pedestal.addEventListener('focus', () => flashFangTrace(pedestal));
+    pedestal.addEventListener('mouseleave', () => pedestal.classList.remove('is-fang-flashing'));
+    pedestal.addEventListener('click', () => {
       selectedSpider = key;
-      updateDownloadPanel();
-
-    });
-    zone.addEventListener('mouseenter', () => {
-      if (spiderStageEl) spiderStageEl.setAttribute('data-hover', key);
-    });
-    zone.addEventListener('mouseleave', () => {
-      if (spiderStageEl && spiderStageEl.getAttribute('data-hover') === key) {
-        spiderStageEl.removeAttribute('data-hover');
-      }
-    });
-    zone.addEventListener('focus', () => {
-      if (spiderStageEl) spiderStageEl.setAttribute('data-hover', key);
-    });
-    zone.addEventListener('blur', () => {
-      if (spiderStageEl && spiderStageEl.getAttribute('data-hover') === key) {
-        spiderStageEl.removeAttribute('data-hover');
-      }
+      updateDownloadPanel(true);
+      flashFangTrace(pedestal);
     });
   });
 
   document.querySelectorAll('[data-pkg]').forEach((tab) => {
     tab.addEventListener('click', () => {
       selectedPkg = tab.getAttribute('data-pkg') || 'bundle';
-      updateDownloadPanel();
-
+      updateDownloadPanel(false);
     });
   });
 
-  updateDownloadPanel();
+  updateDownloadPanel(false);
 
-
-
-  /* Inline Early-Access Waitlist Handler (Cloudflare Pages /api/waitlist + static preview fallback) */
+  /* ------------------------------------------------------------------------
+     4. Inline Free Early-Access Waitlist Handler
+     ------------------------------------------------------------------------ */
   const waitlistForm = document.getElementById('waitlistForm');
   const waitlistEmail = document.getElementById('waitlistEmail');
   const waitlistStatus = document.getElementById('waitlistStatus');
@@ -286,18 +290,18 @@
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         waitlistStatus.hidden = false;
         waitlistStatus.classList.add('is-error');
-        waitlistStatus.textContent = 'Drop a valid email so Chewii knows where to send your invite.';
+        waitlistStatus.textContent = 'Enter a valid email address so Chewii knows where to send your release link.';
         waitlistEmail.focus();
         return;
       }
       waitlistStatus.classList.remove('is-error');
-      const prevLabel = dlBtnLabel ? dlBtnLabel.textContent : 'Join Early Access';
+      const prevLabel = dlBtnLabel ? dlBtnLabel.textContent : 'Join Free Waitlist';
       if (waitlistSubmitBtn) waitlistSubmitBtn.disabled = true;
       if (dlBtnLabel) dlBtnLabel.textContent = 'Saving...';
 
-      const plan = selectedSpider === 'goliath' ? 'goliath' : (selectedPkg === 'cloud' ? 'cloud' : 'local');
+      const spider = SPIDERS[selectedSpider] || SPIDERS.weaver;
       const cfg = window.CHEWII_WAITLIST || {};
-      const payload = { email, spider: selectedSpider, pkg: selectedPkg, plan, source: 'home-waitlist' };
+      const payload = { email, spider: selectedSpider, pkg: selectedPkg, plan: 'local-free', source: 'home-waitlist' };
       try {
         if (cfg.apiUrl) {
           await fetch(cfg.apiUrl, {
@@ -317,11 +321,11 @@
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
               access_key: cfg.web3formsKey,
-              subject: `New Chewii.dev Waitlist Signup (${SPIDERS[selectedSpider].name})`,
+              subject: `New Chewii.dev Free Early Access Signup (${spider.name})`,
               from_name: 'Chewii.dev Waitlist',
               email,
               botcheck: false,
-              message: `Email: ${email}\nSpider: ${SPIDERS[selectedSpider].name}\nPackage: ${selectedPkg}\nTier: ${plan}\nSource: chewii.dev home waitlist`
+              message: `Email: ${email}\nSpider: ${spider.name}\nPackage: ${selectedPkg}\nSource: chewii.dev home waitlist`
             })
           });
         } else {
@@ -334,14 +338,14 @@
       } catch (_) {}
       try {
         const saved = JSON.parse(localStorage.getItem('chewii_waitlist') || '[]');
-        saved.push({ email, spider: selectedSpider, pkg: selectedPkg, plan, at: new Date().toISOString() });
+        saved.push({ email, spider: selectedSpider, pkg: selectedPkg, plan: 'local-free', at: new Date().toISOString() });
         localStorage.setItem('chewii_waitlist', JSON.stringify(saved.slice(-20)));
       } catch (_) {}
 
       waitlistStatus.hidden = false;
-      waitlistStatus.textContent = 'Spot saved for ' + email + '. One clean ping when ' + SPIDERS[selectedSpider].name + ' drops.';
+      waitlistStatus.textContent = 'Spot saved for ' + email + '. One clean ping when ' + spider.name + ' drops.';
       waitlistEmail.value = '';
-      if (dlBtnLabel) dlBtnLabel.textContent = 'On the list ✓';
+      if (dlBtnLabel) dlBtnLabel.textContent = 'On the list';
       setTimeout(() => {
         if (waitlistSubmitBtn) waitlistSubmitBtn.disabled = false;
         if (dlBtnLabel) dlBtnLabel.textContent = prevLabel;
@@ -350,7 +354,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Modals (Honest Release Preview + First-Launch Redirect Simulation)
+     5. Modals (Free Release Manifest + First-Launch Redirect Preview)
      ------------------------------------------------------------------------ */
   const downloadModal = document.getElementById('downloadModal');
   const firstLaunchModal = document.getElementById('firstLaunchModal');
@@ -379,46 +383,28 @@
   }
 
   function openDownloadManifestModal() {
-    const spider = SPIDERS[selectedSpider];
+    const spider = SPIDERS[selectedSpider] || SPIDERS.weaver;
     let files = [];
     let hw = [];
 
-    if (selectedPkg === 'cloud') {
-      if (modalPill) modalPill.textContent = 'Chewii Cloud · Upcoming Tier';
-      if (modalTitle) modalTitle.textContent = 'Chewii Studio + Chewii Cloud';
-      if (modalDesc) modalDesc.textContent = 'Install the exact same 45 MB desktop app and toggle Chewii Cloud whenever you want laptop-friendly Weaver or cloud-exclusive Goliath.';
-      files = [
-        HARNESS_FILE,
-        { name: 'api.chewii.dev · Hosted Weaver 3.0', size: 'Cloud MoE', sha: '1M context · Zero local VRAM required' },
-        { name: 'api.chewii.dev · Hosted Goliath', size: 'Cloud Pro', sha: 'Multi-pass 3D & full-world pipeline' }
-      ];
-      hw = ['Runs on any laptop', 'Local Blender 5.2 for 3D', 'Optional monthly plan'];
-      if (modalHarnessInline) modalHarnessInline.hidden = true;
-    } else if (selectedPkg === 'harness') {
-      if (modalPill) modalPill.textContent = 'Release Preview · Harness Only';
-      if (modalTitle) modalTitle.textContent = 'Chewii Studio Harness (Windows)';
-      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Here is the exact desktop installer manifest.';
+    if (selectedPkg === 'harness') {
+      if (modalPill) modalPill.textContent = 'Free Release · Harness Only';
+      if (modalTitle) modalTitle.textContent = 'Chewii Studio Harness';
+      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Exact native desktop installer manifest:';
       files = [HARNESS_FILE];
-      hw = ['Windows 10/11 x64', '~45.2 MB installer', 'Pairs with Weaver or Dart'];
+      hw = ['Windows & macOS', '~45.2 MB installer', '$0 forever'];
       if (modalHarnessInline) modalHarnessInline.hidden = false;
-    } else if (selectedSpider === 'goliath') {
-      if (modalPill) modalPill.textContent = 'Roadmap Preview · Coming Soon';
-      if (modalTitle) modalTitle.textContent = 'Chewii Goliath (Workstation Spec)';
-      if (modalDesc) modalDesc.textContent = 'Goliath is currently in training and visual evaluation. Planned release files and target hardware:';
-      files = [...spider.files];
-      hw = [spider.vram, 'GGUF + mmproj', 'Upcoming Release'];
-      if (modalHarnessInline) modalHarnessInline.hidden = true;
     } else if (selectedPkg === 'bundle') {
-      if (modalPill) modalPill.textContent = 'Release Preview · Full Bundle';
+      if (modalPill) modalPill.textContent = 'Free Release · Full Bundle';
       if (modalTitle) modalTitle.textContent = `Chewii Studio + ${spider.name}`;
-      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Here is the exact bundle manifest ready for launch:';
+      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Exact free bundle manifest ready for launch:';
       files = [HARNESS_FILE, ...spider.files];
-      hw = ['Windows 10/11 x64', spider.vram, `Total ${spider.bundleSize}`];
+      hw = ['Windows & macOS', spider.vram, `Total ${spider.bundleSize}`];
       if (modalHarnessInline) modalHarnessInline.hidden = true;
     } else {
-      if (modalPill) modalPill.textContent = 'Release Preview · GGUF + Vision';
+      if (modalPill) modalPill.textContent = 'Free Release · GGUF + Vision';
       if (modalTitle) modalTitle.textContent = `${spider.name} (Weights Only)`;
-      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Drop these files straight into LM Studio or llama.cpp:';
+      if (modalDesc) modalDesc.textContent = 'Drop these quantized files straight into Chewii Studio, LM Studio, or llama.cpp:';
       files = [...spider.files];
       hw = ['LM Studio / llama.cpp', spider.vram, `Total ${spider.modelSize}`];
       if (modalHarnessInline) modalHarnessInline.hidden = true;
@@ -452,8 +438,7 @@
   document.getElementById('flGoModelsBtn')?.addEventListener('click', closeModals);
   document.getElementById('flSwitchBundleBtn')?.addEventListener('click', () => {
     selectedPkg = 'bundle';
-    updateDownloadPanel();
-
+    updateDownloadPanel(false);
     openDownloadManifestModal();
   });
 
@@ -466,7 +451,7 @@
     });
     const payload = `${modalTitle?.textContent || 'Chewii'}\n${lines.join('\n')}`;
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(payload).catch(() => {});
-    btn.textContent = 'Copied ✓';
+    btn.textContent = 'Copied';
     setTimeout(() => { btn.textContent = 'Copy manifest'; }, 1600);
   });
 
@@ -478,7 +463,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Mobile Menu & Subtle Scroll Reveals
+     6. Mobile Menu & Staggered Scroll Reveals
      ------------------------------------------------------------------------ */
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -503,6 +488,16 @@
   });
 
   const reveals = document.querySelectorAll('.reveal');
+  function revealInViewport() {
+    const vh = window.innerHeight || 900;
+    reveals.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.05 && rect.bottom > -120) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -513,9 +508,13 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.02, rootMargin: '0px 0px 80px 0px' }
     );
     reveals.forEach((el) => io.observe(el));
+    revealInViewport();
+    window.addEventListener('scroll', revealInViewport, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
+    setTimeout(revealInViewport, 320);
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
   }

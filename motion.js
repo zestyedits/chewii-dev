@@ -1,6 +1,6 @@
 /* ==========================================================================
    Chewii.dev | Silky Orb-Weaver Motion Engine
-   - Cross-page silk fade transitions (zero harsh "slap" between Home/Pricing/Sign in)
+   - Cross-page silk fade transitions (Home <-> Early Access)
    - Custom ease-out-expo anchor glide on nav clicks
    - Subtle spring-damped mouse-wheel glide (respects reduced-motion & trackpads)
    - Whisper-thin right-edge spider-silk scroll thread with gliding dewdrop
@@ -35,7 +35,7 @@
     silkBead = rail.querySelector('.silk-scroll-bead');
   }
 
-  /* 3. Smooth Spring-Interpolated Scroll Engine (Custom Anchor Glide + Silky Mouse Wheel) */
+  /* 3. Smooth Spring-Interpolated Scroll Engine */
   let targetY = window.scrollY;
   let currentY = window.scrollY;
   let isGliding = false;
@@ -56,15 +56,13 @@
       silkBead.style.top = pct;
     }
 
-    // Gentle 3D depth parallax on the Hero 3-Spider stage
     const stage = document.getElementById('spiderStage');
     if (stage && y < window.innerHeight * 1.15) {
-      stage.style.transform = `translate3d(0, ${(y * -0.055).toFixed(1)}px, 0)`;
+      stage.style.transform = `translate3d(0, ${(y * -0.045).toFixed(1)}px, 0)`;
     }
   }
 
-  // Smooth custom anchor glide (easeOutExpo feel — swift silk zip, velvety landing)
-  function glideToY(destY, duration = 860) {
+  function glideToY(destY, duration = 840) {
     if (reduceMotion) {
       window.scrollTo(0, destY);
       return;
@@ -81,7 +79,6 @@
     function step(now) {
       const elapsed = now - t0;
       const t = Math.min(1, elapsed / duration);
-      // Quintic-expo silk settle curve
       const ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
       const nextY = startY + delta * ease;
       window.scrollTo(0, nextY);
@@ -97,7 +94,6 @@
     anchorAnimId = requestAnimationFrame(step);
   }
 
-  // Silky momentum mouse-wheel loop (desktop stepped wheels only; leaves native trackpads untouched!)
   function runWheelLoop() {
     const diff = targetY - currentY;
     if (Math.abs(diff) < 0.45) {
@@ -118,12 +114,9 @@
     window.addEventListener(
       'wheel',
       (e) => {
-        // Respect zoom (Ctrl+wheel), horizontal scroll, modals, or scrollable inner panes
         if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         if (document.body.classList.contains('no-scroll')) return;
 
-        // Detect fine pixel trackpad gestures vs classic stepped mouse wheel:
-        // Classic mouse wheel sends |deltaY| >= 40 in discrete ticks; give it lush silk inertia!
         const isTrackpad = e.deltaMode === 0 && Math.abs(e.deltaY) < 42;
         if (isTrackpad) return;
 
@@ -161,7 +154,7 @@
 
   updateVisualScrollEffects(window.scrollY);
 
-  /* 4. Intercept Same-Page Anchor Links + Cross-Page Navigation Links (Zero "SLAP"!) */
+  /* 4. Intercept Same-Page Anchor Links + Cross-Page Navigation Links */
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href]');
     if (!link) return;
@@ -178,19 +171,17 @@
       (url.pathname.endsWith('/index.html') && window.location.pathname.endsWith('/')) ||
       (window.location.pathname.endsWith('/index.html') && url.pathname.endsWith('/'));
 
-    // Same-page hash glide
     if (samePage && url.hash) {
       const target = document.querySelector(url.hash);
       if (target) {
         e.preventDefault();
         const y = url.hash === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 68;
-        glideToY(y, 880);
+        glideToY(y, 840);
         history.pushState(null, '', url.hash);
         return;
       }
     }
 
-    // Cross-page silk transition (e.g. Home -> Pricing -> Sign in -> Home)
     if (!samePage && !reduceMotion) {
       e.preventDefault();
       docEl.classList.add('page-leaving');
@@ -200,13 +191,12 @@
     }
   });
 
-  /* 5. Staggered Silk-Unfurl Reveals Across Grids & Subpage Cards */
-  document.querySelectorAll('.highlights-grid .highlight-card, .spider-grid .spider-card, .pricing-grid .price-card, .quick-notes-row .quick-note').forEach((card, idx) => {
-    const colIndex = idx % 3;
-    card.style.setProperty('--stagger-delay', `${colIndex * 75}ms`);
+  /* 5. Staggered Silk-Unfurl Reveals */
+  document.querySelectorAll('.bento-grid .bento-card').forEach((card, idx) => {
+    const colIndex = idx % 2;
+    card.style.setProperty('--stagger-delay', `${colIndex * 85}ms`);
   });
 
-  // Smooth arrival if landing on a #hash from another page (e.g. Pricing -> index.html#models)
   if (window.location.hash && window.location.hash !== '#top') {
     const target = document.querySelector(window.location.hash);
     if (target && !reduceMotion) {
