@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chewii Studio | Chewii.dev</title>
+  <meta name="description" content="Explore Chewii Studio: a free, lightweight local desktop workshop with live Blender 3D forging, swipe-to-teach Taste Arena, 1-click Undo, thought queuing, and a chill, honest voice." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="canonical" href="https://chewii.dev/harness.html" />
+  <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
+  <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261218b" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="ambient-halo" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar-wrap" role="banner">
+    <nav class="whisper-island" aria-label="Primary navigation">
+      <a href="index.html" class="island-brand-link" aria-label="Chewii.dev home">
+        <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
+        <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
+      </a>
+
+      <div class="island-links">
+        <a href="workflow.html" class="island-link">Workflow</a>
+        <a href="harness.html" class="island-link is-current" aria-current="page">Studio</a>
+        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="specs.html" class="island-link">Nerd Specs</a>
+      </div>
+
+      <div class="island-right">
+        <a href="signin.html" class="btn-nav-cta">
+          <span>Early Access</span>
+          <span class="btn-well btn-well--sm" aria-hidden="true">
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="workflow.html" class="mobile-link">Workflow</a>
+      <a href="harness.html" class="mobile-link is-current">Studio</a>
+      <a href="spiders.html" class="mobile-link">Spiders</a>
+      <a href="specs.html" class="mobile-link">Nerd Specs</a>
+      <a href="signin.html" class="btn-primary mobile-cta-btn">
+        <span>Join Free Early Access</span>
+        <span class="btn-well" aria-hidden="true">
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- PAGE HERO + INTERACTIVE CHEWII MASCOT -->
+    <section id="page-stage" class="page-hero" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="page-hero-grid">
+          <div class="page-hero-copy">
+            <span class="chapter-eyebrow">02 / The Studio</span>
+            <h1 id="studio-heading" class="page-hero-title">
+              A creative workshop.<br />
+              Not another blank chat box.
+            </h1>
+            <p class="page-hero-lead">
+              Anyone can slap a text input on top of an AI model and call it a day. Chewii Studio is a lightweight (~45 MB) free desktop app that plugs straight into Blender, checks your real code, remembers your aesthetic taste, and stays out of your way.
+            </p>
+          </div>
+
+          <div class="mascot-inline">
+            <button type="button" class="mascot-btn" id="mascotBtn" aria-label="Tap Chewii the spider for a quip">
+              <img
+                src="assets/spider_idle.png"
+                alt="Chewii, a fuzzy jumping spider with emerald iridescent fangs"
+                class="mascot-sprite--sm"
+                id="mascotSprite"
+                width="64"
+                height="64"
+              />
+              <span class="mascot-shadow--sm" aria-hidden="true"></span>
+            </button>
+            <div>
+              <p class="speech-whisper" id="mascotSpeech" aria-live="polite">Ready to build something that actually touches the floor?</p>
+              <span class="mascot-tap-hint">Tap Chewii to say hi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 1: FLUSH 1PX HAIRLINE WORKSHOP GRID (Cursor-Reactive Spotlight, Zero Nested Boxes) -->
+    <section class="section section--band-alt" aria-labelledby="inside-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <h2 id="inside-heading" class="sr-only">What lives inside Chewii Studio</h2>
+
+        <div class="hairline-grid spotlight-surface">
+          <!-- 01 -->
+          <article class="hairline-cell reveal">
+            <svg class="card-web card-web--tr" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-4.5 50.3"/><path d="M160 0 L20.8 101.1"/><path d="M160 0 L61.3 140.9"/><path d="M160 0 L112.6 165.3"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M132.0 0.0 Q135.9 3.6 133.2 8.2 Q138.2 10.9 137.3 16.5 Q142.9 17.4 143.9 22.9 Q149.5 22.0 152.3 26.9 Q156.6 24.1 160.0 28.0"/>
+                <path d="M104.0 0.0 Q111.8 7.2 106.4 16.4 Q116.4 21.7 114.7 32.9 Q125.9 34.7 127.9 45.9 Q139.0 44.0 144.6 53.8 Q153.2 48.2 160.0 56.0"/>
+                <path d="M72.0 0.0 Q84.3 11.3 75.8 25.7 Q91.5 34.2 88.8 51.7 Q106.3 54.6 109.5 72.1 Q127.0 69.1 135.7 84.6 Q149.3 75.8 160.0 88.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="114.7" cy="32.9" r="1.35"/><circle cx="109.5" cy="72.1" r="1.4"/></g>
+            </svg>
+            <div class="cell-head">
+              <span class="cell-num">01</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">3D Workshop</span>
+            </div>
+            <h3 class="cell-title">Real Blender building, zero floating chairs</h3>
+            <p class="cell-body">
+              Ask for a prop, piece of furniture, or architectural detail in plain English. Chewii builds it directly in Blender with clean materials and studio lighting, inspects four angles with its own eyes, and gives you a 360° turntable plus ready-to-use files.
+            </p>
+          </article>
+
+          <!-- 02 -->
+          <article class="hairline-cell reveal">
+            <svg class="card-web card-web--br" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L13.4 53.4"/><path d="M160 0 L42.3 102.3"/><path d="M160 0 L89.2 139.0"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
+                <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0" opacity="0.55"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="111.7" cy="42.0" r="1.4"/></g>
+            </svg>
+            <div class="cell-head">
+              <span class="cell-num">02</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">Taste Arena</span>
+            </div>
+            <h3 class="cell-title">Swipe Yay or Nae to teach Chewii your vibe</h3>
+            <p class="cell-body">
+              Hard to explain your style in words? Just vote Yay or Nae across 3D props, textures, UI designs, and lighting moods. Every vote sticks across future chats so Chewii remembers what you love—and what you hate.
+            </p>
+          </article>
+
+          <!-- 03 -->
+          <article class="hairline-cell reveal">
+            <svg class="card-web card-web--tr" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-2.3 43.5"/><path d="M160 0 L19.1 91.5"/><path d="M160 0 L56.6 132.4"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M134.0 0.0 Q137.6 3.0 134.9 6.7 Q139.3 9.2 138.2 14.2 Q143.3 15.3 144.0 20.5 Q149.4 20.0 152.0 24.7 Q156.5 22.3 160.0 26.0"/>
+                <path d="M108.0 0.0 Q115.1 5.9 109.8 13.5 Q118.7 18.4 116.4 28.3 Q126.6 30.6 128.0 41.0 Q138.8 39.9 143.9 49.5 Q152.9 44.7 160.0 52.0" opacity="0.55"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="128.0" cy="41.0" r="1.35"/></g>
+            </svg>
+            <div class="cell-head">
+              <span class="cell-num">03</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">ADHD-Friendly Flow</span>
+            </div>
+            <h3 class="cell-title">Queue three thoughts before you forget them</h3>
+            <p class="cell-body">
+              Have a sudden idea mid-render? Hit Enter to line it up, reorder or drop queued thoughts anytime, or ask a quick side question while the main task keeps rolling. Built for real human brains that bounce around.
+            </p>
+          </article>
+
+          <!-- 04 -->
+          <article class="hairline-cell reveal">
+            <svg class="card-web card-web--br" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-4.5 50.3"/><path d="M160 0 L20.8 101.1"/><path d="M160 0 L61.3 140.9"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M132.0 0.0 Q135.9 3.6 133.2 8.2 Q138.2 10.9 137.3 16.5 Q142.9 17.4 143.9 22.9 Q149.5 22.0 152.3 26.9 Q156.6 24.1 160.0 28.0"/>
+                <path d="M104.0 0.0 Q111.8 7.2 106.4 16.4 Q116.4 21.7 114.7 32.9 Q125.9 34.7 127.9 45.9 Q139.0 44.0 144.6 53.8 Q153.2 48.2 160.0 56.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="114.7" cy="32.9" r="1.35"/></g>
+            </svg>
+            <div class="cell-head">
+              <span class="cell-num">04</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">Safety Net</span>
+            </div>
+            <h3 class="cell-title">Tests real code. Keeps a 1-click Undo button.</h3>
+            <p class="cell-body">
+              Before saving edits, Chewii runs your real compiler or tests and tucks away an invisible snapshot of your files. Plus strict folder sandboxing means Chewii only ever touches the project folder you explicitly hand it.
+            </p>
+          </article>
+
+          <!-- 05 -->
+          <article class="hairline-cell reveal">
+            <svg class="card-web card-web--tr" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L13.4 53.4"/><path d="M160 0 L42.3 102.3"/><path d="M160 0 L89.2 139.0"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M128.0 0.0 Q132.6 4.8 129.9 10.9 Q136.0 14.1 135.8 21.0 Q142.9 21.9 145.5 28.5 Q153.5 27.1 160.0 32.0"/>
+                <path d="M96.0 0.0 Q105.2 9.7 99.9 21.9 Q112.0 28.3 111.7 42.0 Q125.7 43.9 130.9 57.0 Q147.0 54.1 160.0 64.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="99.9" cy="21.9" r="1.3"/></g>
+            </svg>
+            <div class="cell-head">
+              <span class="cell-num">05</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">Everyday Range</span>
+            </div>
+            <h3 class="cell-title">Great at normal life &amp; everyday coding too</h3>
+            <p class="cell-body">
+              Writing a book, organizing a messy desk, fixing a Python script, or untangling SQL? Chewii keeps game-dev jargon out of normal conversations—no accidentally telling you to “set your real-life coffee mug to Z = 0.”
+            </p>
+          </article>
+
+          <!-- 06 -->
+          <article class="hairline-cell reveal">
+            <svg class="card-web card-web--br" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
+                <path d="M160 0 L-2.3 43.5"/><path d="M160 0 L19.1 91.5"/><path d="M160 0 L56.6 132.4"/>
+              </g>
+              <g class="web-rings" stroke="currentColor" stroke-width="0.75">
+                <path d="M134.0 0.0 Q137.6 3.0 134.9 6.7 Q139.3 9.2 138.2 14.2 Q143.3 15.3 144.0 20.5 Q149.4 20.0 152.0 24.7 Q156.5 22.3 160.0 26.0"/>
+                <path d="M108.0 0.0 Q115.1 5.9 109.8 13.5 Q118.7 18.4 116.4 28.3 Q126.6 30.6 128.0 41.0 Q138.8 39.9 143.9 49.5 Q152.9 44.7 160.0 52.0" opacity="0.52"/>
+              </g>
+              <g class="web-dew" fill="currentColor"><circle cx="128.0" cy="41.0" r="1.35"/></g>
+            </svg>
+            <div class="cell-head">
+              <span class="cell-num">06</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">Human Voice</span>
+            </div>
+            <h3 class="cell-title">Answer first. Dry wit. Zero made-up links.</h3>
+            <p class="cell-body">
+              No robotic corporate essays. Chewii gives you the straight answer up front in short digestible steps, sprinkles in laid-back humor when it fits, and plainly admits when a web lookup comes up empty.
+            </p>
+          </article>
+        </div>
+
+        <!-- Quiet Companion Engines Strip -->
+        <div class="reveal" style="margin-top: 52px;" aria-label="Companion creative tools">
+          <div class="engine-strip">
+            <span class="engine-strip-label">Plays nice with</span>
+            <div class="engine-strip-links">
+              <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
+                Blender 5.2 / 5.3 <span class="engine-tag">3D Forge ↗</span>
+              </a>
+              <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.8 ↗</a>
+              <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal 5.9 ↗</a>
+              <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity 6.7 LTS ↗</a>
+              <a href="https://create.roblox.com/" target="_blank" rel="noopener noreferrer" class="engine-link">Roblox Studio ↗</a>
+            </div>
+          </div>
+          <p style="margin-top: 14px; font-size: 13.5px; color: var(--muted);">
+            Zero Docker containers, zero hidden background databases, zero telemetry. Just one lightweight app that respects your hard drive.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT CHAPTER RAIL -->
+    <section class="next-chapter-band" aria-label="Next page">
+      <div class="container next-chapter-inner">
+        <a href="spiders.html" class="next-chapter-link">
+          <span class="next-chapter-kicker">Next room · 03 / Spiders</span>
+          <span class="next-chapter-title" data-vt-title>
+            Not sure which Spider fits your computer? Let’s check
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
+              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="next-chapter-side">
+          <a href="specs.html" class="inline-link-btn">
+            <span>Skip straight to Nerd Specs</span>
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="index.html" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="spiders.html">Spiders</a>
+        <a href="specs.html">Nerd Specs</a>
+        <a href="signin.html">Early Access</a>
+        <a href="mailto:support@chewii.dev">support@chewii.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="motion.js?v=20261218b"></script>
+  <script src="app.js?v=20261218b"></script>
+</body>
+</html>

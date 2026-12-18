@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Early Access | Chewii.dev</title>
-  <meta name="description" content="Reserve your spot on the free Chewii.dev early access list for Chewii Studio, Weaver (35B MoE), and Dart (9B)." />
+  <meta name="description" content="Reserve your spot on the free Chewii.dev early access list for Chewii Studio, Weaver, and Dart — $0 forever on your own Windows PC or Mac." />
   <meta name="theme-color" content="#0a0b0e" />
+  <link rel="canonical" href="https://chewii.dev/signin.html" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
@@ -13,45 +14,70 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261218a" />
+  <link rel="stylesheet" href="styles.css?v=20261218b" />
 </head>
 <body>
+  <a href="#page-stage" class="skip-link">Skip to content</a>
+
   <div class="ambient-halo" aria-hidden="true"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <header class="topbar-wrap" role="banner">
     <nav class="whisper-island" aria-label="Primary navigation">
-      <a href="index.html#top" class="island-brand-link" aria-label="Chewii.dev home">
+      <a href="index.html" class="island-brand-link" aria-label="Chewii.dev home">
         <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
         <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
       </a>
 
       <div class="island-links">
-        <a href="index.html#workflow" class="island-link">Workflow</a>
-        <a href="index.html#features" class="island-link">Harness</a>
-        <a href="index.html#models" class="island-link">Spiders</a>
+        <a href="workflow.html" class="island-link">Workflow</a>
+        <a href="harness.html" class="island-link">Studio</a>
+        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="specs.html" class="island-link">Nerd Specs</a>
       </div>
 
       <div class="island-right">
-        <a href="index.html#waitlist" class="btn-nav-cta">
-          <span>Get Early Access</span>
+        <a href="signin.html" class="btn-nav-cta" aria-current="page">
+          <span>Early Access</span>
           <span class="btn-well btn-well--sm" aria-hidden="true">
             <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
               <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
         </a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
       </div>
     </nav>
   </header>
 
-  <main class="auth-stage">
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="workflow.html" class="mobile-link">Workflow</a>
+      <a href="harness.html" class="mobile-link">Studio</a>
+      <a href="spiders.html" class="mobile-link">Spiders</a>
+      <a href="specs.html" class="mobile-link">Nerd Specs</a>
+      <a href="signin.html" class="btn-primary mobile-cta-btn">
+        <span>Join Free Early Access</span>
+        <span class="btn-well" aria-hidden="true">
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main id="page-stage" class="auth-stage">
     <div class="auth-wrap">
       <div class="auth-mascot">
         <img src="assets/spider_wave.png" alt="Chewii waving hello" width="76" height="76" class="auth-mascot-img" />
       </div>
 
-      <div class="bezel-shell auth-bezel">
+      <div class="bezel-shell">
         <div class="auth-card">
           <svg class="card-web card-web--tr card-web--compact" viewBox="0 0 160 160" fill="none" aria-hidden="true">
             <g class="web-spokes" stroke="currentColor" stroke-width="0.8">
@@ -68,33 +94,35 @@
           </svg>
 
           <span class="chapter-eyebrow" style="margin-bottom: 10px;">Free Local Release · $0 Forever</span>
-          <h1 class="auth-title" id="authTitle">Join the free early access list.</h1>
-          <p class="auth-sub" id="authSub">Chewii Studio, Weaver (35B MoE), and Dart (9B) are completely free to run locally. Drop your email and we will send one clean link the moment public downloads open.</p>
+          <h1 class="auth-title page-hero-title" id="authTitle">Grab your free early access spot.</h1>
+          <p class="auth-sub" id="authSub">
+            Chewii Studio, Dart, and Weaver are 100% free to run on your own machine. Drop your email and we’ll send one clean download link the moment public builds open. No spam—promise.
+          </p>
 
-          <form class="auth-form" id="authForm" novalidate style="margin-top: 22px;">
+          <form class="auth-form" id="authForm" novalidate>
             <label class="auth-field">
               <span class="auth-label">Email</span>
               <input type="email" id="authEmail" class="auth-input" placeholder="you@studio.dev" autocomplete="email" required />
             </label>
 
             <label class="auth-field">
-              <span class="auth-label">Which Spider fits your rig?</span>
+              <span class="auth-label">Which Spider sounds right for your computer?</span>
               <select id="authSpider" class="auth-input">
-                <option value="weaver">Chewii Weaver — 35B MoE (24 GB+ VRAM)</option>
-                <option value="dart">Chewii Dart — 9B Dense (12–16 GB VRAM)</option>
-                <option value="both">Both Weaver + Dart (Dual-Spider)</option>
+                <option value="unsure">Not sure yet — help me choose at launch!</option>
+                <option value="dart">Dart — Laptops, 16 GB Macs &amp; normal gaming PCs</option>
+                <option value="weaver">Weaver — Beefy desktop GPUs (24 GB+) or 32 GB+ Macs</option>
+                <option value="both">Both Weaver + Dart (Tag-Team Mode)</option>
               </select>
             </label>
 
             <label class="auth-field">
-              <span class="auth-label">What do you build with? <span style="color:#6b7080;">(optional)</span></span>
+              <span class="auth-label">What do you like making? <span style="color:#6b7080;">(optional)</span></span>
               <select id="authEngine" class="auth-input">
-                <option value="Blender + Godot">Blender + Godot</option>
-                <option value="Blender + Unreal Engine">Blender + Unreal Engine</option>
-                <option value="Blender + Unity">Blender + Unity</option>
-                <option value="Roblox Studio">Roblox Studio</option>
-                <option value="Full-Stack / Everyday Dev">Full-Stack / Everyday Dev</option>
-                <option value="Blender 3D Art & Design">Blender 3D Art &amp; Design</option>
+                <option value="Blender + Games">3D Models &amp; Game Engines (Blender / Godot / Unreal)</option>
+                <option value="Roblox Studio">Roblox Worlds &amp; Scripting</option>
+                <option value="Everyday Coding & Web">Everyday Coding, Apps &amp; Web</option>
+                <option value="Writing & Creative Projects">Writing, Brainstorming &amp; Everyday Life</option>
+                <option value="Just Curious About Local AI">Brand new to local AI — just curious!</option>
               </select>
             </label>
 
@@ -111,21 +139,44 @@
           <div class="auth-status" id="authStatus" hidden></div>
 
           <p class="auth-foot-note">
-            No subscriptions. No telemetry. One launch ping when the spiders are loose. <a href="index.html#models" class="auth-inline-link">Back to chewii.dev ↗</a>
+            Want help picking a Spider first? <a href="spiders.html" class="auth-inline-link">Take the 10-second computer check ↗</a>
           </p>
         </div>
       </div>
     </div>
   </main>
 
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="index.html" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="harness.html">Studio</a>
+        <a href="spiders.html">Spiders</a>
+        <a href="specs.html">Nerd Specs</a>
+        <a href="mailto:support@chewii.dev">support@chewii.dev</a>
+      </div>
+    </div>
+  </footer>
+
   <script src="waitlist-config.js"></script>
-  <script src="motion.js?v=20261218a"></script>
+  <script src="motion.js?v=20261218b"></script>
+  <script src="app.js?v=20261218b"></script>
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
       const spiderParam = params.get('spider');
       const authSpider = document.getElementById('authSpider');
-      if (authSpider && spiderParam && ['weaver', 'dart', 'both'].includes(spiderParam)) {
+      if (authSpider && spiderParam && ['unsure', 'weaver', 'dart', 'both'].includes(spiderParam)) {
         authSpider.value = spiderParam;
       }
 
@@ -138,12 +189,12 @@
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           const email = (document.getElementById('authEmail')?.value || '').trim();
-          const spider = (authSpider?.value || 'weaver').trim();
+          const spider = (authSpider?.value || 'unsure').trim();
           const engine = (document.getElementById('authEngine')?.value || '').trim();
           if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             authStatus.hidden = false;
             authStatus.classList.add('is-error');
-            authStatus.textContent = 'Enter a valid email address so Chewii knows where to send your release link.';
+            authStatus.textContent = 'Enter a valid email address so Chewii knows where to send your free release link.';
             return;
           }
           authStatus.classList.remove('is-error');
@@ -156,19 +207,19 @@
             if (cfg.apiUrl) {
               await fetch(cfg.apiUrl, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify(payload)
               });
             } else if (cfg.formspreeUrl) {
               await fetch(cfg.formspreeUrl, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify(payload)
               });
             } else if (cfg.web3formsKey) {
               await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({
                   access_key: cfg.web3formsKey,
                   subject: `New Chewii.dev Free Early Access Signup (${spider})`,
@@ -192,7 +243,7 @@
             localStorage.setItem('chewii_waitlist', JSON.stringify(saved.slice(-20)));
           } catch (_) {}
           authStatus.hidden = false;
-          authStatus.innerHTML = `Spot saved for <strong>${email.replace(/</g, '&lt;')}</strong>. One clean email when public builds drop.`;
+          authStatus.innerHTML = `Spot saved for <strong>${email.replace(/</g, '&lt;')}</strong>. One clean email when the spiders are loose.`;
           authSubmitLabel.textContent = 'Spot Reserved';
           setTimeout(() => {
             authSubmitBtn.disabled = false;

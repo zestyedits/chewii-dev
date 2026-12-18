@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Workflow | Chewii.dev</title>
+  <meta name="description" content="See how Chewii actually feels to work with: ask side questions while a render runs, steer changes without restarting, verify code with 1-click Undo, and inspect real Blender 3D models." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="canonical" href="https://chewii.dev/workflow.html" />
+  <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
+  <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261218b" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="ambient-halo" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar-wrap" role="banner">
+    <nav class="whisper-island" aria-label="Primary navigation">
+      <a href="index.html" class="island-brand-link" aria-label="Chewii.dev home">
+        <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
+        <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
+      </a>
+
+      <div class="island-links">
+        <a href="workflow.html" class="island-link is-current" aria-current="page">Workflow</a>
+        <a href="harness.html" class="island-link">Studio</a>
+        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="specs.html" class="island-link">Nerd Specs</a>
+      </div>
+
+      <div class="island-right">
+        <a href="signin.html" class="btn-nav-cta">
+          <span>Early Access</span>
+          <span class="btn-well btn-well--sm" aria-hidden="true">
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="workflow.html" class="mobile-link is-current">Workflow</a>
+      <a href="harness.html" class="mobile-link">Studio</a>
+      <a href="spiders.html" class="mobile-link">Spiders</a>
+      <a href="specs.html" class="mobile-link">Nerd Specs</a>
+      <a href="signin.html" class="btn-primary mobile-cta-btn">
+        <span>Join Free Early Access</span>
+        <span class="btn-well" aria-hidden="true">
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- PAGE HERO -->
+    <section id="page-stage" class="page-hero" aria-labelledby="wf-heading">
+      <div class="container">
+        <div class="page-hero-copy">
+          <span class="chapter-eyebrow">01 / Live Workflow</span>
+          <h1 id="wf-heading" class="page-hero-title">
+            Talk while it works.<br />
+            Watch it check its own work.
+          </h1>
+          <p class="page-hero-lead">
+            Most local AI freezes your screen while it thinks, loses the plot if you interrupt, and hands you broken code with a confident smile. Chewii feels more like sitting next to a fast, dryly funny studio partner who actually tests things before showing you.
+          </p>
+        </div>
+
+        <div class="page-jump-rail" aria-label="Workflow chapters">
+          <a href="#mid-task" class="jump-link"><span>01</span> Talk mid-task</a>
+          <a href="#self-check" class="jump-link"><span>02</span> Checks its own code</a>
+          <a href="#eyes-on-3d" class="jump-link"><span>03</span> Eyes on its own 3D art</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 1: MID-TASK STEERING & SIDE TALK (Frameless Open Vertical Beat Rail) -->
+    <section id="mid-task" class="section section--band-alt" aria-labelledby="midtask-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="wf-split reveal">
+          <div>
+            <span class="chapter-eyebrow">Part 01 · Never freeze up</span>
+            <h2 id="midtask-heading" class="section-title">Don’t sit around staring at a loading bar.</h2>
+            <p class="section-lead">
+              Creative brains rarely think in neat straight lines. While Weaver is busy rendering an image or building a 3D prop, you can fire off a random side question, queue up three follow-up ideas with Enter, or change colors mid-build without wiping your progress.
+            </p>
+            <div class="wf-meta-actions">
+              <button type="button" class="btn-secondary btn-sm" id="replayBeatsBtn">Replay this moment</button>
+              <span class="wf-tiny-note">Ask “How’s it going?” → instant status</span>
+            </div>
+          </div>
+
+          <div class="beat-rail" aria-label="Live mid-render steering sequence">
+            <button type="button" class="beat-item is-active" data-beat="1" aria-current="step">
+              <span class="beat-kicker">Step 01 · Main job running (Weaver)</span>
+              <div class="beat-quote">“Sculpt a weathered ceramic teapot on an oak tabletop.”</div>
+              <p class="beat-result">Chewii auto-detects that you want a 3D build—no hunting through mode dropdowns—and starts forging locally on your GPU.</p>
+            </button>
+
+            <button type="button" class="beat-item beat-item--sky" data-beat="2" aria-current="false">
+              <span class="beat-kicker">Step 02 · Side question answered in 0.6s (Dart)</span>
+              <div class="beat-quote">“Quick question — what makes glazed porcelain look glossy?”</div>
+              <p class="beat-result">Instead of making you wait, Dart jumps in and answers in under a second right inside your chat while Weaver keeps sculpting untouched.</p>
+            </button>
+
+            <button type="button" class="beat-item" data-beat="3" aria-current="false">
+              <span class="beat-kicker">Step 03 · Live change of mind (Zero restart)</span>
+              <div class="beat-quote">“Actually, make the glaze cobalt blue instead.”</div>
+              <p class="beat-result">Chewii keeps the teapot’s shape intact, swaps the glaze color live, and cleanly picks up anything else you queued right after.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: CHECKS ITS OWN HOMEWORK (Frameless Inline Diff Stream) -->
+    <section id="self-check" class="section section--band-base" aria-labelledby="selfcheck-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="wf-split wf-split--reverse reveal">
+          <!-- Left: Clean Frameless Inline Diff Stream (Zero Chat Bubbles) -->
+          <div class="diff-stage" aria-label="Surgical code fix example">
+            <div class="diff-head">
+              <span>routes/items.py · lines 44–50</span>
+              <span class="diff-status">14 / 14 tests green</span>
+            </div>
+            <div class="diff-lines">
+              <div class="diff-line"><span class="diff-ln">44</span><span> </span><span>def normalize_slug(raw: str) -&gt; str:</span></div>
+              <div class="diff-line diff-line--del"><span class="diff-ln">45</span><span>-</span><span>    return raw.strip().lower()</span></div>
+              <div class="diff-line diff-line--add"><span class="diff-ln">45</span><span>+</span><span>    clean = unicodedata.normalize("NFKD", raw.strip())</span></div>
+              <div class="diff-line diff-line--add"><span class="diff-ln">46</span><span>+</span><span>    ascii_only = clean.encode("ascii", "ignore").decode()</span></div>
+              <div class="diff-line diff-line--add"><span class="diff-ln">47</span><span>+</span><span>    return ascii_only.lower()</span></div>
+              <div class="diff-line"><span class="diff-ln">48</span><span> </span><span></span></div>
+              <div class="diff-line"><span class="diff-ln">49</span><span> </span><span># Verified locally: "café" -&gt; "cafe" (0 regressions)</span></div>
+            </div>
+            <div class="diff-foot">
+              <span>Only 3 lines touched · Zero full-file rewrites</span>
+              <strong>1-Click Undo Armed</strong>
+            </div>
+          </div>
+
+          <!-- Right: Plain-English Explanation -->
+          <div>
+            <span class="chapter-eyebrow">Part 02 · Detective loop</span>
+            <h2 id="selfcheck-heading" class="section-title">Checks its own homework before handing it over.</h2>
+            <p class="section-lead">
+              Ever have an AI apologize three times while still handing you broken code? Chewii doesn’t guess in the dark. It opens the real files, runs your real tests, fixes only the exact lines that broke, and saves an invisible safety backup first.
+            </p>
+
+            <div class="detective-steps">
+              <div class="detective-row">
+                <span class="detective-num">01</span>
+                <div>
+                  <strong>Finds the right files fast</strong>
+                  <p>Maps how your project connects in milliseconds—no bloated indexing or waiting around.</p>
+                </div>
+              </div>
+              <div class="detective-row">
+                <span class="detective-num">02</span>
+                <div>
+                  <strong>Runs the real compiler or tests</strong>
+                  <p>Sees the exact real error from Python, Godot, Roblox, or Node instead of making up excuses.</p>
+                </div>
+              </div>
+              <div class="detective-row">
+                <span class="detective-num">03</span>
+                <div>
+                  <strong>Surgical edits + 1-click Undo</strong>
+                  <p>Patches only what’s broken and keeps an invisible Undo snapshot if you ever want to roll back.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: REAL BLENDER 5.2 FORGE + FLOATING RENDER -->
+    <section id="eyes-on-3d" class="section section--band-alt" aria-labelledby="eyes3d-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="wf-split reveal">
+          <div>
+            <span class="chapter-eyebrow">Part 03 · Built with real eyes</span>
+            <h2 id="eyes3d-heading" class="section-title">Real 3D models that actually touch the floor.</h2>
+            <p class="section-lead">
+              Describe a stone fountain, a cozy chair, or an iron-strapped sea chest in plain English. Chewii opens Blender behind the scenes, builds clean parts that connect properly, snaps four angles, inspects them with its own vision, and fixes crooked trim before showing you.
+            </p>
+
+            <div class="spring-tabs" role="tablist" aria-label="Inspect 3D workflow stages" style="margin-top: 26px;">
+              <span class="spring-pill" aria-hidden="true"></span>
+              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Grounded floor</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">4-Angle Eye Check</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Game-Ready Export</button>
+            </div>
+
+            <div class="forge-callout">
+              <span class="forge-callout-kicker" id="forgeNoteKicker">Floor &amp; Contact Check</span>
+              <h3 class="forge-callout-title" id="forgeNoteTitle">Seated flat at Z = 0.000m. Zero floating pieces.</h3>
+              <p class="forge-callout-body" id="forgeNoteBody">
+                Every stone tier, basin rim, and copper spout is checked so parts actually connect instead of hovering two inches off the ground.
+              </p>
+            </div>
+          </div>
+
+          <!-- Frameless Floating Real Transparent Blender 5.2 Render -->
+          <div class="forge-object-stage" id="forgeObjectStage" data-lens="ground">
+            <div class="forge-object-glow" aria-hidden="true"></div>
+            <img
+              src="assets/forge_fountain_hero.png"
+              alt="Tiered limestone courtyard pedestal fountain built in Blender 5.2 with translucent water and copper finial"
+              class="forge-object-img"
+              width="900"
+              height="720"
+            />
+            <span class="forge-object-caption">Real local Blender 5.2 render · zero floating parts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT CHAPTER RAIL -->
+    <section class="next-chapter-band" aria-label="Next page">
+      <div class="container next-chapter-inner">
+        <a href="harness.html" class="next-chapter-link">
+          <span class="next-chapter-kicker">Next room · 02 / Studio</span>
+          <span class="next-chapter-title" data-vt-title>
+            Step inside the free desktop workshop
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
+              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="next-chapter-side">
+          <a href="specs.html" class="inline-link-btn">
+            <span>Want the exact technical numbers? Nerd Specs</span>
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="index.html" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Home</a>
+        <a href="harness.html">Studio</a>
+        <a href="spiders.html">Spiders</a>
+        <a href="specs.html">Nerd Specs</a>
+        <a href="signin.html">Early Access</a>
+        <a href="mailto:support@chewii.dev">support@chewii.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="motion.js?v=20261218b"></script>
+  <script src="app.js?v=20261218b"></script>
+</body>
+</html>

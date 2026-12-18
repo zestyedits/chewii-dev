@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nerd Specs · Under the Hood | Chewii.dev</title>
+  <meta name="description" content="Full technical specifications for Chewii Studio, Dart (9B Dense), and Weaver (35B Sparse MoE): quantization, active parameters, 8-tool Detective Loop, headless Blender 5.2 AST sandbox, latency benchmarks, and exact file manifests." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="canonical" href="https://chewii.dev/specs.html" />
+  <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
+  <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261218b" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="ambient-halo" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar-wrap" role="banner">
+    <nav class="whisper-island" aria-label="Primary navigation">
+      <a href="index.html" class="island-brand-link" aria-label="Chewii.dev home">
+        <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
+        <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
+      </a>
+
+      <div class="island-links">
+        <a href="workflow.html" class="island-link">Workflow</a>
+        <a href="harness.html" class="island-link">Studio</a>
+        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="specs.html" class="island-link is-current" aria-current="page">Nerd Specs</a>
+      </div>
+
+      <div class="island-right">
+        <a href="signin.html" class="btn-nav-cta">
+          <span>Early Access</span>
+          <span class="btn-well btn-well--sm" aria-hidden="true">
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="workflow.html" class="mobile-link">Workflow</a>
+      <a href="harness.html" class="mobile-link">Studio</a>
+      <a href="spiders.html" class="mobile-link">Spiders</a>
+      <a href="specs.html" class="mobile-link is-current">Nerd Specs</a>
+      <a href="signin.html" class="btn-primary mobile-cta-btn">
+        <span>Join Free Early Access</span>
+        <span class="btn-well" aria-hidden="true">
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- PAGE HERO -->
+    <section id="page-stage" class="page-hero" aria-labelledby="specs-heading">
+      <div class="container">
+        <div class="page-hero-copy">
+          <span class="chapter-eyebrow">04 / Under the Hood · The Nerd Page</span>
+          <h1 id="specs-heading" class="page-hero-title">
+            For the gearheads.<br />
+            Every number, zero hand-waving.
+          </h1>
+          <p class="page-hero-lead">
+            Wanted to pop the hood and inspect the actual engine? Welcome home. Here is how the weights, compiler gates, headless Blender sandbox, dual-GPU throughput, and security boundaries really work. (Just want the friendly plain-English version? Hop over to <a href="spiders.html">Meet the Spiders</a>.)
+          </p>
+        </div>
+
+        <div class="page-jump-rail" aria-label="Technical sections">
+          <a href="#model-specs" class="jump-link"><span>01</span> Model Architecture</a>
+          <a href="#harness-eng" class="jump-link"><span>02</span> Harness Engineering</a>
+          <a href="#file-manifest" class="jump-link"><span>03</span> Release Manifest</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 1: MODEL ARCHITECTURE COMPARISON TABLE (Dart 9B vs Weaver 35B MoE) -->
+    <section id="model-specs" class="section section--band-alt" aria-labelledby="arch-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="chapter-eyebrow">01 · Weights &amp; Architecture</span>
+          <h2 id="arch-heading" class="section-title">Full BF16 merged checkpoints. Not prompt wrappers.</h2>
+          <p class="section-lead">
+            Both Spiders are trained with compiler-verified RLVR plus length-balanced RPO-DPO, merged cleanly at full precision before quantization, and paired with frozen native vision encoders (<code>mmproj</code>).
+          </p>
+        </div>
+
+        <div class="spec-table reveal" role="table" aria-label="Dart vs Weaver technical comparison">
+          <div class="spec-row spec-row--head" role="row">
+            <div class="spec-cell spec-cell--key" role="columnheader">Specification</div>
+            <div class="spec-cell" role="columnheader">
+              <span class="spec-col-title">Chewii Dart</span>
+              <span class="spec-col-sub spec-col-sub--sky">9B Dense · Vision Enabled</span>
+            </div>
+            <div class="spec-cell" role="columnheader">
+              <span class="spec-col-title">Chewii Weaver</span>
+              <span class="spec-col-sub">35B Sparse MoE · Vision Enabled</span>
+            </div>
+          </div>
+
+          <div class="spec-row" role="row">
+            <div class="spec-cell spec-cell--key" role="rowheader">Active Parameters</div>
+            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">9B dense</span> (all parameters active per token)</div>
+            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">~3B active / token</span> out of 35B total sparse experts</div>
+          </div>
+
+          <div class="spec-row" role="row">
+            <div class="spec-cell spec-cell--key" role="rowheader">Distribution Format</div>
+            <div class="spec-cell" data-label="Dart" role="cell"><code>Q8_0</code> GGUF (<code>9.1 GB</code>) + frozen <code>f16 mmproj</code> (<code>0.79 GB</code>)</div>
+            <div class="spec-cell" data-label="Weaver" role="cell"><code>Q4_K_M</code> GGUF (<code>19.9 GB</code>) + frozen <code>f16 mmproj</code> (<code>0.88 GB</code>)</div>
+          </div>
+
+          <div class="spec-row" role="row">
+            <div class="spec-cell spec-cell--key" role="rowheader">Hardware Envelope</div>
+            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">12–16 GB VRAM</span> or 16 GB+ Apple Unified Memory</div>
+            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">24 GB+ VRAM</span> (single or dual-GPU split) or 32 GB+ Unified</div>
+          </div>
+
+          <div class="spec-row" role="row">
+            <div class="spec-cell spec-cell--key" role="rowheader">Speed &amp; Concurrency</div>
+            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">0.63–0.65s warm TTFT</span> on isolated side-question lane; zero pause on active GPU renders</div>
+            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">100+ tok/s</span> on dual-GPU consumer rigs with locked KV-cache prefixes &amp; automatic MicroCompaction</div>
+          </div>
+
+          <div class="spec-row" role="row">
+            <div class="spec-cell spec-cell--key" role="rowheader">Verification Gates</div>
+            <div class="spec-cell" data-label="Dart" role="cell">Private compiler holdout + cross-domain everyday calibration (zero game-dev bleed)</div>
+            <div class="spec-cell" data-label="Weaver" role="cell">Blender 5.2 geometry/contact gate, Godot 4.8, Roblox <code>--!strict</code> Luau, Python/TS/SQL holdouts</div>
+          </div>
+
+          <div class="spec-row" role="row">
+            <div class="spec-cell spec-cell--key" role="rowheader">License &amp; Cost</div>
+            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">$0 forever</span> · 100% local &amp; offline-capable</div>
+            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">$0 forever</span> · 100% local &amp; offline-capable</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: HARNESS ENGINEERING DEEP DIVE (4-Block Flush Hairline Grid) -->
+    <section id="harness-eng" class="section section--band-base" aria-labelledby="eng-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="chapter-eyebrow">02 · Harness Internals</span>
+          <h2 id="eng-heading" class="section-title">Wrapper-proof desktop architecture.</h2>
+          <p class="section-lead">
+            Built to behave like a frontier coding and 3D workstation without Docker containers, hidden 400 MB headless browser installs, or runaway background databases.
+          </p>
+        </div>
+
+        <div class="hairline-grid spotlight-surface">
+          <article class="hairline-cell reveal">
+            <div class="cell-head">
+              <span class="cell-num">01</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">Runtime &amp; Concurrency</span>
+            </div>
+            <h3 class="cell-title">Mid-render steering &amp; 0.63s warm side channel</h3>
+            <p class="cell-body">
+              Auto-routing detects intent from plain English (passing <code>81/81</code> wording checks). While Weaver or ComfyUI runs, warm Dart serves short side questions in <code>0.63–0.65s</code> in-line. Mid-render steering reuses loaded weights and seeds for images or patches 3D mesh materials without rebuilding geometry. Pressing Enter queues follow-ups (reorder/remove anytime), and <em>“How’s it going?”</em> answers in <code>9ms</code> directly from task telemetry without invoking the model.
+            </p>
+          </article>
+
+          <article class="hairline-cell reveal">
+            <div class="cell-head">
+              <span class="cell-num">02</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">8-Tool Detective Loop</span>
+            </div>
+            <h3 class="cell-title">&lt;15ms import-graph map &amp; &lt;250ms compiler gate</h3>
+            <p class="cell-body">
+              Replaces heavy vector DBs with a deterministic <code>&lt;15ms</code> import-graph repo map. Reads exact line spans, verifies changes against local <code>Godot 4.8</code>, <code>luau-analyze</code>, Python, Node, or <code>pytest</code> in <code>&lt;250ms</code>, applies surgical <code>SEARCH/REPLACE</code> and <code>hashline</code> diffs (zero full-file rewrites), and captures git-invisible rolling <code>Shadow-Git</code> snapshots for 1-click rollback.
+            </p>
+          </article>
+
+          <article class="hairline-cell reveal">
+            <div class="cell-head">
+              <span class="cell-num">03</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">3D Forge &amp; Vision QA</span>
+            </div>
+            <h3 class="cell-title">AST-sandboxed Blender 5.2 + 768×768 × 4 audit</h3>
+            <p class="cell-body">
+              Executes generated Python inside an AST-validated Blender 5.2 sandbox with scrubbed environment variables. Ships with ForgeKit procedural PBR materials, softbox HDRI lighting, outward-normal checks, BVH floating-part contact inspection, <code>Z = 0.000m</code> auto-grounding, a <code>5ms</code> blank-frame gate, and a 4-angle <code>768×768</code> native vision self-critique pass that auto-repairs flaws before exporting 360° turntables (<code>Lit · Clay · Wire · 1.8m</code>), ORM-packed GLB, and <code>.blend</code> files.
+            </p>
+          </article>
+
+          <article class="hairline-cell reveal">
+            <div class="cell-head">
+              <span class="cell-num">04</span>
+              <span class="cell-rule" aria-hidden="true"></span>
+              <span class="cell-tag">Taste, Security &amp; Footprint</span>
+            </div>
+            <h3 class="cell-title">Zero-repeat Taste Deck &amp; hardened workspace jail</h3>
+            <p class="cell-body">
+              Taste Arena &amp; Taste Deck cover 4 visual domains (3D props, PBR/HDRI shader balls, Web UI/HUDs, lighting moods), update cross-chat taste memory immediately with 1-click Undo, and cap local cache under <code>80 MB</code>. Security includes strict workspace path jails, redirect-safe docs lookups with prompt-injection stripping, explicit failed-lookup transparency, and auto API-key redaction inside a <code>~45.2 MB</code> native harness.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: EXACT FILE MANIFEST & COMPANION TOOLCHAIN -->
+    <section id="file-manifest" class="section section--band-alt" aria-labelledby="manifest-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="page-hero-grid" style="margin-bottom: 32px;">
+          <div>
+            <span class="chapter-eyebrow">03 · Distribution Manifest</span>
+            <h2 id="manifest-heading" class="section-title">Exact local release files.</h2>
+            <p class="section-lead">
+              Drop the GGUF + <code>mmproj</code> files straight into Chewii Studio, LM Studio, or <code>llama.cpp</code>. SHA256 checksums publish automatically when mirrors open.
+            </p>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" id="copySpecsManifestBtn">Copy file list</button>
+        </div>
+
+        <div class="manifest-table reveal" aria-label="Exact free release files">
+          <div class="manifest-row" data-spec-manifest-row>
+            <span class="manifest-file-col">Chewii-Studio-Setup-win-x64.exe</span>
+            <span class="manifest-size-col">45.2 MB</span>
+            <span class="manifest-note-col">Native desktop harness (Windows &amp; macOS build staged at launch)</span>
+          </div>
+          <div class="manifest-row" data-spec-manifest-row>
+            <span class="manifest-file-col">chewii-weaver-35b-moe-Q4_K_M.gguf</span>
+            <span class="manifest-size-col">19.9 GB</span>
+            <span class="manifest-note-col">Flagship Weaver 35B Sparse MoE weights (~3B active / token)</span>
+          </div>
+          <div class="manifest-row" data-spec-manifest-row>
+            <span class="manifest-file-col">chewii-weaver-mmproj-f16.gguf</span>
+            <span class="manifest-size-col">0.88 GB</span>
+            <span class="manifest-note-col">Frozen native vision projector for Weaver 768px Vision QA</span>
+          </div>
+          <div class="manifest-row" data-spec-manifest-row>
+            <span class="manifest-file-col">chewii-dart-9b-Q8_0.gguf</span>
+            <span class="manifest-size-col">9.1 GB</span>
+            <span class="manifest-note-col">Compact Dart 9B Dense daily driver &amp; 0.63s side-question model</span>
+          </div>
+          <div class="manifest-row" data-spec-manifest-row>
+            <span class="manifest-file-col">chewii-dart-mmproj-f16.gguf</span>
+            <span class="manifest-size-col">0.79 GB</span>
+            <span class="manifest-note-col">Frozen native vision projector for Dart</span>
+          </div>
+        </div>
+
+        <div class="reveal" style="margin-top: 44px;">
+          <div class="engine-strip">
+            <span class="engine-strip-label">Verified Companion Toolchains</span>
+            <div class="engine-strip-links">
+              <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
+                Blender 5.2 LTS / 5.3 <span class="engine-tag">Headless Forge ↗</span>
+              </a>
+              <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.8 ↗</a>
+              <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal 5.9 ↗</a>
+              <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity 6.7 LTS ↗</a>
+              <a href="https://create.roblox.com/" target="_blank" rel="noopener noreferrer" class="engine-link">Roblox Studio ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT CHAPTER RAIL -->
+    <section class="next-chapter-band" aria-label="Reserve early access">
+      <div class="container next-chapter-inner">
+        <a href="signin.html" class="next-chapter-link">
+          <span class="next-chapter-kicker">Ready when you are · $0 forever</span>
+          <span class="next-chapter-title" data-vt-title>
+            Reserve your free early access link
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
+              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="next-chapter-side">
+          <a href="index.html" class="inline-link-btn">
+            <span>Back to Home</span>
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M3.5 8L7.25 4.25M3.5 8L7.25 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="index.html" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="harness.html">Studio</a>
+        <a href="spiders.html">Spiders</a>
+        <a href="signin.html">Early Access</a>
+        <a href="mailto:support@chewii.dev">support@chewii.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="motion.js?v=20261218b"></script>
+  <script src="app.js?v=20261218b"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet the Spiders | Chewii.dev</title>
+  <meta name="description" content="New to local AI? Meet Dart and Weaver — two 100% free local models with a 10-second plain-English guide to picking the right one for your Windows PC or Mac." />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="canonical" href="https://chewii.dev/spiders.html" />
+  <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
+  <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261218b" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="ambient-halo" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar-wrap" role="banner">
+    <nav class="whisper-island" aria-label="Primary navigation">
+      <a href="index.html" class="island-brand-link" aria-label="Chewii.dev home">
+        <img src="assets/chewii_spider_logo.svg" alt="" width="22" height="22" class="island-logo" />
+        <span class="island-wordmark">chew<span class="cw-eye-i eye-l">ı</span><span class="cw-eye-i eye-r">ı</span><span class="wordmark-tld">.dev</span></span>
+      </a>
+
+      <div class="island-links">
+        <a href="workflow.html" class="island-link">Workflow</a>
+        <a href="harness.html" class="island-link">Studio</a>
+        <a href="spiders.html" class="island-link is-current" aria-current="page">Spiders</a>
+        <a href="specs.html" class="island-link">Nerd Specs</a>
+      </div>
+
+      <div class="island-right">
+        <a href="signin.html" class="btn-nav-cta">
+          <span>Early Access</span>
+          <span class="btn-well btn-well--sm" aria-hidden="true">
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="nav-burger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger-bar burger-bar--top"></span>
+          <span class="burger-bar burger-bar--bot"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="index.html" class="mobile-link">Home</a>
+      <a href="workflow.html" class="mobile-link">Workflow</a>
+      <a href="harness.html" class="mobile-link">Studio</a>
+      <a href="spiders.html" class="mobile-link is-current">Spiders</a>
+      <a href="specs.html" class="mobile-link">Nerd Specs</a>
+      <a href="signin.html" class="btn-primary mobile-cta-btn">
+        <span>Join Free Early Access</span>
+        <span class="btn-well" aria-hidden="true">
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- PAGE HERO -->
+    <section id="page-stage" class="page-hero" aria-labelledby="spiders-heading">
+      <div class="container">
+        <div class="page-hero-copy">
+          <span class="chapter-eyebrow">03 / Meet the Spiders</span>
+          <h1 id="spiders-heading" class="page-hero-title">
+            Two Spiders. Zero paywalls.<br />
+            Let’s pick yours.
+          </h1>
+          <p class="page-hero-lead">
+            New to running AI on your own computer? Don’t sweat the alphabet soup. You only have two choices, both are 100% free forever, and we’ll help you pick the right one in ten seconds. (Want exact quant names and parameter math? Peek at <a href="specs.html">Nerd Specs</a>.)
+          </p>
+        </div>
+
+        <!-- 10-Second Plain-English Computer Picker -->
+        <div class="rig-helper" id="rigHelper" style="margin-top: 38px;">
+          <div class="rig-helper-prompt">
+            <span class="rig-helper-label">What kind of computer are you on?</span>
+            <div class="spring-tabs" role="tablist" aria-label="Choose your computer type">
+              <span class="spring-pill" aria-hidden="true"></span>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-rig="laptop">Laptop / Mac / Normal PC</button>
+              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-rig="desktop">Beefy Desktop GPU</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-rig="both">Both as a team</button>
+            </div>
+          </div>
+
+          <div class="rig-helper-answer" aria-live="polite">
+            <span class="rig-badge" id="rigGuideBadge" data-tone="weaver">Best match: Weaver</span>
+            <h2 class="rig-headline" id="rigGuideHeadline">Go straight for Weaver — the full studio powerhouse.</h2>
+            <p class="rig-copy" id="rigGuideCopy">
+              Got a beefy desktop graphics card (24 GB+), two cards teamed up, or a 32 GB+ Mac? Weaver handles full Blender 3D forging, multi-file debugging, and 4-angle eye checks at snappy desktop speeds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 1: ASYMMETRIC 2-SPIDER ROSTER + LIVE PORTRAIT SPOTLIGHT + FREE WAITLIST -->
+    <section id="models" class="section section--band-base section--compact" aria-labelledby="roster-heading">
+      <div class="container">
+        <h2 id="roster-heading" class="sr-only">Compare Dart and Weaver and join free early access</h2>
+
+        <div class="roster-split reveal" id="rosterSplit" data-active="weaver">
+          <!-- LEFT: 2 Clean Borderless Spider Rows -->
+          <div class="roster-left">
+            <div class="roster-list" role="radiogroup" aria-label="Choose a Chewii Spider model">
+              <button type="button" class="roster-row roster-row--dart" role="radio" aria-checked="false" data-spider="dart">
+                <div class="roster-row-head">
+                  <span class="roster-idx">01</span>
+                  <span class="roster-name">Dart</span>
+                  <span class="roster-tag">Quick &amp; Light · Free Forever</span>
+                </div>
+                <div class="roster-row-body">
+                  <p class="roster-desc">Your snappy everyday buddy with built-in eyes. Fits nicely on laptops, 16 GB Macs, and mid-range gaming PCs—and doubles as your half-second side-question partner while Weaver works.</p>
+                  <span class="roster-spec">Fits: 12–16 GB GPU or 16 GB+ Mac · ~10 GB download</span>
+                </div>
+              </button>
+
+              <button type="button" class="roster-row roster-row--weaver is-selected" role="radio" aria-checked="true" data-spider="weaver">
+                <div class="roster-row-head">
+                  <span class="roster-idx">02</span>
+                  <span class="roster-name">Weaver</span>
+                  <span class="roster-tag">Heavy Lifter · Free Flagship</span>
+                </div>
+                <div class="roster-row-body">
+                  <p class="roster-desc">The big studio brain built for detailed Blender 3D models, multi-file bug hunting, and 4-angle visual checks. Smartly wakes only a small slice of its brain per word so it stays fast on home hardware.</p>
+                  <span class="roster-spec">Fits: 24 GB+ GPU (1 or 2 cards) or 32 GB+ Mac · ~21 GB download</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="dual-rig-callout">
+              <span class="dual-rig-kicker">Better together</span>
+              <p>Have space for both? Chewii Studio runs them as a duo automatically: Weaver tackles the heavy 3D builds and tricky code while Dart answers quick side questions in under a second.</p>
+            </div>
+          </div>
+
+          <!-- RIGHT: Borderless Live Portrait Spotlight + Free Waitlist -->
+          <div class="roster-right" id="waitlist">
+            <div class="roster-portrait-stage" id="rosterPortraitStage" data-active="weaver">
+              <div class="roster-portrait-glow" aria-hidden="true"></div>
+              <div class="roster-portrait-unit" data-portrait="dart">
+                <img src="assets/spider_dart_portrait.png" alt="Chewii Dart spider portrait" class="roster-portrait-img" />
+                <svg class="fang-trace-svg fang-trace--dart" viewBox="40 320 430 375" fill="none" aria-hidden="true">
+                  <path class="fang-glow" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
+                  <path class="fang-glow" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
+                </svg>
+              </div>
+              <div class="roster-portrait-unit is-active" data-portrait="weaver">
+                <img src="assets/spider_weaver_portrait.png" alt="Chewii Weaver flagship spider portrait" class="roster-portrait-img" />
+                <svg class="fang-trace-svg fang-trace--weaver" viewBox="420 260 495 455" fill="none" aria-hidden="true">
+                  <path class="fang-glow" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                  <path class="fang-glow" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                  <path class="fang-core" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="roster-console">
+              <div class="package-line-tabs" role="tablist" aria-label="Choose download package">
+                <button type="button" class="pkg-line-tab is-active" role="tab" aria-selected="true" data-pkg="bundle">Full Bundle</button>
+                <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="harness">App Only</button>
+                <button type="button" class="pkg-line-tab" role="tab" aria-selected="false" data-pkg="models">Model Files Only</button>
+              </div>
+              <span class="dl-chewii-quip" id="dlQuip"></span>
+
+              <div>
+                <h3 class="download-summary-title" id="dlTitle">Chewii Studio + Chewii Weaver (Free)</h3>
+                <p class="download-summary-desc" id="dlDesc">
+                  Everything in one grab: the free desktop app, built-in Blender bridge, Chewii Weaver, and its built-in vision eyes.
+                </p>
+
+                <div class="harness-note" id="harnessNote" hidden>
+                  <p>
+                    <strong>Heads up:</strong> Chewii Studio needs a Spider model to wake up. If you open the app before grabbing weights, it will gently point you right back here.
+                  </p>
+                  <button type="button" class="inline-link-btn" id="openFirstLaunchBtn">
+                    <span>Preview first-launch screen</span>
+                    <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <form class="roster-form" id="waitlistForm" novalidate>
+                <label class="sr-only" for="waitlistEmail">Email address for free Chewii early access</label>
+                <input
+                  type="email"
+                  id="waitlistEmail"
+                  class="waitlist-input"
+                  placeholder="you@studio.dev"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="btn-primary waitlist-submit-btn" id="waitlistSubmitBtn">
+                  <span id="dlBtnLabel">Join Free Waitlist</span>
+                  <span class="btn-well" aria-hidden="true">
+                    <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+                      <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+              </form>
+              <div class="waitlist-status" id="waitlistStatus" hidden></div>
+              <div class="roster-meta-row">
+                <span class="download-meta-line" id="dlMetaLine">$0 forever · Windows &amp; macOS · ~20.9 GB</span>
+                <button type="button" class="waitlist-manifest-link" id="openDownloadModalBtn">View exact files ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: BUILT FREE · LIGHTER ON THE PLANET -->
+    <section id="conscience" class="section footprint-section" aria-labelledby="footprint-heading">
+      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+      <div class="container">
+        <div class="conscience-split reveal">
+          <div>
+            <span class="chapter-eyebrow">Free &amp; conscientious</span>
+            <h2 id="footprint-heading" class="footprint-open-title">Free forever.<br />Smaller brains.<br />Lighter on the planet.</h2>
+            <p class="footprint-open-lead">
+              You shouldn’t need a warehouse full of buzzing server racks—or a monthly credit card charge—just to build a 3D chair, brainstorm a chapter, or fix a stubborn bug. Both Spiders run quietly on the computer already sitting on your desk.
+            </p>
+          </div>
+
+          <div class="scale-visual" aria-label="Energy and compute comparison">
+            <div class="scale-bar-group">
+              <div class="scale-bar-head">
+                <span class="scale-bar-name scale-bar-name--chewii">Chewii Weaver (only wakes what it needs)</span>
+                <span class="scale-bar-val scale-bar-val--chewii">~3B active / word</span>
+              </div>
+              <div class="scale-track">
+                <div class="scale-fill scale-fill--chewii" style="width: 4.5%;"></div>
+              </div>
+              <p class="scale-caption">Uses a tiny sliver of compute per word right on your own machine—and Dart runs even lighter on laptops and Macs.</p>
+            </div>
+
+            <div class="scale-bar-group">
+              <div class="scale-bar-head">
+                <span class="scale-bar-name">Giant cloud datacenter monolith</span>
+                <span class="scale-bar-val">~1,000B+ server class</span>
+              </div>
+              <div class="scale-track">
+                <div class="scale-fill scale-fill--giant" style="width: 100%;"></div>
+              </div>
+              <p class="scale-caption">Always-on server farms burning electricity on ten blind retries while billing you every month.</p>
+            </div>
+
+            <div class="scale-trio">
+              <div class="scale-mini">
+                <span class="scale-mini-num">$0 forever</span>
+                <span class="scale-mini-lbl">No plans, no seats, no token meters</span>
+              </div>
+              <div class="scale-mini">
+                <span class="scale-mini-num">100% private</span>
+                <span class="scale-mini-lbl">Your art, books &amp; code never leave your drive</span>
+              </div>
+              <div class="scale-mini">
+                <span class="scale-mini-num">Eye checks</span>
+                <span class="scale-mini-lbl">Spots mistakes early instead of wasting retries</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT CHAPTER RAIL -->
+    <section class="next-chapter-band" aria-label="Next page">
+      <div class="container next-chapter-inner">
+        <a href="specs.html" class="next-chapter-link">
+          <span class="next-chapter-kicker">Next room · 04 / Nerd Specs</span>
+          <span class="next-chapter-title" data-vt-title>
+            Want the deep technical breakdown? Go Under the Hood
+            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
+              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="next-chapter-side">
+          <a href="index.html" class="inline-link-btn">
+            <span>Back to Home</span>
+            <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8H3.5M3.5 8L7.25 4.25M3.5 8L7.25 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="index.html" class="footer-brand">
+          <img src="assets/chewii_spider_logo.svg" alt="" width="20" height="20" />
+          <span>chewii.dev</span>
+        </a>
+        <p class="footer-creator">
+          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="index.html">Home</a>
+        <a href="workflow.html">Workflow</a>
+        <a href="harness.html">Studio</a>
+        <a href="specs.html">Nerd Specs</a>
+        <a href="signin.html">Early Access</a>
+        <a href="mailto:support@chewii.dev">support@chewii.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RELEASE MANIFEST MODAL -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <span class="modal-pill" id="modalPill">Free Release Manifest</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">
+          <svg class="ico" viewBox="0 0 16 16" fill="none">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <h3 class="modal-title" id="modalTitle">Chewii Studio + Chewii Weaver</h3>
+      <p class="modal-desc" id="modalDesc">
+        Public download mirrors are being staged right now. Here is the exact free local file manifest and hardware checklist.
+      </p>
+
+      <div class="manifest-list" id="modalManifest"></div>
+      <div class="modal-hw-row" id="modalHw"></div>
+
+      <div class="modal-harness-inline" id="modalHarnessInline" hidden>
+        <p>Installing App Only? Preview the friendly screen Chewii Studio shows if no Spider files are installed yet.</p>
+        <button type="button" class="inline-link-btn" id="switchToFirstLaunchBtn">
+          <span>Preview first-launch screen</span>
+          <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary btn-sm" id="copyManifestBtn">Copy manifest</button>
+        <button type="button" class="btn-primary btn-sm" data-close-modal>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-LAUNCH PREVIEW MODAL -->
+  <div class="modal-backdrop" id="firstLaunchModal" role="dialog" aria-modal="true" aria-labelledby="flTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog--compact">
+      <div class="modal-top">
+        <span class="modal-pill">Chewii Studio · First Launch</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">
+          <svg class="ico" viewBox="0 0 16 16" fill="none">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="fl-window">
+        <div class="fl-mascot-wrap">
+          <img src="assets/spider_wave.png" alt="Chewii spider waving" width="76" height="76" />
+        </div>
+        <h3 class="fl-title" id="flTitle">Your studio is ready. Just missing its spider.</h3>
+        <p class="fl-body">
+          Chewii Studio installed cleanly. Grab free local <strong>Weaver</strong> or <strong>Dart</strong> files and drop them into your models folder to wake Chewii up.
+        </p>
+        <div class="fl-buttons">
+          <button type="button" class="btn-primary btn-block" id="flGoModelsBtn">
+            <span>Pick a Spider</span>
+            <span class="btn-well" aria-hidden="true">
+              <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="btn-secondary btn-block" id="flSwitchBundleBtn">Switch to Full Bundle instead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="waitlist-config.js"></script>
+  <script src="motion.js?v=20261218b"></script>
+  <script src="app.js?v=20261218b"></script>
+</body>
+</html>
