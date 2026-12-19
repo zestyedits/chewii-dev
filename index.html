@@ -17,7 +17,8 @@
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219" />
+  <link rel="stylesheet" href="styles.css?v=20261219c" />
+  <link rel="stylesheet" href="playground.css?v=1" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -94,7 +95,7 @@
           </a>
           <a href="#demo" class="btn-secondary">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.6v10.8L13 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              See it work
+              Try the demos
             </a>
           </div>
           <div class="platforms">
@@ -178,25 +179,126 @@
     </section>
 
     <section class="section" id="demo" aria-labelledby="demo-title">
-      <div class="container preview reveal">
-        <div>
-          <span class="chapter-eyebrow">Interactive example</span>
-          <h2 class="section-title" id="demo-title">Go on, interrupt it.</h2>
-          <p class="section-lead">Weaver’s building a fountain in Blender. Dart can take a question while you wait. Or do what I do and change the brief halfway through.</p>
-          <div class="requests" role="group" aria-label="Try a request">
-            <button type="button" aria-pressed="true" data-request="build">Build a stone fountain</button>
-            <button type="button" aria-pressed="false" data-request="ask">Wait, what’s a normal map?</button>
-            <button type="button" aria-pressed="false" data-request="edit">Actually, age the copper</button>
+      <div class="container reveal">
+        <div class="lab-heading">
+          <div>
+            <span class="chapter-eyebrow">Pre-release playground</span>
+            <h2 class="section-title" id="demo-title">Pick your rabbit hole.</h2>
           </div>
-          <a href="workflow.html" class="inline-link-btn">Explore the workflow →</a>
+          <div class="lab-nav" role="group" aria-label="Choose a showcase">
+            <button type="button" data-lab="art" aria-pressed="true">Concept art</button>
+            <button type="button" data-lab="ui" aria-pressed="false">UI themes</button>
+            <button type="button" data-lab="motion" aria-pressed="false">Motion</button>
+          </div>
         </div>
-        <div class="viewport" data-scene="build">
-          <div class="viewport-head"><span>fountain.blend</span> Blender 5.2</div>
-          <img loading="lazy" src="assets/forge_fountain_hero.png" alt="Example render of the tiered stone fountain" width="900" height="720" />
-          <div class="answer" aria-live="polite"><b>Weaver</b><span>Checking the base against the ground plane. Gravity is a feature in this build.</span></div>
+        <p class="lab-note">AI concept art and hand-coded demos of what we’re aiming for. Dart and Weaver get zero credit. Yet.</p>
+        <div class="lab" data-panel="art">
+          <div class="lab-controls">
+            <span class="lab-type">01 / Art direction</span>
+            <h3>Kraken’s Landing</h3>
+            <p class="brief" aria-live="polite">“Build a tiny lighthouse at dusk. Give the sea monster a lantern. He’s on the night shift.”</p>
+            <div class="lab-options" role="group" aria-label="Choose artwork">
+              <button data-choice="harbor" aria-pressed="true"><img src="assets/concept-harbor.webp" alt="" loading="lazy" />Harbor</button>
+              <button data-choice="scout" aria-pressed="false"><img src="assets/concept-scout.webp" alt="" loading="lazy" />Scout</button>
+              <button data-choice="moth" aria-pressed="false"><img src="assets/concept-moth.webp" alt="" loading="lazy" />Moth</button>
+            </div>
+          </div>
+          <button class="lab-stage art-stage" aria-label="Enlarge concept art" aria-haspopup="dialog">
+            <img src="assets/concept-harbor.webp" width="1536" height="1024" loading="lazy" alt="A tentacle holds a lantern beside a lighthouse on a slice of ocean." />
+            <span aria-hidden="true">⤢</span>
+          </button>
         </div>
+        <div class="lab" data-panel="ui" hidden>
+          <div class="lab-controls">
+            <span class="lab-type">02 / Interface design</span>
+            <h3>One synth. Three skins.</h3>
+            <p class="brief" aria-live="polite">“Make me a pocket synth that looks expensive. I have a budget of zero dollars.”</p>
+            <div class="lab-options" role="group" aria-label="Synth theme">
+              <button data-choice="studio" aria-pressed="true">Studio</button>
+              <button data-choice="sorbet" aria-pressed="false">Sorbet</button>
+              <button data-choice="retro" aria-pressed="false">Arcade</button>
+            </div>
+            <small>Tap a key or use A S D F G H J K for sound.</small>
+          </div>
+          <div class="lab-stage synth-stage" data-theme="studio">
+            <div class="synth">
+              <div class="synth-brand">bitwave <span>01</span><i></i></div>
+              <div class="synth-display">
+                <span id="pitch">C4</span>
+                <svg viewBox="0 0 240 64" aria-hidden="true"><path id="wave" fill="none" stroke="currentColor" stroke-width="2.8" d="M0 32Q15 -18 30 32T60 32T90 32T120 32T150 32T180 32T210 32T240 32"/></svg>
+              </div>
+              <div class="voices" role="group" aria-label="Oscillator">
+                <button data-wave="sine" aria-pressed="true">Sine</button>
+                <button data-wave="triangle" aria-pressed="false">Triangle</button>
+                <button data-wave="square" aria-pressed="false">Square</button>
+              </div>
+              <div class="keys" role="group" aria-label="Play a note"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lab" data-panel="motion" hidden>
+          <div class="lab-controls">
+            <span class="lab-type">03 / Character animation</span>
+            <h3>Meet Ping.</h3>
+            <p class="brief" aria-live="polite">“Give the little guy an idle animation. He’s waiting for a build. He’s been here since Tuesday.”</p>
+            <div class="lab-options" role="group" aria-label="Robot animation">
+              <button data-choice="hover" aria-pressed="true">Idle</button>
+              <button data-choice="scan" aria-pressed="false">Scan</button>
+              <button data-choice="panic" aria-pressed="false">Panic</button>
+            </div>
+            <button class="toggle-motion" type="button">Pause motion</button>
+          </div>
+          <div class="lab-stage bot-stage" data-pose="hover">
+            <svg viewBox="0 0 600 400" role="img" aria-label="Ping, a small floating robot with a glowing antenna and movable fins">
+              <defs>
+                <linearGradient id="shell" x2=".35" y2="1">
+                  <stop stop-color="#fff"/><stop offset=".6" stop-color="#d4e5f1"/><stop offset="1" stop-color="#879eb7"/>
+                </linearGradient>
+                <linearGradient id="visor" x2=".6" y2="1">
+                  <stop stop-color="#334656"/><stop offset=".65" stop-color="#0b1520"/>
+                </linearGradient>
+                <linearGradient id="beam" x2="0" y2="1">
+                  <stop stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="currentColor">
+                <ellipse cx="300" cy="337" rx="155" ry="27" opacity=".24"/>
+                <ellipse cx="300" cy="337" rx="192" ry="35" opacity=".14" stroke-dasharray="3 7"/>
+              </g>
+              <ellipse class="ping-shadow" cx="300" cy="337" rx="90" ry="13" fill="#060e1c"/>
+              <g class="ping">
+                <path class="scan-ray" d="M285 246h30l85 90q-100 26-200 0Z" fill="url(#beam)"/>
+                <g stroke="#0b1723" stroke-width="5" stroke-linejoin="round">
+                  <path d="M260 228h80l-12 23h-56Z" fill="currentColor"/>
+                  <g class="fin"><rect x="168" y="151" width="46" height="74" rx="22" fill="url(#shell)"/><path d="M169 190h44" stroke-width="3"/></g>
+                  <g class="fin right-fin"><rect x="386" y="151" width="46" height="74" rx="22" fill="url(#shell)"/><path d="M387 190h44" stroke-width="3"/></g>
+                  <g class="antenna"><path d="M300 124V68" stroke="#829bb0" stroke-width="9"/><circle cx="300" cy="68" r="12" fill="currentColor"/></g>
+                  <rect x="198" y="102" width="204" height="140" rx="60" fill="url(#shell)"/>
+                  <rect x="213" y="118" width="174" height="102" rx="44" fill="url(#visor)"/>
+                </g>
+                <path d="M230 151Q240 129 266 130" fill="none" stroke="#ffffff42" stroke-width="6" stroke-linecap="round"/>
+                <g class="face" fill="currentColor">
+                  <g class="eyes"><rect x="253" y="149" width="21" height="39" rx="11"/><rect x="326" y="149" width="21" height="39" rx="11"/></g>
+                  <path class="smile" d="M290 184q10 11 20 0" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <ellipse class="gasp" cx="300" cy="187" rx="8" ry="12"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <a class="inline-link-btn" href="workflow.html">Explore the workflow →</a>
       </div>
     </section>
+
+    <dialog id="artViewer" aria-label="Concept art viewer">
+      <img alt="" />
+      <div>
+        <button data-shift="-1" aria-label="Previous artwork">←</button>
+        <span aria-live="polite"></span>
+        <button data-shift="1" aria-label="Next artwork">→</button>
+        <button class="close-art" autofocus aria-label="Close viewer">×</button>
+      </div>
+    </dialog>
 
     <section class="section section--band-alt" aria-labelledby="explore-heading">
       <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
@@ -211,7 +313,7 @@
             <span class="chapter-row-meta">01 / Workflow</span>
             <div class="chapter-row-body">
               <span class="chapter-row-title">“It should work” isn’t a test.</span>
-              <span class="chapter-row-desc">Follow a fix from the first failing test to the three lines that changed.</span>
+              <span class="chapter-row-desc">See how one line of Godot code turns a lighthouse into a disco.</span>
             </div>
             <span class="chapter-row-arrow" aria-hidden="true">
               <svg class="ico" viewBox="0 0 16 16" fill="none">
@@ -299,6 +401,7 @@
   </footer>
 
   <script src="motion.js?v=20261219"></script>
-  <script src="app.js?v=20261219"></script>
+  <script src="playground.js?v=1"></script>
+  <script src="app.js?v=20261219c"></script>
 </body>
 </html>

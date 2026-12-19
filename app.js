@@ -152,29 +152,9 @@
       });
     });
 
-    const viewport = document.querySelector('.viewport');
-    const answer = viewport.querySelector('.answer');
-    const examples = {
-      build: ['Weaver', answer.querySelector('span').textContent],
-      ask: ['Dart', 'A normal map fakes surface detail by changing how light hits the mesh. Bumpy stone, same triangle count. Weaver’s still working.'],
-      edit: ['Weaver', 'Added a green patina to the copper finial. Same mesh. Saved you a few decades of standing outside.']
-    };
-    const requests = document.querySelectorAll('[data-request]');
-    requests.forEach(button => button.addEventListener('click', () => {
-      requests.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      const key = button.dataset.request;
-      viewport.dataset.scene = key;
-      const [name, reply] = examples[key];
-      answer.querySelector('b').textContent = name;
-      answer.querySelector('span').textContent = reply;
-      if (!reduceMotion) answer.animate([{opacity: .35, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], 280);
-    }));
   }
 
-
-  /* ------------------------------------------------------------------------
-     4. Workflow Page / Frameless Steering Beat Rail & 3D Fountain Inspector
-     ------------------------------------------------------------------------ */
+  // Workflow example and close-up inspection.
   const beatButtons = document.querySelectorAll('[data-beat]');
   const beatReplayBtn = document.getElementById('replayBeatsBtn');
   let beatTimer = null;
@@ -214,22 +194,21 @@
     });
   }
 
-  // Band 3: Floating Blender 5.2 Fountain Inspection Tabs
   const FORGE_LENSES = {
     ground: {
-      kicker: 'Floor & Contact Check',
-      title: 'The base sits at Z = 0.000 m.',
-      body: 'Chewii checks the base, basin, and copper fittings for gaps. Levitation costs extra. Kidding. It’s a bug.'
+      kicker: 'Silhouette',
+      title: 'Can you read it at a glance?',
+      body: 'Look for three big shapes first. The lighthouse, the roof, and the tentacle should still read when the whole island is the size of an inventory icon.'
     },
     vision: {
-      kicker: 'Four views',
-      title: 'The back counts too.',
-      body: 'Chewii checks the front, back, side, and top renders. A beautiful front view can hide a lot of deeply personal modeling decisions.'
+      kicker: 'Lighting',
+      title: 'The night shift.',
+      body: 'The lantern frames the curve of the tentacle. Keep the warm reflection on the suckers so the arm has some volume against the dark water.'
     },
     export: {
-      kicker: 'Drop-In Ready',
-      title: '360° turntable plus game-ready GLB & .blend files.',
-      body: 'Spin the model in lit, clay, wireframe, or 1.8m human-scale view. Or say "make the stone warmer" without rebuilding the whole sculpture.'
+      kicker: 'Materials',
+      title: 'A slice of the Atlantic.',
+      body: 'Keep the water clear enough to see the rock below the foam. The cut edge should read as a miniature ocean, not a very expensive blue jelly.'
     }
   };
 

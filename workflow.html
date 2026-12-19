@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219" />
+  <link rel="stylesheet" href="styles.css?v=20261219c" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -79,7 +79,7 @@
           <p class="page-hero-lead">Ask Dart a question while Weaver builds in Blender. Queue up another job. Change the brief. Apparently “final” is a file naming convention now.</p>
         </div>
         <div class="job-log" aria-label="Example task activity">
-            <p><b>Weaver</b> building teapot.blend</p>
+            <p><b>Weaver</b> building harbor.blend</p>
             <p><b>Dart</b> answering side question</p>
             <p><b>You</b> one tiny change…</p>
           </div>
@@ -88,7 +88,7 @@
         <div class="page-jump-rail" aria-label="Workflow chapters">
           <a href="#mid-task" class="jump-link"><span>01</span> Talk mid-task</a>
           <a href="#self-check" class="jump-link"><span>02</span> Checks its own code</a>
-          <a href="#eyes-on-3d" class="jump-link"><span>03</span> Inspect a Blender model</a>
+          <a href="#eyes-on-3d" class="jump-link"><span>03</span> Inspect the concept</a>
         </div>
       </div>
     </section>
@@ -101,30 +101,30 @@
           <div>
             <span class="chapter-eyebrow">01 / Mid-task changes</span>
             <h2 id="midtask-heading" class="section-title">A perfectly normal request. For six seconds.</h2>
-            <p class="section-lead">Weaver starts on the teapot. You remember a question about porcelain. Dart answers while Weaver works. Press Enter to queue the next idea before it disappears.</p>
+            <p class="section-lead">The brief was a quiet little lighthouse. By the third message we’ve put a kraken on payroll. Here’s how that conversation could go.</p>
             <div class="wf-meta-actions">
               <button type="button" class="btn-secondary btn-sm" id="replayBeatsBtn">Replay example</button>
-              <span class="wf-tiny-note">Try “How’s it going?” for a status update.</span>
+              <span class="wf-tiny-note">Illustrative conversation</span>
             </div>
           </div>
 
-          <div class="beat-rail" aria-label="Live mid-render steering sequence">
+          <div class="beat-rail" aria-label="Illustrative conversation">
             <button type="button" class="beat-item is-active" data-beat="1" aria-current="step">
               <span class="beat-kicker">Step 01 · Main job running (Weaver)</span>
-              <div class="beat-quote">“Build a weathered ceramic teapot on an oak table.”</div>
-              <p class="beat-result">Weaver starts building the mesh in Blender on your GPU.</p>
+              <div class="beat-quote">“Build a lighthouse on a chunk of ocean. Tiny dock, warm windows, dusk.”</div>
+              <p class="beat-result">Weaver blocks out the rocks, tower, and jetty in Blender.</p>
             </button>
 
             <button type="button" class="beat-item beat-item--sky" data-beat="2" aria-current="false">
-              <span class="beat-kicker">Step 02 · Side question answered in 0.6s (Dart)</span>
-              <div class="beat-quote">“What makes glazed porcelain look glossy?”</div>
-              <p class="beat-result">Dart answers while the teapot renders. A smooth glaze gives you sharp reflections. Lower the material’s roughness to get that look.</p>
+              <span class="beat-kicker">Step 02 · Side question (Dart)</span>
+              <div class="beat-quote">“Why does the water look like a swimming pool?”</div>
+              <p class="beat-result">Dart suggests darker water near the rocks and broken lines of foam where waves hit the dock.</p>
             </button>
 
             <button type="button" class="beat-item" data-beat="3" aria-current="false">
-              <span class="beat-kicker">Step 03 · Live change of mind (Zero restart)</span>
-              <div class="beat-quote">“Actually, make the glaze cobalt blue.”</div>
-              <p class="beat-result">Weaver updates the material and keeps the mesh. The handle survives another round of feedback.</p>
+              <span class="beat-kicker">Step 03 · A minor revision</span>
+              <div class="beat-quote">“Give the sea monster a lantern. He works here.”</div>
+              <p class="beat-result">Keep the dock and cottage. Curl one tentacle around a lantern and let the other surface beside the boat.</p>
             </button>
           </div>
         </div>
@@ -139,50 +139,47 @@
           <!-- Left: Clean Frameless Inline Diff Stream (Zero Chat Bubbles) -->
           <div class="diff-stage" aria-label="Surgical code fix example">
             <div class="diff-head">
-              <span>routes/items.py · lines 44–50</span>
-              <span class="diff-status">14 / 14 tests green</span>
+              <span>lighthouse.gd</span>
+              <span class="diff-status">Example patch · Godot</span>
             </div>
             <div class="diff-lines">
-              <div class="diff-line"><span class="diff-ln">44</span><span> </span><span>def normalize_slug(raw: str) -&gt; str:</span></div>
-              <div class="diff-line diff-line--del"><span class="diff-ln">45</span><span>-</span><span>    return raw.strip().lower()</span></div>
-              <div class="diff-line diff-line--add"><span class="diff-ln">45</span><span>+</span><span>    clean = unicodedata.normalize("NFKD", raw.strip())</span></div>
-              <div class="diff-line diff-line--add"><span class="diff-ln">46</span><span>+</span><span>    ascii_only = clean.encode("ascii", "ignore").decode()</span></div>
-              <div class="diff-line diff-line--add"><span class="diff-ln">47</span><span>+</span><span>    return ascii_only.lower()</span></div>
-              <div class="diff-line"><span class="diff-ln">48</span><span> </span><span></span></div>
-              <div class="diff-line"><span class="diff-ln">49</span><span> </span><span># Verified locally: "café" -&gt; "cafe" (0 regressions)</span></div>
+              <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>func _process(delta: float):</span></div>
+              <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>    beacon.rotate_y(0.02)</span></div>
+              <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>    beacon.rotate_y(TAU * delta / 6.0)</span></div>
             </div>
             <div class="diff-foot">
-              <span>Only 3 lines touched · Zero full-file rewrites</span>
-              <strong>1-Click Undo Armed</strong>
+              <span>30 FPS · 180 frames</span>
+              <span>144 FPS · 864 frames</span>
+              <strong>One turn in 6 seconds</strong>
             </div>
           </div>
 
           <!-- Right: Plain-English Explanation -->
           <div>
             <span class="chapter-eyebrow">02 / Code checks</span>
-            <h2 id="selfcheck-heading" class="section-title">Let the tests do the arguing.</h2>
-            <p class="section-lead">I’ve shipped enough bugs on my own. Chewii reads the failing test, traces the imports, and checks the patch locally. Here’s a slug function losing the accent in café, on purpose for once.</p>
+            <h2 id="selfcheck-heading" class="section-title">My GPU turned the lighthouse into a disco.</h2>
+            <p class="section-lead">The beacon spins faster on a faster PC. A classic case of “works on my machine” because my machine is slow.</p>
 
             <div class="detective-steps">
               <div class="detective-row">
                 <span class="detective-num">01</span>
                 <div>
-                  <strong>Finds the right files fast</strong>
-                  <p>Follows imports to find the code behind the failure.</p>
+                  <strong>Reproduce it</strong>
+                  <p>Run the scene at 30 and 144 FPS. Time one full turn.</p>
                 </div>
               </div>
               <div class="detective-row">
                 <span class="detective-num">02</span>
                 <div>
-                  <strong>Runs the real compiler or tests</strong>
-                  <p>Reads the error from Python, Godot, Roblox, or Node.</p>
+                  <strong>Read the update loop</strong>
+                  <p>The old code turns the beacon by 0.02 radians every frame. More frames, more spins.</p>
                 </div>
               </div>
               <div class="detective-row">
                 <span class="detective-num">03</span>
                 <div>
-                  <strong>Patch and undo</strong>
-                  <p>Saves a snapshot so you can roll back the edit in one click.</p>
+                  <strong>Check both frame rates</strong>
+                  <p>Multiply by elapsed time instead. After six seconds the angles should add up to one full turn at either frame rate.</p>
                 </div>
               </div>
             </div>
@@ -191,42 +188,36 @@
       </div>
     </section>
 
-    <!-- BAND 3: REAL BLENDER 5.2 FORGE + FLOATING RENDER -->
+    <!-- BAND 3: CONCEPT INSPECTION -->
     <section id="eyes-on-3d" class="section section--band-alt" aria-labelledby="eyes3d-heading">
       <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
       <div class="container">
         <div class="wf-split reveal">
           <div>
-            <span class="chapter-eyebrow">03 / Blender checks</span>
-            <h2 id="eyes3d-heading" class="section-title">Gravity, enabled by default.</h2>
-            <p class="section-lead">Chewii builds the mesh in Blender, checks where the parts meet, then renders four views to spot crooked trim and floating pieces. Pick a check to see what happens.</p>
+            <span class="chapter-eyebrow">03 / Art review</span>
+            <h2 id="eyes3d-heading" class="section-title">Zoom in on the weird bits.</h2>
+            <p class="section-lead">Here’s the art direction for Kraken’s Landing. Pick a detail to see what I’d check before building the scene in Blender.</p>
 
-            <div class="spring-tabs" role="tablist" aria-label="Inspect 3D workflow stages" style="margin-top: 26px;">
+            <div class="spring-tabs" role="tablist" aria-label="Inspect the concept artwork" style="margin-top: 26px;">
               <span class="spring-pill" aria-hidden="true"></span>
-              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Ground contact</button>
-              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Four views</button>
-              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Export</button>
+              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Full scene</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Lantern</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Water</button>
             </div>
 
-            <div class="forge-callout">
-              <span class="forge-callout-kicker" id="forgeNoteKicker">Floor &amp; Contact Check</span>
-              <h3 class="forge-callout-title" id="forgeNoteTitle">The base sits at Z = 0.000 m.</h3>
-              <p class="forge-callout-body" id="forgeNoteBody">Chewii checks the base, basin, and copper fittings for gaps. Levitation costs extra. Kidding. It’s a bug.</p>
+            <div class="forge-callout" aria-live="polite">
+              <span class="forge-callout-kicker" id="forgeNoteKicker">Silhouette</span>
+              <h3 class="forge-callout-title" id="forgeNoteTitle">Can you read it at a glance?</h3>
+              <p class="forge-callout-body" id="forgeNoteBody">Look for three big shapes first. The lighthouse, the roof, and the tentacle should still read when the whole island is the size of an inventory icon.</p>
             </div>
           </div>
 
-          <!-- Frameless Floating Real Transparent Blender 5.2 Render -->
-          <div class="forge-object-stage" id="forgeObjectStage" data-lens="ground">
-            <div class="forge-object-glow" aria-hidden="true"></div>
-            <img
-              src="assets/forge_fountain_hero.png"
-              alt="Tiered limestone courtyard pedestal fountain built in Blender 5.2 with translucent water and copper finial"
-              class="forge-object-img"
-              width="900"
-              height="720"
-            />
-            <span class="forge-object-caption">Local render · Blender 5.2</span>
-          </div>
+          <figure class="forge-object-stage" id="forgeObjectStage" data-lens="ground">
+            <div class="forge-frame">
+              <img src="assets/concept-harbor.webp" loading="lazy" width="1536" height="1024" alt="Lighthouse on a miniature island with a kraken holding a lantern beside the dock." />
+            </div>
+            <figcaption class="forge-object-caption">AI concept art · Made independently of Chewii</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -279,6 +270,6 @@
   </footer>
 
   <script src="motion.js?v=20261219"></script>
-  <script src="app.js?v=20261219"></script>
+  <script src="app.js?v=20261219c"></script>
 </body>
 </html>

@@ -871,50 +871,6 @@ code {
 .toolstrip span { color: #a9b0ba; font-weight: 650; font-size: clamp(14px, 1.35vw, 18px); letter-spacing: -.03em; }
 .toolstrip img { filter: invert(.75); }
 
-/* Interactive Blender example */
-.preview { display: grid; grid-template-columns: 4fr 5fr; gap: 7%; align-items: center; }
-.requests { display: grid; margin: 26px 0; }
-.requests button {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  text-align: left;
-  font-size: 16px;
-  font-weight: 600;
-  border-block-end: 1px solid var(--line-1);
-  color: var(--text-soft);
-  padding: 16px 0;
-  transition: color .2s, transform .3s var(--spring);
-}
-.requests button::before { content: ">"; font: 18px var(--font-mono); }
-.requests button:hover { transform: translateX(4px); color: white; }
-.requests [aria-pressed="true"] { color: var(--emerald-solid); }
-.viewport {
-  --accent: var(--emerald-solid);
-  background: radial-gradient(ellipse at center, #203631 0%, #101416 66%);
-  position: relative;
-  isolation: isolate;
-  border-radius: 22px;
-  border: 1px solid var(--line-2);
-  overflow: hidden;
-  font: 13px/1.6 var(--font-mono);
-}
-.viewport-head {
-  display: flex;
-  justify-content: space-between;
-  background: #161a1c;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--line-1);
-  color: var(--muted);
-}
-.viewport-head span { color: var(--text); }
-.viewport img { width: 88%; height: auto; margin: -4% auto 0; transition: transform .75s var(--spring), filter .5s; position: relative; z-index: -1; }
-[data-scene="ask"] { --accent: var(--sky); }
-[data-scene="ask"] img { transform: scale(.95); }
-[data-scene="edit"] img { transform: scale(1.65) translateY(20%); }
-.viewport:not([data-scene="edit"]) img { filter: saturate(.25); }
-.answer { padding: 18px 22px; background: #101416f5; border-top: 1px solid var(--line-1); min-height: 9em; }
-.answer b { color: var(--accent); display: block; margin-bottom: 5px; }
 .closing { padding-block: 90px; text-align: center; }
 .closing p { margin: 16px auto 28px; max-width: 46ch; color: var(--text-soft); text-wrap: balance; }
 
@@ -937,7 +893,7 @@ code {
   .scribble { top: -7%; }
 }
 @media (max-width: 760px) {
-  .landing-grid, .preview { grid-template-columns: minmax(0,1fr); gap: 46px; }
+  .landing-grid { grid-template-columns: minmax(0,1fr); gap: 46px; }
   .landing-grid { padding-block: 104px 34px; text-align: center; }
   .signal, .actions, .platforms { justify-content: center; }
   .signal { font-size: 10px; }
@@ -952,8 +908,7 @@ code {
   .toolstrip .container { gap: 18px 24px; padding-block: 26px; }
   .toolstrip span { gap: 6px; }
   .toolstrip img { width: 20px; height: 20px; }
-  .preview { gap: 30px; }
-  .answer { font-size: 12px; min-height: 11em; }
+
 }
 
 
@@ -1413,47 +1368,12 @@ code {
   color: var(--text-soft);
 }
 
-/* Band 3: Floating Frameless Real Blender 5.2 Fountain Showcase */
-.forge-object-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 0 8px;
-}
-
-.forge-object-glow {
-  position: absolute;
-  bottom: 42px;
-  left: 50%;
-  width: 78%;
-  height: 110px;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse 52% 48% at 50% 60%, rgba(46, 230, 166, 0.14), rgba(56, 189, 248, 0.04) 50%, transparent 78%);
-  filter: blur(20px);
-  pointer-events: none;
-  transition: opacity 320ms ease, transform 420ms var(--spring);
-}
-
-.forge-object-stage[data-lens="vision"] .forge-object-glow {
-  background: radial-gradient(ellipse 54% 50% at 50% 60%, rgba(56, 189, 248, 0.16), transparent 76%);
-}
-
-.forge-object-img {
-  position: relative;
-  z-index: 2;
-  width: min(470px, 100%);
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.72));
-  transition: transform 480ms var(--spring);
-}
-
-.forge-object-stage:hover .forge-object-img {
-  transform: translateY(-4px) scale(1.015);
-}
-
+/* Concept art detail inspection */
+.forge-frame { overflow:hidden; border-radius:18px; }
+.forge-frame img { width:100%; height:auto; transition:transform .8s var(--spring); }
+[data-lens="vision"] .forge-frame img { transform:scale(2.25); transform-origin:18% 48%; }
+[data-lens="export"] .forge-frame img { transform:scale(2.2); transform-origin:72% 89%; }
+.forge-object-caption { display:block; }
 .forge-object-caption {
   margin-top: 12px;
   font-family: var(--font-mono);
@@ -2965,7 +2885,7 @@ select.auth-input {
   .mobile-menu { padding-top: 64px; overflow: auto; justify-content: safe center; align-items: safe center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *:not(.bot-stage svg *), *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
