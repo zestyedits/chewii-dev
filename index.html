@@ -17,8 +17,8 @@
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219c" />
-  <link rel="stylesheet" href="playground.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=20261219d" />
+  <link rel="stylesheet" href="playground.css?v=2" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -163,6 +163,7 @@
             <button type="button" data-spider-pick="weaver" aria-pressed="true">Weaver <small>35B</small></button>
             <button type="button" data-spider-pick="dart" aria-pressed="false">Dart <small>9B</small></button>
           </div>
+          <a class="speed-link" href="specs.html#speed"><span id="speedValue">95.1</span> tok/s · test average ↗</a>
           <a href="spiders.html?spider=weaver" id="homeStageLink" aria-live="polite"><span>Can I run Weaver?</span> ↗</a>
         </div>
       </div>
@@ -186,15 +187,45 @@
             <h2 class="section-title" id="demo-title">Pick your rabbit hole.</h2>
           </div>
           <div class="lab-nav" role="group" aria-label="Choose a showcase">
-            <button type="button" data-lab="art" aria-pressed="true">Concept art</button>
+            <button type="button" data-lab="model" aria-pressed="true">3D viewer</button>
+            <button type="button" data-lab="art" aria-pressed="false">Concept art</button>
             <button type="button" data-lab="ui" aria-pressed="false">UI themes</button>
             <button type="button" data-lab="motion" aria-pressed="false">Motion</button>
           </div>
         </div>
-        <p class="lab-note">AI concept art and hand-coded demos of what we’re aiming for. Dart and Weaver get zero credit. Yet.</p>
-        <div class="lab" data-panel="art">
+        <p class="lab-note">One Blender model, AI concept art, and a few hand-coded demos. Dart and Weaver get zero credit. Yet.</p>
+        <div class="lab" data-panel="model">
           <div class="lab-controls">
-            <span class="lab-type">01 / Art direction</span>
+            <span class="lab-type">01 / Interactive 3D</span>
+            <h3>Chewii C35</h3>
+            <p class="brief">A little 35 mm camera with a very expensive lens. Fortunately, the whole thing is made of triangles.</p>
+            <div class="lab-options finishes" role="group" aria-label="Camera finish">
+              <button data-finish="ember" aria-pressed="true" disabled>Ember</button>
+              <button data-finish="marine" aria-pressed="false" disabled>Reef</button>
+              <button data-finish="noir" aria-pressed="false" disabled>Noir</button>
+              <button data-finish="clay" aria-pressed="false" disabled>Clay</button>
+            </div>
+            <button id="wire" aria-pressed="false" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.5"><path d="M12 2 22 7v10l-10 5-10-5V7Zm0 0v10m10-5-10 5L2 7m10 5v10m0-10 10 5M2 17l10-5"/></svg>
+              Wireframe
+            </button>
+          </div>
+          <div class="lab-stage model-stage">
+            <canvas tabindex="0" aria-label="Camera model. Drag or use arrow keys to rotate. Pinch, scroll or use plus and minus to zoom. Home resets."></canvas>
+            <span class="model-status" role="status">Loading model…</span>
+            <div class="camera-controls">
+              <button id="zoom-out" aria-label="Zoom out" disabled>−</button>
+              <button id="zoom-in" aria-label="Zoom in" disabled>+</button>
+              <button id="camera-reset" aria-label="Reset view" disabled>↺</button>
+            </div>
+            <span class="model-hint">Drag to orbit · Pinch or scroll to zoom</span>
+          </div>
+        </div>
+
+
+        <div class="lab" data-panel="art" hidden>
+          <div class="lab-controls">
+            <span class="lab-type">02 / Art direction</span>
             <h3>Kraken’s Landing</h3>
             <p class="brief" aria-live="polite">“Build a tiny lighthouse at dusk. Give the sea monster a lantern. He’s on the night shift.”</p>
             <div class="lab-options" role="group" aria-label="Choose artwork">
@@ -210,35 +241,37 @@
         </div>
         <div class="lab" data-panel="ui" hidden>
           <div class="lab-controls">
-            <span class="lab-type">02 / Interface design</span>
-            <h3>One synth. Three skins.</h3>
-            <p class="brief" aria-live="polite">“Make me a pocket synth that looks expensive. I have a budget of zero dollars.”</p>
-            <div class="lab-options" role="group" aria-label="Synth theme">
-              <button data-choice="studio" aria-pressed="true">Studio</button>
-              <button data-choice="sorbet" aria-pressed="false">Sorbet</button>
-              <button data-choice="retro" aria-pressed="false">Arcade</button>
+            <span class="lab-type">03 / Interface design</span>
+            <h3>Restyle the library.</h3>
+            <p class="brief" aria-live="polite">Pick a theme to change the layout, type, and colors. Star an asset, then switch themes. Your favorites stick around.</p>
+            <div class="lab-options" role="group" aria-label="Asset library theme">
+              <button data-choice="night" aria-pressed="true">Midnight</button>
+              <button data-choice="paper" aria-pressed="false">Paper</button>
+              <button data-choice="terminal" aria-pressed="false">Terminal</button>
             </div>
-            <small>Tap a key or use A S D F G H J K for sound.</small>
           </div>
-          <div class="lab-stage synth-stage" data-theme="studio">
-            <div class="synth">
-              <div class="synth-brand">bitwave <span>01</span><i></i></div>
-              <div class="synth-display">
-                <span id="pitch">C4</span>
-                <svg viewBox="0 0 240 64" aria-hidden="true"><path id="wave" fill="none" stroke="currentColor" stroke-width="2.8" d="M0 32Q15 -18 30 32T60 32T90 32T120 32T150 32T180 32T210 32T240 32"/></svg>
+          <div class="lab-stage library-stage" data-theme="night">
+            <div class="library">
+              <div class="lib-bar"><span>Chewii Studio</span><span> / </span>Workspace</div>
+              <div class="lib-title">Asset library</div>
+              <div class="lib-tools">
+                <button aria-pressed="true" data-filter="all">All files</button>
+                <button aria-pressed="false" data-filter="saved">★ Favorites <span>1</span></button>
               </div>
-              <div class="voices" role="group" aria-label="Oscillator">
-                <button data-wave="sine" aria-pressed="true">Sine</button>
-                <button data-wave="triangle" aria-pressed="false">Triangle</button>
-                <button data-wave="square" aria-pressed="false">Square</button>
+              <div class="lib-files">
+                <button aria-pressed="true" aria-label="Favorite Kraken’s Landing"><img src="assets/concept-harbor.webp" alt="" loading="lazy"/><b>Kraken’s Landing</b><small>Environment</small></button>
+                <button aria-pressed="false" aria-label="Favorite Shutterbug"><img src="assets/concept-scout.webp" alt="" loading="lazy"/><b>Shutterbug</b><small>Robot</small></button>
+                <button aria-pressed="false" aria-label="Favorite Porch Light"><img src="assets/concept-moth.webp" alt="" loading="lazy"/><b>Porch Light</b><small>Collectible</small></button>
+                <p hidden>No favorites yet. Star something in All files.</p>
               </div>
-              <div class="keys" role="group" aria-label="Play a note"></div>
             </div>
           </div>
         </div>
+
+
         <div class="lab" data-panel="motion" hidden>
           <div class="lab-controls">
-            <span class="lab-type">03 / Character animation</span>
+            <span class="lab-type">04 / Character animation</span>
             <h3>Meet Ping.</h3>
             <p class="brief" aria-live="polite">“Give the little guy an idle animation. He’s waiting for a build. He’s been here since Tuesday.”</p>
             <div class="lab-options" role="group" aria-label="Robot animation">
@@ -287,6 +320,19 @@
           </div>
         </div>
         <a class="inline-link-btn" href="workflow.html">Explore the workflow →</a>
+      </div>
+    </section>
+
+    <section class="container throughput reveal" aria-labelledby="speedTitle">
+      <div>
+        <span class="chapter-eyebrow">Local generation speed</span>
+        <h2 class="section-title" id="speedTitle">How fast do they type?</h2>
+        <p>Average output speed across 104 generations per model in our pre-release tests. Your GPU gets a vote.</p>
+        <a href="specs.html#speed" class="inline-link-btn">See ranges and test details →</a>
+      </div>
+      <div class="rates">
+        <div><b>Dart</b><strong>113.4 <small>tok/s</small></strong></div>
+        <div><b>Weaver</b><strong>95.1 <small>tok/s</small></strong></div>
       </div>
     </section>
 
@@ -401,7 +447,7 @@
   </footer>
 
   <script src="motion.js?v=20261219"></script>
-  <script src="playground.js?v=1"></script>
-  <script src="app.js?v=20261219c"></script>
+  <script src="playground.js?v=2"></script>
+  <script src="app.js?v=20261219d"></script>
 </body>
 </html>

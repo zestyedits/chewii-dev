@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219c" />
+  <link rel="stylesheet" href="styles.css?v=20261219d" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -86,10 +86,28 @@
         </div>
 
         <div class="page-jump-rail" aria-label="Technical sections">
+          <a href="#speed" class="jump-link">Token speeds ↓</a>
           <a href="#model-specs" class="jump-link"><span>01</span> Model Architecture</a>
           <a href="#harness-eng" class="jump-link"><span>02</span> Harness Engineering</a>
           <a href="#file-manifest" class="jump-link"><span>03</span> Release Manifest</a>
         </div>
+      </div>
+    </section>
+
+    <section id="speed" class="container throughput" aria-labelledby="speedTitle">
+      <div>
+        <span class="chapter-eyebrow">Pre-release benchmarks · Dec 18, 2026 UTC</span>
+        <h2 class="section-title" id="speedTitle">Tokens per second</h2>
+        <p>These numbers measure how fast the models generate output once they start. Loading the model, reading your prompt, and waiting for Blender take additional time.</p>
+        <details>
+          <summary>How we measured it</summary>
+          <p>We ran the same 14 tasks with Dart 2.7 v21 and Weaver 3.8 v24. Each run logged 104 generation rates. We took the arithmetic mean of those rates, giving each generation equal weight. The ranges show the slowest and fastest individual samples.</p>
+          <p>Both runs used temperature 0.2, seed 42, and a zero thinking budget. The reports didn’t record the GPU configuration. Hardware, context size, and quantization can all change your results.</p>
+        </details>
+      </div>
+      <div class="rates">
+        <div><b>Dart · 2.7 v21</b><strong>113.4 <small>tok/s</small></strong><span>56.8–161.6 tok/s</span></div>
+        <div><b>Weaver · 3.8 v24</b><strong>95.1 <small>tok/s</small></strong><span>55.1–136.3 tok/s</span></div>
       </div>
     </section>
 
@@ -135,9 +153,9 @@
           </div>
 
           <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">Speed &amp; Concurrency</div>
-            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">0.63–0.65s warm TTFT</span> on isolated side-question lane; zero pause on active GPU renders</div>
-            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">100+ tok/s</span> on dual-GPU consumer rigs with locked KV-cache prefixes &amp; automatic MicroCompaction</div>
+            <div class="spec-cell spec-cell--key" role="rowheader">Generation speed</div>
+            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">113.4 tok/s</span> average · 56.8–161.6 observed</div>
+            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">95.1 tok/s</span> average · 55.1–136.3 observed</div>
           </div>
 
           <div class="spec-row" role="row">
@@ -323,6 +341,6 @@
   </footer>
 
   <script src="motion.js?v=20261219"></script>
-  <script src="app.js?v=20261219c"></script>
+  <script src="app.js?v=20261219d"></script>
 </body>
 </html>

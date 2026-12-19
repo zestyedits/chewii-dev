@@ -143,6 +143,7 @@
         const model = button.dataset.spiderPick;
         homeStage.dataset.active = model;
         choices.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        document.getElementById('speedValue').textContent = model === 'dart' ? '113.4' : '95.1';
         hardware.href = 'spiders.html?spider=' + model;
         hardware.querySelector('span').textContent = model === 'dart' ? 'Can I run Dart?' : 'Can I run Weaver?';
         document.querySelectorAll('a[href^="signin.html"]').forEach(link => {
