@@ -15,6 +15,8 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const SPIDER_LABELS = {
+  unsure: 'Help me choose',
+  both: 'Weaver + Dart',
   dart: 'Chewii Dart (9B Fast)',
   weaver: 'Chewii Weaver (35B MoE)',
   goliath: 'Chewii Goliath (Multi-Pass Cloud)'
@@ -52,14 +54,14 @@ function resolveLabels(body) {
     else spiderLabel = SPIDER_LABELS.weaver;
   }
 
-  let planLabel = 'Local Free · Windows';
+  let planLabel = 'Local Free · Windows & macOS';
   if (planKey === 'goliath' || spiderKey === 'goliath') {
     planLabel = 'Studio Goliath · Cloud Pro';
   } else if (planKey === 'cloud' || pkgKey === 'cloud') {
     planLabel = 'Chewii Cloud · Hosted';
   } else if (pkgKey === 'harness') {
     planLabel = 'Local Free · Studio Harness';
-  } else if (pkgKey === 'model') {
+  } else if (pkgKey === 'model' || pkgKey === 'models') {
     planLabel = 'Local Free · GGUF Weights';
   }
 
@@ -161,10 +163,10 @@ function buildConfirmationHtml(spiderLabel, planLabel) {
                 What happens next
               </p>
               <p style="margin:0 0 8px; font-size:13.5px; line-height:1.58; color:#9da3b4;">
-                <span style="color:#2ee6a6; font-weight:700;">01.</span> &nbsp;No weekly marketing blasts, ever. Just one clean ping when early access opens.
+                <span style="color:#2ee6a6; font-weight:700;">01.</span> &nbsp;I’ll email you when the download is ready. Writing a newsletter would require a level of organization I do not possess.
               </p>
               <p style="margin:0 0 8px; font-size:13.5px; line-height:1.58; color:#9da3b4;">
-                <span style="color:#2ee6a6; font-weight:700;">02.</span> &nbsp;Local Dart &amp; Weaver weights stay free for your own GPU, with optional Chewii Cloud for lighter laptops.
+                <span style="color:#2ee6a6; font-weight:700;">02.</span> &nbsp;Local Dart &amp; Weaver weights stay free for your own GPU, on Windows and macOS.
               </p>
               <p style="margin:0; font-size:13.5px; line-height:1.58; color:#9da3b4;">
                 <span style="color:#2ee6a6; font-weight:700;">03.</span> &nbsp;Want to tell us what engine or 3D workflow you wish AI stopped botching? Hit reply. A real indie dev reads every message.
@@ -186,7 +188,7 @@ function buildConfirmationHtml(spiderLabel, planLabel) {
               <p style="margin:0; font-size:12px; color:#555b6d;">
                 <a href="https://chewii.dev" style="color:#8b91a3; text-decoration:none;">chewii.dev</a>
                 &nbsp;&middot;&nbsp;
-                <a href="https://chewii.dev/pricing.html" style="color:#8b91a3; text-decoration:none;">Pricing</a>
+                <a href="https://chewii.dev/specs.html" style="color:#8b91a3; text-decoration:none;">Nerd specs</a>
                 &nbsp;&middot;&nbsp;
                 <a href="mailto:support@chewii.dev" style="color:#8b91a3; text-decoration:none;">support@chewii.dev</a>
               </p>
@@ -212,8 +214,8 @@ function buildConfirmationText(spiderLabel, planLabel) {
     'Status: Early Access Queue',
     '',
     'What happens next:',
-    '01. No weekly marketing blasts, ever. Just one clean ping when early access opens.',
-    '02. Local Dart & Weaver weights stay free for your own GPU, with optional Chewii Cloud for lighter laptops.',
+    '01. I’ll email you when the download is ready. Writing a newsletter would require a level of organization I do not possess.',
+    '02. Local Dart & Weaver weights stay free for your own GPU, on Windows and macOS.',
     '03. Want to tell us what engine or 3D workflow you wish AI stopped botching? Hit reply. A real indie dev reads every message.',
     '',
     'https://chewii.dev | support@chewii.dev'

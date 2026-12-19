@@ -9,11 +9,17 @@
   /* ------------------------------------------------------------------------
      1. Mobile Menu Drawer (Shared Across All Pages)
      ------------------------------------------------------------------------ */
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
 
   function setMobileMenu(open) {
     if (!mobileBtn || !mobileMenu) return;
+    mobileMenu.inert = !open;
+    mobileBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.querySelector('main').inert = open;
+    document.querySelector('footer').inert = open;
+    if (!open && mobileMenu.contains(document.activeElement)) mobileBtn.focus();
     mobileBtn.classList.toggle('is-open', open);
     mobileBtn.setAttribute('aria-expanded', String(open));
     mobileMenu.classList.toggle('is-open', open);
@@ -21,6 +27,12 @@
     document.body.classList.toggle('no-scroll', open);
   }
 
+  matchMedia('(max-width: 760px)').addEventListener('change', () => {
+    if (mobileBtn?.classList.contains('is-open')) setMobileMenu(false);
+  });
+  window.addEventListener('pageshow', () => {
+    if (mobileBtn?.classList.contains('is-open')) setMobileMenu(false);
+  });
   mobileBtn?.addEventListener('click', () => {
     setMobileMenu(!mobileBtn.classList.contains('is-open'));
   });
@@ -49,13 +61,12 @@
     });
 
     const QUIPS = [
-      'Ready to build something that actually touches the floor?',
-      'Free forever on your own machine. No subscription traps.',
-      'Nom nom... chewing through 40,000 Blender triangles.',
-      'Got a random thought mid-render? Interrupt me — Dart answers in under a second.',
-      'Yes, I check all four angles with my own eyes. No floating chairs.',
-      'I promise not to write "// TODO: finish game" and disappear.',
-      'New to local AI? Zero judgment — I have eight legs and still trip sometimes.'
+      'I do web development. You had to know that was coming.',
+      'Eight legs. Still can’t center a div on the first try.',
+      'I ate the bug. The test still fails. Two bugs, then.',
+      'My code passed review. I was the reviewer.',
+      'I named it final_v7.blend so we both know where we stand.',
+      'I work offline. My excuses are locally sourced.'
     ];
 
     let quipIndex = 0;
@@ -82,8 +93,8 @@
       }, durationMs);
     };
 
-    setInterval(() => {
-      if (isHoveringMascot || busyTimer) return;
+    if (!reduceMotion) setInterval(() => {
+      if (document.hidden || isHoveringMascot || busyTimer) return;
       setMascotSprite('blink');
       setTimeout(() => {
         if (!isHoveringMascot && !busyTimer) setMascotSprite('idle');
@@ -122,50 +133,47 @@
     el.classList.add('is-fang-flashing');
   }
 
+  // The same model selection drives the artwork, hardware link and signup.
   const homeStage = document.getElementById('spiderStage');
-  const homeStageHint = document.getElementById('homeStageHint');
-  const homeStageLink = document.getElementById('homeStageLink');
-
   if (homeStage) {
-    const HOME_HINTS = {
-      dart: {
-        text: 'Dart is picked — quick, friendly laptop & Mac buddy.',
-        href: 'spiders.html?spider=dart',
-        cta: 'See if Dart fits your computer'
-      },
-      weaver: {
-        text: 'Weaver is picked — the heavy-duty studio brain for 3D & code.',
-        href: 'spiders.html?spider=weaver',
-        cta: 'See if Weaver fits your computer'
-      }
-    };
-
-    const setHomeActive = (key, flashEl) => {
-      const k = key === 'dart' ? 'dart' : 'weaver';
-      homeStage.setAttribute('data-active', k);
-      homeStage.querySelectorAll('[data-spider-pick]').forEach((ped) => {
-        ped.classList.toggle('is-active', ped.getAttribute('data-spider-pick') === k);
+    const hardware = document.getElementById('homeStageLink');
+    const choices = homeStage.querySelectorAll('[data-spider-pick]');
+    choices.forEach(button => {
+      button.addEventListener('click', () => {
+        const model = button.dataset.spiderPick;
+        homeStage.dataset.active = model;
+        choices.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        hardware.href = 'spiders.html?spider=' + model;
+        hardware.querySelector('span').textContent = model === 'dart' ? 'Can I run Dart?' : 'Can I run Weaver?';
+        document.querySelectorAll('a[href^="signin.html"]').forEach(link => {
+          link.href = 'signin.html?spider=' + model;
+        });
+        flashFangTrace(homeStage.querySelector('[data-model="' + model + '"]'));
       });
-      if (homeStageHint) homeStageHint.textContent = HOME_HINTS[k].text;
-      if (homeStageLink) {
-        homeStageLink.href = HOME_HINTS[k].href;
-        const lbl = homeStageLink.querySelector('span');
-        if (lbl) lbl.textContent = HOME_HINTS[k].cta;
-      }
-      if (flashEl) flashFangTrace(flashEl);
-    };
-
-    homeStage.querySelectorAll('[data-spider-pick]').forEach((pedestal) => {
-      const key = pedestal.getAttribute('data-spider-pick') || 'weaver';
-      pedestal.addEventListener('mouseenter', () => flashFangTrace(pedestal));
-      pedestal.addEventListener('focus', () => flashFangTrace(pedestal));
-      pedestal.addEventListener('mouseleave', () => pedestal.classList.remove('is-fang-flashing'));
-      pedestal.addEventListener('click', () => setHomeActive(key, pedestal));
     });
+
+    const viewport = document.querySelector('.viewport');
+    const answer = viewport.querySelector('.answer');
+    const examples = {
+      build: ['Weaver', answer.querySelector('span').textContent],
+      ask: ['Dart', 'A normal map fakes surface detail by changing how light hits the mesh. Bumpy stone, same triangle count. Weaver’s still working.'],
+      edit: ['Weaver', 'Added a green patina to the copper finial. Same mesh. Saved you a few decades of standing outside.']
+    };
+    const requests = document.querySelectorAll('[data-request]');
+    requests.forEach(button => button.addEventListener('click', () => {
+      requests.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      const key = button.dataset.request;
+      viewport.dataset.scene = key;
+      const [name, reply] = examples[key];
+      answer.querySelector('b').textContent = name;
+      answer.querySelector('span').textContent = reply;
+      if (!reduceMotion) answer.animate([{opacity: .35, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], 280);
+    }));
   }
 
+
   /* ------------------------------------------------------------------------
-     4. Workflow Page — Frameless Steering Beat Rail & 3D Fountain Inspector
+     4. Workflow Page / Frameless Steering Beat Rail & 3D Fountain Inspector
      ------------------------------------------------------------------------ */
   const beatButtons = document.querySelectorAll('[data-beat]');
   const beatReplayBtn = document.getElementById('replayBeatsBtn');
@@ -210,18 +218,18 @@
   const FORGE_LENSES = {
     ground: {
       kicker: 'Floor & Contact Check',
-      title: 'Seated flat at Z = 0.000m. Zero floating pieces.',
-      body: 'Every stone tier, basin rim, and copper spout is checked so parts actually connect instead of hovering two inches off the ground.'
+      title: 'The base sits at Z = 0.000 m.',
+      body: 'Chewii checks the base, basin, and copper fittings for gaps. Levitation costs extra. Kidding. It’s a bug.'
     },
     vision: {
-      kicker: '4-Angle Eye Check',
-      title: 'Snaps four clean angles and critiques itself.',
-      body: 'Before showing you the finished model, Chewii inspects front, back, side, and top shots with its own vision and auto-fixes crooked trim.'
+      kicker: 'Four views',
+      title: 'The back counts too.',
+      body: 'Chewii checks the front, back, side, and top renders. A beautiful front view can hide a lot of deeply personal modeling decisions.'
     },
     export: {
       kicker: 'Drop-In Ready',
       title: '360° turntable plus game-ready GLB & .blend files.',
-      body: 'Spin the model in lit, clay, wireframe, or 1.8m human-scale view—or say "make the stone warmer" without rebuilding the whole sculpture.'
+      body: 'Spin the model in lit, clay, wireframe, or 1.8m human-scale view. Or say "make the stone warmer" without rebuilding the whole sculpture.'
     }
   };
 
@@ -250,7 +258,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Spiders Page — Friendly 10-Second Rig Picker, Roster & Free Waitlist
+     5. Spiders Page / Friendly 10-Second Rig Picker, Roster & Free Waitlist
      ------------------------------------------------------------------------ */
   const SPIDERS = {
     weaver: {
@@ -267,7 +275,7 @@
     dart: {
       name: 'Chewii Dart',
       short: 'Dart (Quick & Light)',
-      vram: '12–16 GB VRAM / Mac',
+      vram: '12–16 GB VRAM / 16 GB+ Mac',
       bundleSize: '~10.0 GB',
       modelSize: '~9.9 GB',
       files: [
@@ -285,22 +293,16 @@
 
   const RIG_GUIDES = {
     laptop: {
-      spider: 'dart',
-      badge: 'Best match: Dart',
-      headline: 'Start with Dart — fast, light, and laptop-friendly.',
-      copy: 'Have a MacBook with 16 GB memory or a regular gaming PC? Dart fits comfortably without turning your fans into a leaf blower, and still sees your screen, writes clean code, and answers fast.'
+      spider: 'dart', badge: 'Best match: Dart', headline: 'Start with Dart.',
+      copy: 'Aim for 12–16 GB of VRAM or a Mac with at least 16 GB of unified memory. Dart handles code, screenshots, and the occasional rubber duck session.'
     },
     desktop: {
-      spider: 'weaver',
-      badge: 'Best match: Weaver',
-      headline: 'Go straight for Weaver — the full studio powerhouse.',
-      copy: 'Got a beefy desktop graphics card (24 GB+), two cards teamed up, or a 32 GB+ Mac? Weaver handles full Blender 3D forging, multi-file debugging, and 4-angle eye checks at snappy desktop speeds.'
+      spider: 'weaver', badge: 'Best match: Weaver', headline: 'Give Weaver the big jobs.',
+      copy: 'For detailed Blender work and multi-file fixes, aim for 24 GB of VRAM across one or two GPUs, or a Mac with 32 GB of unified memory.'
     },
     both: {
-      spider: 'weaver',
-      badge: 'Best match: Weaver + Dart Team',
-      headline: 'Install both and let them tag-team your workload.',
-      copy: 'Weaver stays loaded for big 3D builds and tough coding, while Dart pops in on demand to answer your quick side questions in under a second—so your main render never even blinks.'
+      spider: 'weaver', badge: 'Weaver + Dart', headline: 'Room for two?',
+      copy: 'Start with Weaver, then add Dart for quick questions. Allow extra memory for the second model. The bundle below includes one model at a time.'
     }
   };
 
@@ -317,13 +319,16 @@
   const harnessNote = document.getElementById('harnessNote');
 
   const SPIDER_QUIPS = {
-    dart: 'Snappy daily buddy & half-second sidekick. Friendly to laptops and Macs.',
-    weaver: 'Our flagship 3D & code brain. Uses a tiny slice of power per word so it flies.'
+    dart: 'Dart · 9B dense',
+    weaver: 'Weaver · 35B MoE'
   };
 
   function updateDownloadPanel(triggerFang = false) {
     const spider = SPIDERS[selectedSpider] || SPIDERS.weaver;
 
+    document.querySelectorAll('a[href^="signin.html"]').forEach(link => {
+      link.href = 'signin.html?spider=' + selectedSpider;
+    });
     if (dlQuip) {
       dlQuip.textContent = SPIDER_QUIPS[selectedSpider] || '';
       dlQuip.hidden = !dlQuip.textContent;
@@ -357,23 +362,23 @@
     if (selectedPkg === 'bundle') {
       if (dlTitle) dlTitle.textContent = `Chewii Studio + ${spider.name} (Free)`;
       if (dlDesc) {
-        dlDesc.textContent = `Everything in one grab: the free desktop app, built-in Blender bridge, ${spider.name}, and its built-in vision eyes.`;
+        dlDesc.textContent = `Studio, the Blender bridge, ${spider.name}, and its vision files.`;
       }
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Join Free Waitlist';
+      if (dlBtnLabel) dlBtnLabel.textContent = 'Join the waitlist';
       if (dlMetaLine) dlMetaLine.textContent = `$0 forever · Windows & macOS · ${spider.bundleSize}`;
     } else if (selectedPkg === 'harness') {
       if (dlTitle) dlTitle.textContent = 'Chewii Studio App Only (Free)';
       if (dlDesc) {
         dlDesc.textContent = 'Just the lightweight desktop app (~45 MB). Great if you already downloaded your Spider files separately.';
       }
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Join Free Waitlist';
+      if (dlBtnLabel) dlBtnLabel.textContent = 'Join the waitlist';
       if (dlMetaLine) dlMetaLine.textContent = '$0 forever · Windows & macOS · ~45 MB';
     } else {
       if (dlTitle) dlTitle.textContent = `${spider.name} Model Files Only (Free)`;
       if (dlDesc) {
         dlDesc.textContent = 'Just the raw local model + vision files if you already love running LM Studio or llama.cpp yourself.';
       }
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Notify at Release';
+      if (dlBtnLabel) dlBtnLabel.textContent = 'Get release updates';
       if (dlMetaLine) dlMetaLine.textContent = `$0 forever · GGUF + vision · ${spider.modelSize}`;
     }
   }
@@ -414,6 +419,7 @@
   document.querySelectorAll('[data-spider]').forEach((row) => {
     row.addEventListener('click', () => {
       selectedSpider = row.getAttribute('data-spider') || 'weaver';
+      setRigHelper(selectedSpider === 'dart' ? 'laptop' : 'desktop', false);
       updateDownloadPanel(true);
     });
   });
@@ -432,82 +438,77 @@
   /* ------------------------------------------------------------------------
      6. Inline Free Early-Access Waitlist Form (spiders.html)
      ------------------------------------------------------------------------ */
-  const waitlistForm = document.getElementById('waitlistForm');
-  const waitlistEmail = document.getElementById('waitlistEmail');
-  const waitlistStatus = document.getElementById('waitlistStatus');
-  const waitlistSubmitBtn = document.getElementById('waitlistSubmitBtn');
+  // Shared early-access signup. Only report success after the service accepts it.
+  async function submitSignup(payload) {
+    const cfg = window.CHEWII_WAITLIST || {};
+    const web3 = !cfg.apiUrl && !cfg.formspreeUrl && cfg.web3formsKey;
+    const url = cfg.apiUrl || cfg.formspreeUrl || (web3 ? 'https://api.web3forms.com/submit' : '/api/waitlist');
+    const body = web3 ? {
+      ...payload, access_key: cfg.web3formsKey, subject: 'Chewii early access',
+      from_name: 'Chewii.dev', botcheck: false,
+      message: [payload.spider, payload.pkg, payload.engine, payload.source].filter(Boolean).join(' / ')
+    } : payload;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(url, {
+        method: 'POST', signal: controller.signal,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const result = await response.json();
+      if (!response.ok || !(result.ok || result.success) || result.ownerAlertSent === false) {
+        throw new Error('Signup not confirmed');
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
-  if (waitlistForm && waitlistEmail && waitlistStatus) {
-    waitlistForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = waitlistEmail.value.trim();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        waitlistStatus.hidden = false;
-        waitlistStatus.classList.add('is-error');
-        waitlistStatus.textContent = 'Drop a valid email address so Chewii knows where to send your free download link.';
-        waitlistEmail.focus();
+  const signup = document.querySelector('#authForm, #waitlistForm');
+  if (signup) {
+    const email = signup.querySelector('input[type="email"]');
+    const status = document.querySelector('#authStatus, #waitlistStatus');
+    const submit = signup.querySelector('button[type="submit"]');
+    const label = submit.querySelector('span');
+    const model = document.getElementById('authSpider');
+    const engine = document.getElementById('authEngine');
+    if (model && ['unsure', 'dart', 'weaver', 'both'].includes(urlSpider)) model.value = urlSpider;
+
+    signup.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      status.hidden = false;
+      if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        status.classList.add('is-error');
+        status.textContent = 'Enter an email address like you@example.com.';
+        email.focus();
         return;
       }
-      waitlistStatus.classList.remove('is-error');
-      const prevLabel = dlBtnLabel ? dlBtnLabel.textContent : 'Join Free Waitlist';
-      if (waitlistSubmitBtn) waitlistSubmitBtn.disabled = true;
-      if (dlBtnLabel) dlBtnLabel.textContent = 'Saving...';
-
-      const spider = SPIDERS[selectedSpider] || SPIDERS.weaver;
-      const cfg = window.CHEWII_WAITLIST || {};
-      const payload = { email, spider: selectedSpider, pkg: selectedPkg, plan: 'local-free', source: 'spiders-waitlist' };
-
+      const payload = {
+        email: email.value.trim(), spider: model?.value || selectedSpider, pkg: selectedPkg,
+        plan: 'local-free', engine: engine?.value, source: model ? 'early-access-page' : 'spiders-waitlist'
+      };
+      status.classList.remove('is-error');
+      status.textContent = '';
+      const previous = label.textContent;
+      submit.disabled = true;
+      label.textContent = 'Joining…';
       try {
-        if (cfg.apiUrl) {
-          await fetch(cfg.apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } else if (cfg.formspreeUrl) {
-          await fetch(cfg.formspreeUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } else if (cfg.web3formsKey) {
-          await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              access_key: cfg.web3formsKey,
-              subject: `New Chewii.dev Free Early Access Signup (${spider.name})`,
-              from_name: 'Chewii.dev Waitlist',
-              email,
-              botcheck: false,
-              message: `Email: ${email}\nSpider: ${spider.name}\nPackage: ${selectedPkg}\nSource: chewii.dev spiders waitlist`
-            })
-          });
-        } else {
-          await fetch('/api/waitlist', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        }
-      } catch (_) {}
-
-      try {
-        const saved = JSON.parse(localStorage.getItem('chewii_waitlist') || '[]');
-        saved.push({ email, spider: selectedSpider, pkg: selectedPkg, plan: 'local-free', at: new Date().toISOString() });
-        localStorage.setItem('chewii_waitlist', JSON.stringify(saved.slice(-20)));
-      } catch (_) {}
-
-      waitlistStatus.hidden = false;
-      waitlistStatus.textContent = `Spot saved for ${email}. One clean ping when ${spider.name} drops.`;
-      waitlistEmail.value = '';
-      if (dlBtnLabel) dlBtnLabel.textContent = 'On the list';
-      setTimeout(() => {
-        if (waitlistSubmitBtn) waitlistSubmitBtn.disabled = false;
-        if (dlBtnLabel) dlBtnLabel.textContent = prevLabel;
-      }, 2600);
+        await submitSignup(payload);
+        status.textContent = 'You’re on the list. We’ll send the launch link to ' + payload.email + '.';
+        if (email.value.trim() === payload.email) email.value = '';
+      } catch {
+        status.classList.add('is-error');
+        status.textContent = 'We couldn’t confirm your signup. Please try again or email support@chewii.dev.';
+      } finally {
+        submit.disabled = false;
+        if (model) label.textContent = previous;
+        else updateDownloadPanel(false);
+      }
     });
   }
+
 
   /* ------------------------------------------------------------------------
      7. Modals (Release Manifest & First-Launch Preview on spiders.html)
@@ -521,9 +522,15 @@
   const modalHw = document.getElementById('modalHw');
   const modalHarnessInline = document.getElementById('modalHarnessInline');
 
+  let modalOpener;
+  const background = document.querySelectorAll('header, main, footer');
   function closeModals() {
+    if (!document.querySelector('.modal-backdrop.is-open')) return;
+    background.forEach(element => element.inert = false);
+    modalOpener?.focus({ preventScroll: true });
     [downloadModal, firstLaunchModal].forEach((m) => {
       if (!m) return;
+      m.inert = true;
       m.classList.remove('is-open');
       m.setAttribute('aria-hidden', 'true');
     });
@@ -533,8 +540,12 @@
   function openModal(modal) {
     closeModals();
     if (!modal) return;
+    modalOpener = document.activeElement;
+    modal.inert = false;
+    background.forEach(element => element.inert = true);
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+    modal.querySelector('.modal-close').focus();
     document.body.classList.add('no-scroll');
   }
 
@@ -591,12 +602,32 @@
   document.getElementById('openDownloadModalBtn')?.addEventListener('click', openDownloadManifestModal);
   document.getElementById('openFirstLaunchBtn')?.addEventListener('click', () => openModal(firstLaunchModal));
   document.getElementById('switchToFirstLaunchBtn')?.addEventListener('click', () => openModal(firstLaunchModal));
-  document.getElementById('flGoModelsBtn')?.addEventListener('click', closeModals);
+  document.getElementById('flGoModelsBtn')?.addEventListener('click', () => {
+    closeModals();
+    selectedPkg = 'models';
+    updateDownloadPanel(false);
+    document.querySelector('.roster-row.is-selected').focus();
+  });
   document.getElementById('flSwitchBundleBtn')?.addEventListener('click', () => {
     selectedPkg = 'bundle';
     updateDownloadPanel(false);
     openDownloadManifestModal();
   });
+
+  async function copyList(button, text) {
+    const previous = button.textContent;
+    button.disabled = true;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Copy failed';
+    }
+    setTimeout(() => {
+      button.textContent = previous;
+      button.disabled = false;
+    }, 1600);
+  }
 
   document.getElementById('copyManifestBtn')?.addEventListener('click', (e) => {
     const btn = e.currentTarget;
@@ -606,11 +637,7 @@
       return `${n} (${s})`;
     });
     const payload = `${modalTitle?.textContent || 'Chewii'}\n${lines.join('\n')}`;
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(payload).catch(() => {});
-    btn.textContent = 'Copied';
-    setTimeout(() => {
-      btn.textContent = 'Copy manifest';
-    }, 1600);
+    copyList(btn, payload);
   });
 
   // Specs page one-click manifest copy
@@ -621,20 +648,28 @@
       const s = r.querySelector('.manifest-size-col')?.textContent?.trim() || '';
       return `${f} (${s})`;
     });
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(`Chewii.dev Free Local Manifest\n${rows.join('\n')}`).catch(() => {});
-    }
-    const prev = btn.textContent;
-    btn.textContent = 'Copied manifest';
-    setTimeout(() => {
-      btn.textContent = prev;
-    }, 1600);
+    copyList(btn, `Chewii.dev Free Local Manifest\n${rows.join('\n')}`);
   });
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', closeModals));
   [downloadModal, firstLaunchModal].forEach((m) => {
     m?.addEventListener('click', (e) => {
       if (e.target === m) closeModals();
+    });
+  });
+
+  document.querySelectorAll('[role="tablist"], [role="radiogroup"]').forEach(group => {
+    group.addEventListener('keydown', event => {
+      const items = Array.from(group.querySelectorAll('button'));
+      const current = items.indexOf(event.target);
+      if (current === -1) return;
+      const targets = { ArrowRight: current + 1, ArrowDown: current + 1, ArrowLeft: current - 1,
+        ArrowUp: current - 1, Home: 0, End: items.length - 1 };
+      if (!(event.key in targets)) return;
+      event.preventDefault();
+      const next = items[(targets[event.key] + items.length) % items.length];
+      next.focus();
+      next.click();
     });
   });
 

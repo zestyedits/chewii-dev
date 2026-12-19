@@ -10,11 +10,8 @@
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261219" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -38,7 +35,7 @@
 
       <div class="island-right">
         <a href="signin.html" class="btn-nav-cta">
-          <span>Early Access</span>
+          <span>Early access</span>
           <span class="btn-well btn-well--sm" aria-hidden="true">
             <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
               <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,7 +50,7 @@
     </nav>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
       <a href="workflow.html" class="mobile-link">Workflow</a>
@@ -61,7 +58,7 @@
       <a href="spiders.html" class="mobile-link">Spiders</a>
       <a href="specs.html" class="mobile-link">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
-        <span>Join Free Early Access</span>
+        <span>Join the waitlist</span>
         <span class="btn-well" aria-hidden="true">
           <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
             <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -78,13 +75,8 @@
         <div class="page-hero-grid">
           <div class="page-hero-copy">
             <span class="chapter-eyebrow">02 / The Studio</span>
-            <h1 id="studio-heading" class="page-hero-title">
-              A creative workshop.<br />
-              Not another blank chat box.
-            </h1>
-            <p class="page-hero-lead">
-              Anyone can slap a text input on top of an AI model and call it a day. Chewii Studio is a lightweight (~45 MB) free desktop app that plugs straight into Blender, checks your real code, remembers your aesthetic taste, and stays out of your way.
-            </p>
+            <h1 id="studio-heading" class="page-hero-title">Chewii Studio.<br /><em>Some assembly included.</em></h1>
+            <p class="page-hero-lead">A free desktop app for Blender, code, and the six unrelated things you remembered mid-render. The app is about 45 MB. The models have a slightly different relationship with disk space.</p>
           </div>
 
           <div class="mascot-inline">
@@ -100,8 +92,8 @@
               <span class="mascot-shadow--sm" aria-hidden="true"></span>
             </button>
             <div>
-              <p class="speech-whisper" id="mascotSpeech" aria-live="polite">Ready to build something that actually touches the floor?</p>
-              <span class="mascot-tap-hint">Tap Chewii to say hi</span>
+              <p class="speech-whisper" id="mascotSpeech" aria-live="polite">I do web development. You had to know that was coming.</p>
+              <span class="mascot-tap-hint">Tap for more questionable material</span>
             </div>
           </div>
         </div>
@@ -133,10 +125,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">3D Workshop</span>
             </div>
-            <h3 class="cell-title">Real Blender building, zero floating chairs</h3>
-            <p class="cell-body">
-              Ask for a prop, piece of furniture, or architectural detail in plain English. Chewii builds it directly in Blender with clean materials and studio lighting, inspects four angles with its own eyes, and gives you a 360° turntable plus ready-to-use files.
-            </p>
+            <h3 class="cell-title">From a sentence to a .blend file</h3>
+            <p class="cell-body">Describe a prop. Chewii builds it in Blender, sets up materials and lighting, then checks four angles. Inspect the turntable and open the editable file.</p>
           </article>
 
           <!-- 02 -->
@@ -156,10 +146,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">Taste Arena</span>
             </div>
-            <h3 class="cell-title">Swipe Yay or Nae to teach Chewii your vibe</h3>
-            <p class="cell-body">
-              Hard to explain your style in words? Just vote Yay or Nae across 3D props, textures, UI designs, and lighting moods. Every vote sticks across future chats so Chewii remembers what you love—and what you hate.
-            </p>
+            <h3 class="cell-title">Show it what “less ugly” means</h3>
+            <p class="cell-body">Vote Yay or Nae on props, textures, interfaces, and lighting. Chewii remembers your picks across chats, including that one regrettable vote. There’s an Undo button.</p>
           </article>
 
           <!-- 03 -->
@@ -179,10 +167,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">ADHD-Friendly Flow</span>
             </div>
-            <h3 class="cell-title">Queue three thoughts before you forget them</h3>
-            <p class="cell-body">
-              Have a sudden idea mid-render? Hit Enter to line it up, reorder or drop queued thoughts anytime, or ask a quick side question while the main task keeps rolling. Built for real human brains that bounce around.
-            </p>
+            <h3 class="cell-title">A queue for the other tabs in your head</h3>
+            <p class="cell-body">Press Enter to queue a follow-up while the current job runs. Reorder it, drop it, or ask Dart a quick question without stopping Weaver.</p>
           </article>
 
           <!-- 04 -->
@@ -202,10 +188,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">Safety Net</span>
             </div>
-            <h3 class="cell-title">Tests real code. Keeps a 1-click Undo button.</h3>
-            <p class="cell-body">
-              Before saving edits, Chewii runs your real compiler or tests and tucks away an invisible snapshot of your files. Plus strict folder sandboxing means Chewii only ever touches the project folder you explicitly hand it.
-            </p>
+            <h3 class="cell-title">One click to unscrew it</h3>
+            <p class="cell-body">Chewii works inside the project folder you choose. It snapshots your files and runs local checks. If you hate the patch, roll it back.</p>
           </article>
 
           <!-- 05 -->
@@ -225,10 +209,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">Everyday Range</span>
             </div>
-            <h3 class="cell-title">Great at normal life &amp; everyday coding too</h3>
-            <p class="cell-body">
-              Writing a book, organizing a messy desk, fixing a Python script, or untangling SQL? Chewii keeps game-dev jargon out of normal conversations—no accidentally telling you to “set your real-life coffee mug to Z = 0.”
-            </p>
+            <h3 class="cell-title">Sometimes you just need SQL</h3>
+            <p class="cell-body">Debug Python, untangle a join, or outline a chapter. Chewii can get through a conversation about a coffee mug without suggesting you retopologize it.</p>
           </article>
 
           <!-- 06 -->
@@ -248,10 +230,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">Human Voice</span>
             </div>
-            <h3 class="cell-title">Answer first. Dry wit. Zero made-up links.</h3>
-            <p class="cell-body">
-              No robotic corporate essays. Chewii gives you the straight answer up front in short digestible steps, sprinkles in laid-back humor when it fits, and plainly admits when a web lookup comes up empty.
-            </p>
+            <h3 class="cell-title">Skip the acceptance speech</h3>
+            <p class="cell-body">Ask a question and get the answer first. If a docs lookup fails, Chewii says so. Apparently “I couldn’t find it” was an option all along.</p>
           </article>
         </div>
 
@@ -270,7 +250,7 @@
             </div>
           </div>
           <p style="margin-top: 14px; font-size: 13.5px; color: var(--muted);">
-            Zero Docker containers, zero hidden background databases, zero telemetry. Just one lightweight app that respects your hard drive.
+            No Docker setup or telemetry. Save the RAM for your 43 browser tabs.
           </p>
         </div>
       </div>
@@ -280,9 +260,9 @@
     <section class="next-chapter-band" aria-label="Next page">
       <div class="container next-chapter-inner">
         <a href="spiders.html" class="next-chapter-link">
-          <span class="next-chapter-kicker">Next room · 03 / Spiders</span>
-          <span class="next-chapter-title" data-vt-title>
-            Not sure which Spider fits your computer? Let’s check
+          <span class="next-chapter-kicker">Up next · 03 / Spiders</span>
+          <span class="next-chapter-title">
+            Find a model for your machine
             <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
               <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -309,7 +289,7 @@
           <span>chewii.dev</span>
         </a>
         <p class="footer-creator">
-          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+          I built Chewii to save time. So far, it’s cost me most of my evenings. You’re welcome.
         </p>
       </div>
       <div class="footer-right">
@@ -323,7 +303,7 @@
     </div>
   </footer>
 
-  <script src="motion.js?v=20261218b"></script>
-  <script src="app.js?v=20261218b"></script>
+  <script src="motion.js?v=20261219"></script>
+  <script src="app.js?v=20261219"></script>
 </body>
 </html>

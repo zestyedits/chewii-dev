@@ -10,11 +10,8 @@
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261219" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -38,7 +35,7 @@
 
       <div class="island-right">
         <a href="signin.html" class="btn-nav-cta">
-          <span>Early Access</span>
+          <span>Early access</span>
           <span class="btn-well btn-well--sm" aria-hidden="true">
             <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
               <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,7 +50,7 @@
     </nav>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
       <a href="workflow.html" class="mobile-link">Workflow</a>
@@ -61,7 +58,7 @@
       <a href="spiders.html" class="mobile-link">Spiders</a>
       <a href="specs.html" class="mobile-link is-current">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
-        <span>Join Free Early Access</span>
+        <span>Join the waitlist</span>
         <span class="btn-well" aria-hidden="true">
           <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
             <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -75,15 +72,17 @@
     <!-- PAGE HERO -->
     <section id="page-stage" class="page-hero" aria-labelledby="specs-heading">
       <div class="container">
+        <div class="chapter-intro">
         <div class="page-hero-copy">
-          <span class="chapter-eyebrow">04 / Under the Hood · The Nerd Page</span>
-          <h1 id="specs-heading" class="page-hero-title">
-            For the gearheads.<br />
-            Every number, zero hand-waving.
-          </h1>
-          <p class="page-hero-lead">
-            Wanted to pop the hood and inspect the actual engine? Welcome home. Here is how the weights, compiler gates, headless Blender sandbox, dual-GPU throughput, and security boundaries really work. (Just want the friendly plain-English version? Hop over to <a href="spiders.html">Meet the Spiders</a>.)
-          </p>
+          <span class="chapter-eyebrow">04 / Nerd specs</span>
+          <h1 id="specs-heading" class="page-hero-title">Nerd specs.<br /><em>Finally, a table.</em></h1>
+          <p class="page-hero-lead">Weights, VRAM, compiler checks, and the filenames you came here to copy. Just want to know what fits? <a href="spiders.html">Check your hardware</a>.</p>
+        </div>
+        <div class="weights" aria-label="Model weights only">
+            <div><b>Dart</b><span>9.1 GB</span></div>
+            <div><b>Weaver</b><span>19.9 GB</span></div>
+            <small>GGUF weights · excludes vision files</small>
+          </div>
         </div>
 
         <div class="page-jump-rail" aria-label="Technical sections">
@@ -100,10 +99,8 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="chapter-eyebrow">01 · Weights &amp; Architecture</span>
-          <h2 id="arch-heading" class="section-title">Full BF16 merged checkpoints. Not prompt wrappers.</h2>
-          <p class="section-lead">
-            Both Spiders are trained with compiler-verified RLVR plus length-balanced RPO-DPO, merged cleanly at full precision before quantization, and paired with frozen native vision encoders (<code>mmproj</code>).
-          </p>
+          <h2 id="arch-heading" class="section-title">Dart and Weaver, side by side.</h2>
+          <p class="section-lead">Both models use compiler-verified RLVR and length-balanced RPO-DPO. We merge the checkpoints in BF16 before quantization and pair each model with a frozen vision encoder. Timings below depend on hardware and workload.</p>
         </div>
 
         <div class="spec-table reveal" role="table" aria-label="Dart vs Weaver technical comparison">
@@ -145,7 +142,7 @@
 
           <div class="spec-row" role="row">
             <div class="spec-cell spec-cell--key" role="rowheader">Verification Gates</div>
-            <div class="spec-cell" data-label="Dart" role="cell">Private compiler holdout + cross-domain everyday calibration (zero game-dev bleed)</div>
+            <div class="spec-cell" data-label="Dart" role="cell">Private compiler holdout + cross-domain everyday calibration (everyday prompts outside game development)</div>
             <div class="spec-cell" data-label="Weaver" role="cell">Blender 5.2 geometry/contact gate, Godot 4.8, Roblox <code>--!strict</code> Luau, Python/TS/SQL holdouts</div>
           </div>
 
@@ -164,10 +161,8 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="chapter-eyebrow">02 · Harness Internals</span>
-          <h2 id="eng-heading" class="section-title">Wrapper-proof desktop architecture.</h2>
-          <p class="section-lead">
-            Built to behave like a frontier coding and 3D workstation without Docker containers, hidden 400 MB headless browser installs, or runaway background databases.
-          </p>
+          <h2 id="eng-heading" class="section-title">Inside the desktop app.</h2>
+          <p class="section-lead">What happens between pressing Enter and finding out whether my code compiles. Spoiler alert, there’s a compiler.</p>
         </div>
 
         <div class="hairline-grid spotlight-surface">
@@ -191,7 +186,7 @@
             </div>
             <h3 class="cell-title">&lt;15ms import-graph map &amp; &lt;250ms compiler gate</h3>
             <p class="cell-body">
-              Replaces heavy vector DBs with a deterministic <code>&lt;15ms</code> import-graph repo map. Reads exact line spans, verifies changes against local <code>Godot 4.8</code>, <code>luau-analyze</code>, Python, Node, or <code>pytest</code> in <code>&lt;250ms</code>, applies surgical <code>SEARCH/REPLACE</code> and <code>hashline</code> diffs (zero full-file rewrites), and captures git-invisible rolling <code>Shadow-Git</code> snapshots for 1-click rollback.
+              Builds a deterministic <code>&lt;15ms</code> import-graph repo map. Reads exact line spans, verifies changes against local <code>Godot 4.8</code>, <code>luau-analyze</code>, Python, Node, or <code>pytest</code> in <code>&lt;250ms</code>, applies surgical <code>SEARCH/REPLACE</code> and <code>hashline</code> diffs (no full-file rewrites), and captures git-invisible rolling <code>Shadow-Git</code> snapshots for 1-click rollback.
             </p>
           </article>
 
@@ -213,7 +208,7 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">Taste, Security &amp; Footprint</span>
             </div>
-            <h3 class="cell-title">Zero-repeat Taste Deck &amp; hardened workspace jail</h3>
+            <h3 class="cell-title">Taste memory and workspace limits</h3>
             <p class="cell-body">
               Taste Arena &amp; Taste Deck cover 4 visual domains (3D props, PBR/HDRI shader balls, Web UI/HUDs, lighting moods), update cross-chat taste memory immediately with 1-click Undo, and cap local cache under <code>80 MB</code>. Security includes strict workspace path jails, redirect-safe docs lookups with prompt-injection stripping, explicit failed-lookup transparency, and auto API-key redaction inside a <code>~45.2 MB</code> native harness.
             </p>
@@ -229,10 +224,8 @@
         <div class="page-hero-grid" style="margin-bottom: 32px;">
           <div>
             <span class="chapter-eyebrow">03 · Distribution Manifest</span>
-            <h2 id="manifest-heading" class="section-title">Exact local release files.</h2>
-            <p class="section-lead">
-              Drop the GGUF + <code>mmproj</code> files straight into Chewii Studio, LM Studio, or <code>llama.cpp</code>. SHA256 checksums publish automatically when mirrors open.
-            </p>
+            <h2 id="manifest-heading" class="section-title">Release files.</h2>
+            <p class="section-lead">Use the GGUF and matching mmproj in Chewii Studio, LM Studio, or llama.cpp. SHA256 checksums will follow when the downloads go live.</p>
           </div>
           <button type="button" class="btn-secondary btn-sm" id="copySpecsManifestBtn">Copy file list</button>
         </div>
@@ -241,7 +234,7 @@
           <div class="manifest-row" data-spec-manifest-row>
             <span class="manifest-file-col">Chewii-Studio-Setup-win-x64.exe</span>
             <span class="manifest-size-col">45.2 MB</span>
-            <span class="manifest-note-col">Native desktop harness (Windows &amp; macOS build staged at launch)</span>
+            <span class="manifest-note-col">Windows x64 installer · macOS build planned separately</span>
           </div>
           <div class="manifest-row" data-spec-manifest-row>
             <span class="manifest-file-col">chewii-weaver-35b-moe-Q4_K_M.gguf</span>
@@ -287,8 +280,8 @@
       <div class="container next-chapter-inner">
         <a href="signin.html" class="next-chapter-link">
           <span class="next-chapter-kicker">Ready when you are · $0 forever</span>
-          <span class="next-chapter-title" data-vt-title>
-            Reserve your free early access link
+          <span class="next-chapter-title">
+            Join the free waitlist
             <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
               <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -315,7 +308,7 @@
           <span>chewii.dev</span>
         </a>
         <p class="footer-creator">
-          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+          I built Chewii to save time. So far, it’s cost me most of my evenings. You’re welcome.
         </p>
       </div>
       <div class="footer-right">
@@ -329,7 +322,7 @@
     </div>
   </footer>
 
-  <script src="motion.js?v=20261218b"></script>
-  <script src="app.js?v=20261218b"></script>
+  <script src="motion.js?v=20261219"></script>
+  <script src="app.js?v=20261219"></script>
 </body>
 </html>

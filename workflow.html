@@ -10,11 +10,8 @@
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css?v=20261218b" />
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261219" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -38,7 +35,7 @@
 
       <div class="island-right">
         <a href="signin.html" class="btn-nav-cta">
-          <span>Early Access</span>
+          <span>Early access</span>
           <span class="btn-well btn-well--sm" aria-hidden="true">
             <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
               <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,7 +50,7 @@
     </nav>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
       <a href="workflow.html" class="mobile-link is-current">Workflow</a>
@@ -61,7 +58,7 @@
       <a href="spiders.html" class="mobile-link">Spiders</a>
       <a href="specs.html" class="mobile-link">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
-        <span>Join Free Early Access</span>
+        <span>Join the waitlist</span>
         <span class="btn-well" aria-hidden="true">
           <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
             <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -75,21 +72,23 @@
     <!-- PAGE HERO -->
     <section id="page-stage" class="page-hero" aria-labelledby="wf-heading">
       <div class="container">
+        <div class="chapter-intro">
         <div class="page-hero-copy">
-          <span class="chapter-eyebrow">01 / Live Workflow</span>
-          <h1 id="wf-heading" class="page-hero-title">
-            Talk while it works.<br />
-            Watch it check its own work.
-          </h1>
-          <p class="page-hero-lead">
-            Most local AI freezes your screen while it thinks, loses the plot if you interrupt, and hands you broken code with a confident smile. Chewii feels more like sitting next to a fast, dryly funny studio partner who actually tests things before showing you.
-          </p>
+          <span class="chapter-eyebrow">01 / Workflow</span>
+          <h1 id="wf-heading" class="page-hero-title">Interrupt freely.<br /><em>I do.</em></h1>
+          <p class="page-hero-lead">Ask Dart a question while Weaver builds in Blender. Queue up another job. Change the brief. Apparently “final” is a file naming convention now.</p>
+        </div>
+        <div class="job-log" aria-label="Example task activity">
+            <p><b>Weaver</b> building teapot.blend</p>
+            <p><b>Dart</b> answering side question</p>
+            <p><b>You</b> one tiny change…</p>
+          </div>
         </div>
 
         <div class="page-jump-rail" aria-label="Workflow chapters">
           <a href="#mid-task" class="jump-link"><span>01</span> Talk mid-task</a>
           <a href="#self-check" class="jump-link"><span>02</span> Checks its own code</a>
-          <a href="#eyes-on-3d" class="jump-link"><span>03</span> Eyes on its own 3D art</a>
+          <a href="#eyes-on-3d" class="jump-link"><span>03</span> Inspect a Blender model</a>
         </div>
       </div>
     </section>
@@ -100,34 +99,32 @@
       <div class="container">
         <div class="wf-split reveal">
           <div>
-            <span class="chapter-eyebrow">Part 01 · Never freeze up</span>
-            <h2 id="midtask-heading" class="section-title">Don’t sit around staring at a loading bar.</h2>
-            <p class="section-lead">
-              Creative brains rarely think in neat straight lines. While Weaver is busy rendering an image or building a 3D prop, you can fire off a random side question, queue up three follow-up ideas with Enter, or change colors mid-build without wiping your progress.
-            </p>
+            <span class="chapter-eyebrow">01 / Mid-task changes</span>
+            <h2 id="midtask-heading" class="section-title">A perfectly normal request. For six seconds.</h2>
+            <p class="section-lead">Weaver starts on the teapot. You remember a question about porcelain. Dart answers while Weaver works. Press Enter to queue the next idea before it disappears.</p>
             <div class="wf-meta-actions">
-              <button type="button" class="btn-secondary btn-sm" id="replayBeatsBtn">Replay this moment</button>
-              <span class="wf-tiny-note">Ask “How’s it going?” → instant status</span>
+              <button type="button" class="btn-secondary btn-sm" id="replayBeatsBtn">Replay example</button>
+              <span class="wf-tiny-note">Try “How’s it going?” for a status update.</span>
             </div>
           </div>
 
           <div class="beat-rail" aria-label="Live mid-render steering sequence">
             <button type="button" class="beat-item is-active" data-beat="1" aria-current="step">
               <span class="beat-kicker">Step 01 · Main job running (Weaver)</span>
-              <div class="beat-quote">“Sculpt a weathered ceramic teapot on an oak tabletop.”</div>
-              <p class="beat-result">Chewii auto-detects that you want a 3D build—no hunting through mode dropdowns—and starts forging locally on your GPU.</p>
+              <div class="beat-quote">“Build a weathered ceramic teapot on an oak table.”</div>
+              <p class="beat-result">Weaver starts building the mesh in Blender on your GPU.</p>
             </button>
 
             <button type="button" class="beat-item beat-item--sky" data-beat="2" aria-current="false">
               <span class="beat-kicker">Step 02 · Side question answered in 0.6s (Dart)</span>
-              <div class="beat-quote">“Quick question — what makes glazed porcelain look glossy?”</div>
-              <p class="beat-result">Instead of making you wait, Dart jumps in and answers in under a second right inside your chat while Weaver keeps sculpting untouched.</p>
+              <div class="beat-quote">“What makes glazed porcelain look glossy?”</div>
+              <p class="beat-result">Dart answers while the teapot renders. A smooth glaze gives you sharp reflections. Lower the material’s roughness to get that look.</p>
             </button>
 
             <button type="button" class="beat-item" data-beat="3" aria-current="false">
               <span class="beat-kicker">Step 03 · Live change of mind (Zero restart)</span>
-              <div class="beat-quote">“Actually, make the glaze cobalt blue instead.”</div>
-              <p class="beat-result">Chewii keeps the teapot’s shape intact, swaps the glaze color live, and cleanly picks up anything else you queued right after.</p>
+              <div class="beat-quote">“Actually, make the glaze cobalt blue.”</div>
+              <p class="beat-result">Weaver updates the material and keeps the mesh. The handle survives another round of feedback.</p>
             </button>
           </div>
         </div>
@@ -162,32 +159,30 @@
 
           <!-- Right: Plain-English Explanation -->
           <div>
-            <span class="chapter-eyebrow">Part 02 · Detective loop</span>
-            <h2 id="selfcheck-heading" class="section-title">Checks its own homework before handing it over.</h2>
-            <p class="section-lead">
-              Ever have an AI apologize three times while still handing you broken code? Chewii doesn’t guess in the dark. It opens the real files, runs your real tests, fixes only the exact lines that broke, and saves an invisible safety backup first.
-            </p>
+            <span class="chapter-eyebrow">02 / Code checks</span>
+            <h2 id="selfcheck-heading" class="section-title">Let the tests do the arguing.</h2>
+            <p class="section-lead">I’ve shipped enough bugs on my own. Chewii reads the failing test, traces the imports, and checks the patch locally. Here’s a slug function losing the accent in café, on purpose for once.</p>
 
             <div class="detective-steps">
               <div class="detective-row">
                 <span class="detective-num">01</span>
                 <div>
                   <strong>Finds the right files fast</strong>
-                  <p>Maps how your project connects in milliseconds—no bloated indexing or waiting around.</p>
+                  <p>Follows imports to find the code behind the failure.</p>
                 </div>
               </div>
               <div class="detective-row">
                 <span class="detective-num">02</span>
                 <div>
                   <strong>Runs the real compiler or tests</strong>
-                  <p>Sees the exact real error from Python, Godot, Roblox, or Node instead of making up excuses.</p>
+                  <p>Reads the error from Python, Godot, Roblox, or Node.</p>
                 </div>
               </div>
               <div class="detective-row">
                 <span class="detective-num">03</span>
                 <div>
-                  <strong>Surgical edits + 1-click Undo</strong>
-                  <p>Patches only what’s broken and keeps an invisible Undo snapshot if you ever want to roll back.</p>
+                  <strong>Patch and undo</strong>
+                  <p>Saves a snapshot so you can roll back the edit in one click.</p>
                 </div>
               </div>
             </div>
@@ -202,25 +197,21 @@
       <div class="container">
         <div class="wf-split reveal">
           <div>
-            <span class="chapter-eyebrow">Part 03 · Built with real eyes</span>
-            <h2 id="eyes3d-heading" class="section-title">Real 3D models that actually touch the floor.</h2>
-            <p class="section-lead">
-              Describe a stone fountain, a cozy chair, or an iron-strapped sea chest in plain English. Chewii opens Blender behind the scenes, builds clean parts that connect properly, snaps four angles, inspects them with its own vision, and fixes crooked trim before showing you.
-            </p>
+            <span class="chapter-eyebrow">03 / Blender checks</span>
+            <h2 id="eyes3d-heading" class="section-title">Gravity, enabled by default.</h2>
+            <p class="section-lead">Chewii builds the mesh in Blender, checks where the parts meet, then renders four views to spot crooked trim and floating pieces. Pick a check to see what happens.</p>
 
             <div class="spring-tabs" role="tablist" aria-label="Inspect 3D workflow stages" style="margin-top: 26px;">
               <span class="spring-pill" aria-hidden="true"></span>
-              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Grounded floor</button>
-              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">4-Angle Eye Check</button>
-              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Game-Ready Export</button>
+              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Ground contact</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Four views</button>
+              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Export</button>
             </div>
 
             <div class="forge-callout">
               <span class="forge-callout-kicker" id="forgeNoteKicker">Floor &amp; Contact Check</span>
-              <h3 class="forge-callout-title" id="forgeNoteTitle">Seated flat at Z = 0.000m. Zero floating pieces.</h3>
-              <p class="forge-callout-body" id="forgeNoteBody">
-                Every stone tier, basin rim, and copper spout is checked so parts actually connect instead of hovering two inches off the ground.
-              </p>
+              <h3 class="forge-callout-title" id="forgeNoteTitle">The base sits at Z = 0.000 m.</h3>
+              <p class="forge-callout-body" id="forgeNoteBody">Chewii checks the base, basin, and copper fittings for gaps. Levitation costs extra. Kidding. It’s a bug.</p>
             </div>
           </div>
 
@@ -234,7 +225,7 @@
               width="900"
               height="720"
             />
-            <span class="forge-object-caption">Real local Blender 5.2 render · zero floating parts</span>
+            <span class="forge-object-caption">Local render · Blender 5.2</span>
           </div>
         </div>
       </div>
@@ -244,9 +235,9 @@
     <section class="next-chapter-band" aria-label="Next page">
       <div class="container next-chapter-inner">
         <a href="harness.html" class="next-chapter-link">
-          <span class="next-chapter-kicker">Next room · 02 / Studio</span>
-          <span class="next-chapter-title" data-vt-title>
-            Step inside the free desktop workshop
+          <span class="next-chapter-kicker">Up next · 02 / Studio</span>
+          <span class="next-chapter-title">
+            Explore Chewii Studio
             <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
               <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -273,7 +264,7 @@
           <span>chewii.dev</span>
         </a>
         <p class="footer-creator">
-          Built by an indie dev with ADHD, too many degrees, questionable sleep habits, and a hyperfixation on making local AI free and effortless.
+          I built Chewii to save time. So far, it’s cost me most of my evenings. You’re welcome.
         </p>
       </div>
       <div class="footer-right">
@@ -287,7 +278,7 @@
     </div>
   </footer>
 
-  <script src="motion.js?v=20261218b"></script>
-  <script src="app.js?v=20261218b"></script>
+  <script src="motion.js?v=20261219"></script>
+  <script src="app.js?v=20261219"></script>
 </body>
 </html>
