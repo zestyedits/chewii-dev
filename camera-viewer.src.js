@@ -9,7 +9,49 @@ const panel = document.querySelector('[data-panel="model"]');
 const stage = panel.querySelector('.model-stage');
 const status = panel.querySelector('.model-status');
 const canvas = stage.querySelector('canvas');
-const path = 'assets/c35.glb';
+const picker = [...panel.querySelectorAll('[data-model]')];
+const motion = panel.querySelector('#mechanism');
+const finishes = [...panel.querySelectorAll('[data-finish]')];
+const title = panel.querySelector('h3');
+const copy = panel.querySelector('.brief');
+const configs = {
+  c35: {title:title.textContent, copy:copy.textContent, view:[-.54,.39,1], fit:[.301,.37]},
+  beetle: {
+    title:'Jewel beetle', copy:'Six legs, two sets of wings, and the only bug we’ve ever shipped on purpose.',
+    view:[-.68,1.4,.79], fit:[.29,.35], action:['Open wings','Fold wings']
+  },
+  drone: {
+    title:'Relay R-07', copy:'Twin tilt fans. A swiveling sensor. Still can’t find the Wi-Fi in the kitchen.',
+    view:[-.4,.6,1], fit:[.26,.398], action:['Start fans','Pause fans']
+  }
+};
+const toggles = panel.querySelectorAll('button:not([data-model])');
+let show;
+function fallback(id) {
+  stage.classList.add('unavailable');
+  stage.style.backgroundImage = 'url("assets/'+id+'-preview.webp")';
+  status.innerHTML = 'Preview · <a href="assets/'+id+'.glb" download>Download GLB</a>';
+}
+function select(id) {
+  const config = configs[id];
+  panel.dataset.current = id;
+  const link = stage.querySelector('.download-model');
+  link.href = 'assets/'+id+'.glb';
+  link.setAttribute('aria-label','Download '+config.title+' GLB');
+  picker.forEach(b => b.ariaPressed = String(b.dataset.model === id));
+  title.textContent = config.title;
+  copy.textContent = config.copy;
+  canvas.setAttribute('aria-label',config.title+'. Drag or use arrow keys to rotate. Pinch, scroll or use plus and minus to zoom. Home resets.');
+  toggles.forEach(b => b.disabled = true);
+  motion.hidden = !config.action;
+  motion.textContent = config.action?.[0] || '';
+  stage.classList.remove('ready','unavailable');
+  stage.style.backgroundImage = '';
+  status.textContent = 'Loading '+config.title+'…';
+  show(id);
+}
+
+
 const reset = panel.querySelector('#camera-reset');
 const wire = panel.querySelector('#wire');
 async function start() {
@@ -39,7 +81,7 @@ async function start() {
   reflection.mapping=THREE.EquirectangularReflectionMapping;
   reflection.colorSpace=THREE.SRGBColorSpace;
   scene.environment=reflection;
-  scene.environmentIntensity=1.65;
+  scene.environmentIntensity=1.24;
 
 
   function light(color,level,x,y,z) {
@@ -48,97 +90,147 @@ async function start() {
     scene.add(lamp);
   }
   light(0xffedd7,2.1,-3,6,3);
-  light(0x72ffe8,3,4,2,-4);
+  light(0x99f9e9,1.95,4,2,-4);
   light(0xc1d9ff,.75,4,1,4);
+  light(0xadc6ff,.68,-2,-5,-1);
 
-  const {scene:model} = await new GLTFLoader().loadAsync(path);
-  const box = new THREE.Box3().setFromObject(model);
-  model.position.sub(box.getCenter(new THREE.Vector3()));
-  scene.add(model);
   const palettes = {
     ember:[0xeee3c9,0xe96825,0xb6bdc0,0xff4816,0x212329],
     marine:[0x88e2ce,0x123e4b,0xd3a255,0xffaf36,0x142832],
     noir:[0x34373b,0x16161c,0x737787,0x6dffb6,0x1c1e23]
   };
   const slots = ['Shell','Wrap','Silver','Signal','Trim'];
-  const parts = [];
-  const grain = new THREE.DataTexture(Uint8Array.from({length:512*512},()=>Math.random()*255),512,512,THREE.RedFormat);
-  grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
-  grain.minFilter=THREE.LinearMipmapLinearFilter;
-  grain.magFilter=THREE.LinearFilter;
-  grain.generateMipmaps=true;
-  grain.needsUpdate=true;
   const meshMaterial = new THREE.MeshBasicMaterial({color:0x5ffbd3,wireframe:true});
-  const depth = new THREE.MeshBasicMaterial({color:0x062228,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-  const clay = new THREE.MeshStandardMaterial({color:0xd4c9bc,roughness:.78});
-  let triangles=0;
-  model.traverse(object => {
-    if (!object.isMesh) return;
-    const material=object.material;
-    const geometry=object.geometry;
-    triangles += (geometry.index || geometry.attributes.position).count/3;
-    if (material.name==='Wrap') {
-      const v = geometry.attributes.position;
-      const uv = [];
-      for (let i=0;i<v.count;i++) {
-        const point = new THREE.Vector3().fromBufferAttribute(v,i).applyMatrix4(object.matrixWorld);
-        uv.push((point.x+point.z)*8,point.y*8);
+  const depth = new THREE.MeshBasicMaterial({color:0x062228,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const clay = new THREE.MeshStandardMaterial({color:0xd4c9bc,roughness:.78,side:THREE.DoubleSide});
+  const cache = new Map();
+  const loader = new GLTFLoader();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active, pending = false, last = 0, visible = true;
+  async function prepare(id) {
+    const {scene:model,animations} = await loader.loadAsync('assets/'+id+'.glb');
+    const box = new THREE.Box3().setFromObject(model);
+    if (id === 'c35') model.position.sub(box.getCenter(new THREE.Vector3()));
+    if (id === 'beetle') model.position.y = .004;
+    const mixer = new THREE.AnimationMixer(model);
+    const clip = animations[0];
+    const action = clip && mixer.clipAction(clip).play();
+    if (id === 'beetle') {
+      action.setLoop(THREE.LoopOnce,1);
+      action.clampWhenFinished = true;
+    }
+    mixer.update(0);
+    const parts = [];
+    let triangles=0;
+    model.traverse(object => {
+      if (!object.isMesh) return;
+      const material=object.material;
+      const geometry=object.geometry;
+      triangles += (geometry.index || geometry.attributes.position).count/3;
+      if (material.name==='Glass'||material.name==='Optic') {
+        material.envMapIntensity=1.65;
       }
-      geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-      material.bumpMap=grain;
-      material.bumpScale=.12;
+      if (material.name==='Jade') {
+        const coat = new THREE.MeshPhysicalMaterial();
+        THREE.MeshStandardMaterial.prototype.copy.call(coat,material);
+        coat.iridescence = .48;
+        coat.iridescenceIOR = 1.38;
+        coat.iridescenceThicknessRange = [290,420];
+        coat.specularIntensity = .44;
+        parts.push({object, material:coat});
+        return;
+      }
+      parts.push({object,material});
+    });
+    for (const part of parts) {
+      const edges = new THREE.Mesh(part.object.geometry,meshMaterial);
+      edges.visible=false;
+      edges.renderOrder=2;
+      part.object.add(edges);
+      part.edges=edges;
     }
-    if (material.name==='Glass'||material.name==='Optic') {
-      material.envMapIntensity=2.5; material.metalness=.76; material.roughness=.08;
-    }
-    parts.push({object,material});
-  });
-  for (const part of parts) {
-    const edges = new THREE.Mesh(part.object.geometry,meshMaterial);
-    edges.visible=false;
-    edges.renderOrder=2;
-    part.object.add(edges);
-    part.edges=edges;
+    return {id,model,mixer,action,parts,triangles,on:false,playing:false};
   }
-  let pending=false;
   function render() {
-    if (pending||panel.hidden) return;
-    pending=true;
-    requestAnimationFrame(()=>{
-      pending=false;
-      if (!panel.hidden) renderer.render(scene,camera);
+    if (pending || panel.hidden || !active) return;
+    pending = true;
+    requestAnimationFrame(now => {
+      pending = false;
+      if (panel.hidden || !active) return;
+      if (visible && active.playing) {
+        active.mixer.update(THREE.MathUtils.clamp((now-last)/1000,0,.075));
+        active.playing = active.action.isRunning();
+        last = now;
+        if (active.playing) render();
+      }
+      renderer.render(scene,camera);
     });
   }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries=>{
+      visible = entries[entries.length-1].isIntersecting;
+      last = performance.now();
+      if (visible) render();
+    }).observe(stage);
+  }
+  function updateMotion(on) {
+    if (!active?.action) return;
+    const {id,action,mixer} = active;
+    const wings = id === 'beetle';
+    active.on = on;
+    motion.textContent = configs[id].action[Number(on)];
+    if (wings && reduced.matches) {
+      action.paused = true;
+      action.time = on ? action.getClip().duration : 0;
+      mixer.update(0);
+      active.playing = false;
+    } else {
+      action.paused = false;
+      action.timeScale = wings && !on ? -1 : 1;
+      active.playing = wings || on;
+    }
+    last = performance.now();
+    render();
+  }
+  motion.onclick = () => updateMotion(!active.on);
+  reduced.addEventListener('change',()=> {
+    if (reduced.matches && active?.playing) updateMotion(active.id === 'beetle' && active.on);
+  });
   let finish='ember';
   function applyFinish() {
+    if (!active) return;
     const lines=wire.getAttribute('aria-pressed')==='true';
-    for(const {object,material,edges} of parts){
-      const index=slots.indexOf(material.name);
+    const jewel = {
+      marine:[0x079377,0x11394c,0xfdb739,0x882b44,0xffbc54],
+      ember:[0xee5317,0x721442,0xffbe36,0xcc4250,0xff9234],
+      noir:[0x393459,0x171829,0x72fbea,0x343869,0x72d6e0]
+    };
+    const shellSlots = ['Jade','Ocean','Gilt','Belly','Silk'];
+    for (const {object,material,edges} of active.parts) {
+      const index = slots.indexOf(material.name);
+      const shell = shellSlots.indexOf(material.name);
       if (finish!=='clay' && index>=0) material.color.setHex(palettes[finish][index]);
-      if (material.name==='Wrap') {
-        material.bumpScale = finish==='marine' ? .018 : .12;
-        material.roughness = finish==='marine' ? .26 : .62;
-      }
-      if (material.name==='Shell') {
-        material.metalness = finish==='noir' ? .87 : .48;
-        material.roughness = finish==='noir' ? .39 : .28;
-      }
+      if (finish!=='clay' && shell>=0) material.color.setHex(jewel[finish][shell]);
       object.material=lines?depth:finish==='clay'?clay:material;
       edges.visible=lines;
     }
     render();
   }
-  const buttons=panel.querySelectorAll('[data-finish]');
-  buttons.forEach(b=>b.onclick=()=>{
-    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
-    finish=b.dataset.finish;
-    wire.setAttribute('aria-pressed','false');
+  function choose(value) {
+    finish = value;
+    finishes.forEach(b=>b.ariaPressed=String(b.dataset.finish===value));
     applyFinish();
+  }
+  finishes.forEach(b=>b.onclick=()=>{
+    wire.ariaPressed='false';
+    choose(b.dataset.finish);
   });
   wire.onclick=()=>{
-    wire.setAttribute('aria-pressed',String(wire.getAttribute('aria-pressed')!=='true'));
+    wire.ariaPressed=String(wire.ariaPressed!=='true');
     applyFinish();
   };
+
+
   let atHome = true;
   function fit(){
     if (!stage.clientWidth) return;
@@ -151,7 +243,9 @@ async function start() {
   }
   const home = () => {
     atHome=true;
-    camera.position.set(-.54,.39,1).setLength(Math.max(.301,.37/camera.aspect));
+    if (!active) return;
+    const {view,fit:[height,width]} = configs[active.id];
+    camera.position.set(...view).setLength(Math.max(height,width/camera.aspect));
     controls.update();
     render();
   };
@@ -180,13 +274,43 @@ async function start() {
   controls.addEventListener('change',render);
   controls.addEventListener('start',()=>{ atHome=false; });
   new ResizeObserver(fit).observe(stage);
-  fit(); home(); applyFinish();
-  status.textContent='GLB  /  '+Math.round(triangles/1000)+'k tris';
-  panel.querySelectorAll('button').forEach(b=>b.disabled=false);
   canvas.addEventListener('webglcontextrestored',render);
-  stage.classList.add('ready');
+  let request = 0;
+  return async id => {
+    const current = ++request;
+    if (active) scene.remove(active.model);
+    active = null;
+    renderer.clear();
+    if (!cache.has(id)) cache.set(id, prepare(id));
+    try {
+      const entry = await cache.get(id);
+      if (request !== current) return;
+      active = entry;
+      scene.add(entry.model);
+      if (entry.action) {
+        entry.action.reset().play();
+        entry.mixer.update(0);
+        entry.on = entry.playing = false;
+        if (id === 'drone' && !reduced.matches) updateMotion(true);
+      }
+      fit();
+      home();
+      wire.ariaPressed='false';
+      choose(id==='beetle'?'marine':'ember');
+      status.textContent=Math.round(entry.triangles/1000)+'k tris';
+      toggles.forEach(b=>b.disabled=false);
+      stage.classList.add('ready');
+    } catch (e) {
+      cache.delete(id);
+      if (request === current) fallback(id);
+    }
+  };
 }
-start().catch(()=>{
-  stage.classList.add('unavailable');
-  status.innerHTML='3D unavailable · <a href="assets/c35.glb" download>Download GLB</a>';
+start().catch(()=>fallback).then(load=>{
+  show = load;
+  picker.forEach(b=>{
+    b.disabled = false;
+    b.onclick = ()=>select(b.dataset.model);
+  });
+  select('c35');
 });
