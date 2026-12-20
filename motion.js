@@ -1,43 +1,11 @@
-// Pointer effects, reading progress and tab indicators. Navigation stays native.
+// Pointer effects, reveals and tab indicators. Navigation stays native.
 (() => {
   'use strict';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const docEl = document.documentElement;
 
-  let silkFill = null;
-  let silkBead = null;
-
-  function setupSilkRail() {
-    if (reduceMotion) return;
-    if (document.querySelector('.silk-scroll-rail')) return;
-    if (document.body.scrollHeight <= window.innerHeight * 1.15) return;
-
-    const rail = document.createElement('div');
-    rail.className = 'silk-scroll-rail';
-    rail.setAttribute('aria-hidden', 'true');
-    rail.innerHTML =
-      '<div class="silk-scroll-line"><div class="silk-scroll-fill"></div><span class="silk-scroll-bead"></span></div>';
-    document.body.appendChild(rail);
-    silkFill = rail.querySelector('.silk-scroll-fill');
-    silkBead = rail.querySelector('.silk-scroll-bead');
-  }
-  setupSilkRail();
-
-  // Browser-native scrolling keeps scroll containers, anchors and focus in sync.
-  if (silkFill && silkBead) {
-    function updateRail() {
-      const max = docEl.scrollHeight - innerHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, 100 * scrollY / max)) : 0;
-      silkFill.style.height = silkBead.style.top = pct + '%';
-    }
-    updateRail();
-    window.addEventListener('scroll', updateRail, { passive: true });
-    window.addEventListener('resize', updateRail);
-  }
-
-  /* rAF-Throttled Cursor Spotlight on Flush Hairline Surfaces */
+  // Follow the pointer within each directory link.
   if (finePointer && !reduceMotion) {
     document.querySelectorAll('.spotlight-surface').forEach((surface) => {
       let pending = false;
@@ -96,8 +64,8 @@
   // Expose helper so app.js can sync pills after programmatic tab switches
   window.chewiiSyncSpringPills = () => springGroups.forEach(positionSpringPill);
 
-  /* Staggered Reveal Delays for Hairline Grids */
-  document.querySelectorAll('.hairline-grid > *, .chapter-index > *').forEach((item, idx) => {
+  /* Stagger the tools and directory links */
+  document.querySelectorAll('.tool-grid > *, .chapter-index > *').forEach((item, idx) => {
     item.style.setProperty('--stagger-delay', `${Math.min(idx, 5) * 55}ms`);
   });
 

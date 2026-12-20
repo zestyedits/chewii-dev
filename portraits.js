@@ -126,6 +126,8 @@
 
     let frame = 0, timer = 0, last = 0;
     let nextBlink, nextStep, side;
+    const tiltDuration = 800;
+    let tappedAt = -Infinity, direction = 0;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     const ease = t => t*t*(3-2*t);
     function draw(now) {
@@ -141,6 +143,9 @@
       const blink = phase < 0 || phase > 1 ? 0 :
         ease(Math.min(1,phase/.38,(1-phase)/.53));
       const step = (now-nextStep)/780;
+      // A short lean, a pause, then a slower return to the resting pose.
+      const tap = Math.max(0, (now-tappedAt)/tiltDuration);
+      const tilt = tap < 1 ? direction*ease(Math.min(1,tap/.27,(1-tap)/.6)) : 0;
       ctx.clearRect(0,0,canvas.width,canvas.height);
       ctx.drawImage(image,0,0);
       if (step > 0 && step < 1) {
@@ -148,11 +153,11 @@
         legs[side](ctx,side ? flex : -flex);
       }
       ctx.save();
-      ctx.translate(cx+x*rx*.063,cy+y*ry*.046);
-      ctx.rotate(x*.023);
+      ctx.translate(cx+rx*(x*.063+tilt*.022),cy+ry*(y*.046-Math.abs(tilt)*.024));
+      ctx.rotate(x*.023+tilt*.078);
       ctx.translate(-cx,-cy);
       ctx.drawImage(head.piece,head.x,head.y);
-      for (const point of pose.eyes) eye(ctx,image,point,x,y,blink);
+      for (const point of pose.eyes) eye(ctx,image,point,x+tilt*.25,y,blink);
       ctx.restore();
       canvas.hidden = false;
       image.style.visibility = 'hidden';
@@ -163,7 +168,7 @@
         nextStep = now+7000+Math.random()*6400;
       }
       if (Math.abs(x-targetX)+Math.abs(y-targetY) > .001 ||
-          now >= nextBlink || now >= nextStep) {
+          tap < 1 || now >= nextBlink || now >= nextStep) {
         frame = requestAnimationFrame(draw);
       } else {
         timer = setTimeout(wake, Math.max(0, Math.min(nextBlink,nextStep)-now));
@@ -192,6 +197,7 @@
       clearTimeout(timer);
       cancelAnimationFrame(frame);
       frame = 0;
+      tappedAt = -Infinity;
       canvas.hidden = true;
       image.style.visibility = '';
       x = y = targetX = targetY = 0;
@@ -202,11 +208,22 @@
       side = Math.random()<.5 ? 0 : 1;
       wake();
     }
-    button.addEventListener('click', () => {
+    // Wait for a completed tap so scrolling across a portrait does nothing.
+    button.addEventListener('click', event => {
       if (!enabled()) return;
-      // A single, delayed weight shift. Repeated taps never restart a gesture.
       const now = performance.now();
-      if (nextStep > now+600) nextStep = now+170;
+      const touch = event.pointerType === 'touch' || event.pointerType === 'pen' ||
+        (!event.pointerType && event.detail > 0 && matchMedia('(pointer: coarse)').matches);
+      if (touch) {
+        if (now-tappedAt < tiltDuration) return;
+        const box = image.getBoundingClientRect();
+        const dx = event.clientX-box.left-cx*box.width/canvas.width;
+        direction = Math.abs(dx) > box.width*.06 ? Math.sign(dx) : (pose === poses.dart ? 1 : -1);
+        tappedAt = now;
+        targetX = targetY = 0;
+      } else if (nextStep > now+600) {
+        nextStep = now+170;
+      }
       wake();
     });
     spiders.push({look,sync});

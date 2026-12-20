@@ -13,7 +13,7 @@
 .lab-note { color:var(--text-soft); margin:16px 0 32px; font-size:14px; }
 .lab {
   display:grid; grid-template-columns: 1fr 1.72fr; gap:5%; align-items:center;
-  border-top:1px solid var(--line-2); padding-block:34px; margin-bottom:22px; border-bottom:1px solid var(--line-2);
+  padding-block:12px 24px;
 }
 .lab-controls { min-width:0; }
 .lab-type, .lab-controls small, .toggle-motion { font:12px/1.7 var(--font-mono); color:var(--text-soft); }
