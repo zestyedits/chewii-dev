@@ -37,19 +37,6 @@
     window.addEventListener('resize', updateRail);
   }
 
-  const habitat = document.querySelector('.habitat');
-  if (habitat && finePointer && !reduceMotion) {
-    habitat.addEventListener('pointermove', event => {
-      const rect = habitat.getBoundingClientRect();
-      habitat.style.setProperty('--dx', ((event.clientX - rect.left) / rect.width - .5) * 18 + 'px');
-      habitat.style.setProperty('--dy', ((event.clientY - rect.top) / rect.height - .5) * 14 + 'px');
-    });
-    habitat.addEventListener('pointerleave', () => {
-      habitat.style.removeProperty('--dx');
-      habitat.style.removeProperty('--dy');
-    });
-  }
-
   /* rAF-Throttled Cursor Spotlight on Flush Hairline Surfaces */
   if (finePointer && !reduceMotion) {
     document.querySelectorAll('.spotlight-surface').forEach((surface) => {

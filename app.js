@@ -148,7 +148,6 @@
         document.querySelectorAll('a[href^="signin.html"]').forEach(link => {
           link.href = 'signin.html?spider=' + model;
         });
-        flashFangTrace(homeStage.querySelector('[data-model="' + model + '"]'));
       });
     });
 

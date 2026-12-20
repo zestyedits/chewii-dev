@@ -72,6 +72,7 @@
 }
 
 html {
+  -webkit-tap-highlight-color: transparent;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -137,6 +138,10 @@ code {
   padding: 0.12em 0.42em;
   border-radius: 6px;
   white-space: nowrap;
+}
+
+@media (any-pointer: coarse) {
+  :where(a, button:enabled, summary):active { opacity: .82; }
 }
 
 :focus-visible {
@@ -738,17 +743,16 @@ code {
 }
 .spider-picture {
   display:block; position:relative; width:112%; pointer-events:none;
-  transform:translate(var(--dx,0),var(--dy,0)) scale(.95);
   filter:saturate(.72) brightness(.96);
-  transition:filter .35s,transform .52s var(--spring);
+  transition:filter .35s;
 }
 .specimen[data-model=dart] { z-index:1; }
 .specimen[data-model=dart] .spider-picture { margin-bottom:1%; }
 .specimen:is(:hover,[aria-pressed=true],:focus-visible) .spider-picture {
-  transform:translate(var(--dx,0),var(--dy,0));
   filter:brightness(1.12);
 }
-.duo-spider-img {
+.portrait-motion { position:absolute; inset:0; }
+.duo-spider-img, .portrait-motion:not([hidden]) {
   display:block; width:100%; height:auto;
   mask-image:radial-gradient(ellipse 72% 70% at 48% 52%,black 50%,transparent 90%);
 }
@@ -2852,7 +2856,6 @@ select.auth-input {
 .mascot-inline { max-width: 420px; min-height: 144px; border-radius: 26px; }
 .mascot-sprite--sm { width: 116px; height: 116px; }
 .mascot-tap-hint { color: var(--emerald); font-size: 11px; }
-.specimen.is-fang-flashing .fang-trace-svg path { animation: fangTraceFlash 1.2s .2s forwards; }
 .footprint-section .scale-fill--giant { background: var(--emerald); }
 .footprint-section .scale-fill--chewii { background: var(--sky); }
 .footprint-section .scale-bar-name--chewii, .footprint-section .scale-bar-val--chewii { color: var(--sky); }
