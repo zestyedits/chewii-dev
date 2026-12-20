@@ -22,13 +22,192 @@
     group.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   }
 
+  // Only reviewed, public fields and display assets belong in the catalog.
+  const runPanel = lab.querySelector('#panel-runs');
+  const runTab = lab.querySelector('[data-lab=runs]');
+  const runPicker = runPanel.querySelector('.run-picker');
+  const runSelect = runPicker.querySelector('select');
+  const output = runPanel.querySelector('.run-result');
+  const promptText = runPanel.querySelector('.run-prompt');
+  const more = runPanel.querySelector('.more-prompt');
+  const status = lab.querySelector('#run-status');
+  const note = lab.querySelector('.lab-tail .lab-note');
+  const previewNote = note.textContent;
+  const runs = [];
+  let catalogReady = false;
+  let activeRun;
+  let request;
+
+  function validRun(r) {
+    const filled = s => typeof s === 'string' && s.trim();
+    const file = (name, types) => filled(name) && types.some(ext => name === r.id + '.' + ext);
+    return r?.approved === true && filled(r.id) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id)
+      && filled(r.title) && filled(r.prompt) && filled(r.model) && /^(Dart|Weaver) \S/.test(r.model)
+      && Number.isFinite(r.seconds) && r.seconds > 0 && r.seconds < 1e9
+      && (!r.notes || filled(r.notes)) && (r.kind === 'image' && file(r.file,['webp','png','jpg']) && filled(r.alt)
+        || r.kind === 'video' && file(r.file,['mp4','webm']) && filled(r.alt)
+        || ['text','code'].includes(r.kind) && file(r.file,['txt'])
+        || r.kind === 'glb' && file(r.file,['glb']) && file(r.preview,['preview.webp','preview.jpg','preview.png']) && filled(r.alt));
+  }
+  function elapsed(seconds) {
+    const ms = Math.round(seconds * 1000);
+    if (ms < 1000) return ms ? ms + ' ms' : '<1 ms';
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60;
+    const s = (ms % 60000) / 1000;
+    return [h && h + 'h', (h || m) && m + 'm', s + 's'].filter(Boolean).join(' ');
+  }
+  function closeOutput() {
+    request?.abort();
+    output.querySelector('video')?.pause();
+    output.replaceChildren();
+    activeRun = null;
+  }
+  function showResult(run) {
+    const file = 'showcase/' + run.file;
+    const failed = () => {
+      if (run === activeRun) output.textContent = 'Preview unavailable. Try the download link.';
+    };
+    if (run.kind === 'video') {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', run.alt);
+      video.onerror = failed;
+      video.src = file;
+      output.append(video);
+    } else if (run.kind === 'image' || run.kind === 'glb') {
+      const img = new Image();
+      const link = document.createElement('a');
+      link.href = run.preview ? 'showcase/' + run.preview : file;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      img.alt = run.alt;
+      img.onerror = failed;
+      img.src = link.href;
+      link.append(img);
+      output.append(link);
+    } else {
+      const pre = document.createElement('pre');
+      pre.className = run.kind;
+      pre.tabIndex = 0;
+      pre.textContent = 'Loading result…';
+      output.append(pre);
+      request = new AbortController();
+      fetch(file, {signal:request.signal}).then(response => {
+        if (!response.ok) throw new Error('Missing result');
+        return response.text();
+      }).then(text => { pre.textContent = text; }).catch(e => {
+        if (e.name !== 'AbortError') failed();
+      });
+    }
+  }
+  function updatePrompt() {
+    if (more.getAttribute('aria-expanded') === 'false') {
+      more.hidden = promptText.scrollHeight <= promptText.clientHeight + 1;
+    }
+  }
+  function expandPrompt(expanded) {
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? 'Show less' : 'Show full prompt';
+    promptText.classList.toggle('expanded', expanded);
+    updatePrompt();
+  }
+  more.onclick = () => expandPrompt(more.getAttribute('aria-expanded') !== 'true');
+  if ('ResizeObserver' in window) new ResizeObserver(updatePrompt).observe(promptText);
+
+  function renderRun(run) {
+    closeOutput();
+    activeRun = run;
+    runSelect.value = run.id;
+    runPanel.querySelector('h2').textContent = run.title;
+    runPanel.querySelector('.run-model').textContent = run.model;
+    runPanel.querySelector('.run-time').textContent = elapsed(run.seconds);
+    promptText.textContent = run.prompt;
+    expandPrompt(false);
+    const notes = runPanel.querySelector('.run-notes');
+    notes.hidden = !run.notes;
+    notes.textContent = run.notes || '';
+    const link = runPanel.querySelector('.run-download');
+    link.href = 'showcase/' + run.file;
+    link.textContent = 'Download ' + run.file.split('.').pop().toUpperCase() + ' ↓';
+    showResult(run);
+  }
+  function openRun(id) {
+    location.hash = 'runs/' + id;
+  }
+  runSelect.onchange = () => openRun(runSelect.value);
+  runPicker.querySelectorAll('button').forEach(btn => btn.onclick = () => {
+    const next = (runSelect.selectedIndex + Number(btn.dataset.step) + runs.length) % runs.length;
+    openRun(runs[next].id);
+  });
+  runPanel.querySelectorAll('[data-copy]').forEach(btn => {
+    const label = btn.textContent;
+    let timer;
+    btn.onclick = async () => {
+      const value = btn.dataset.copy === 'prompt' ? activeRun.prompt :
+        location.href.split('#')[0] + '#runs/' + activeRun.id;
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = 'Copied';
+        runPanel.querySelector('[role=status]').textContent = label + ' succeeded';
+        clearTimeout(timer);
+        timer = setTimeout(() => { btn.textContent = label; }, 1600);
+      } catch {
+        window.prompt(label, value);
+      }
+    };
+  });
+  async function loadRuns() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    try {
+      const response = await fetch('showcase/runs.json', {cache:'no-cache',signal:controller.signal});
+      if (!response.ok) throw new Error('Catalog unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('Invalid catalog');
+      const seen = new Set();
+      for (const row of data) {
+        if (!validRun(row) || seen.has(row.id)) continue;
+        seen.add(row.id);
+        runs.push(row);
+      }
+      runs.forEach(r => runSelect.add(new Option(r.title + ' · ' + r.model, r.id)));
+      runTab.hidden = !runs.length;
+      runPicker.hidden = runs.length < 2;
+      lab.classList.toggle('has-runs', runs.length > 0);
+    } catch (e) {
+      console.warn('Model runs could not load. The previews are still available.', e);
+    } finally {
+      clearTimeout(timeout);
+      catalogReady = true;
+      if (!location.hash || location.hash.startsWith('#runs')) showDemo();
+    }
+  }
+
+
   const tabs = [...lab.querySelectorAll('[data-lab]')];
   const panels = lab.querySelectorAll('[data-panel]');
   function showDemo() {
     const [name, subject] = location.hash.slice(1).split('/');
-    const active = tabs.find(tab => tab.dataset.lab === name) || tabs[0];
+    const waiting = !catalogReady && (!name || name === 'runs');
+    const selected = tabs.find(tab => tab.dataset.lab === name && !tab.hidden);
+    const active = selected || (!name && runs.length ? runTab : tabs.find(tab => tab.dataset.lab === 'model'));
+    const run = active === runTab && (runs.find(r => r.id === subject) || runs[0]);
+    const missing = name === 'runs' && (!run || subject && subject !== run.id);
+    status.hidden = !waiting && !missing;
+    status.textContent = waiting ? 'Loading Playground…' : missing ? 'That run is unavailable. Showing the latest available example.' : '';
+    note.hidden = waiting;
+    note.textContent = run ? 'Elapsed time covers the submitted run, before any later edits.' : previewNote;
+    if (waiting) {
+      panels.forEach(panel => panel.hidden = true);
+      select(null, tabs);
+      return;
+    }
     select(active, tabs);
     panels.forEach(panel => panel.hidden = panel.dataset.panel !== active.dataset.lab);
+    if (run) renderRun(run);
+    else if (activeRun) closeOutput();
     if (name === 'art') {
       const target = artworks.find(button => button.dataset.choice === subject) || artworks[0];
       select(target, artworks);
@@ -38,7 +217,7 @@
   tabs.forEach(tab => tab.addEventListener('click', () => {
     if (tab.getAttribute('aria-pressed') === 'true') return;
     const hash = tab.dataset.lab === 'art' ? 'art/' + artworks[current].dataset.choice : tab.dataset.lab;
-    history.pushState(null, '', '#' + hash);
+    history.pushState(null, '', '#' + (tab === runTab ? 'runs/' + runSelect.value : hash));
     showDemo();
   }));
 
@@ -77,6 +256,7 @@
   });
   window.addEventListener('hashchange', showDemo);
   showDemo();
+  loadRuns();
 
   art.addEventListener('click', () => {
     viewer.showModal();

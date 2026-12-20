@@ -21,7 +21,7 @@
   <script>
     // Preserve bookmarks to the original inline viewer.
     function openLegacyDemo() {
-      if (location.hash === '#demo') location.replace('playground.html');
+      if (location.hash === '#demo') location.replace('playground.html#model');
     }
     window.addEventListener('hashchange', openLegacyDemo);
     openLegacyDemo();
@@ -173,7 +173,7 @@
           <a class="print print-turntable" href="playground.html#art/turntable" aria-label="View the Side A turntable concept">
             <img src="assets/concept-turntable.webp" alt="" loading="lazy" width="1536" height="1024" />
           </a>
-          <a class="print print-camera" href="playground.html" aria-label="Rotate the C35 camera in 3D">
+          <a class="print print-camera" href="playground.html#model" aria-label="Rotate the C35 camera in 3D">
             <img src="assets/c35-preview.webp" alt="" loading="lazy" width="692" height="481" />
           </a>
           <a class="print print-moth" href="playground.html#art/moth" aria-label="View the clockwork moth concept art">

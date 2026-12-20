@@ -17,7 +17,7 @@
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=20261219m" />
-  <link rel="stylesheet" href="playground.css?v=8" />
+  <link rel="stylesheet" href="playground.css?v=9" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -84,12 +84,38 @@
         <div class="lab-heading">
           <h1 class="section-title" id="demo-title">Playground</h1>
           <div class="lab-nav" role="group" aria-label="Choose a showcase">
-            <button type="button" data-lab="model" aria-controls="panel-model" aria-pressed="true">3D viewer</button>
-            <button type="button" data-lab="art" aria-controls="panel-art" aria-pressed="false">Concept art</button>
-            <button type="button" data-lab="ui" aria-controls="panel-ui" aria-pressed="false">UI themes</button>
+            <button type="button" data-lab="runs" aria-controls="panel-runs" aria-pressed="false" hidden><span class="wide-label">Model runs</span><span class="short-label">Runs</span></button>
+            <button type="button" data-lab="model" aria-controls="panel-model" aria-pressed="true"><span class="wide-label">3D viewer</span><span class="short-label">3D</span></button>
+            <button type="button" data-lab="art" aria-controls="panel-art" aria-pressed="false"><span class="wide-label">Concept art</span><span class="short-label">Art</span></button>
+            <button type="button" data-lab="ui" aria-controls="panel-ui" aria-pressed="false"><span class="wide-label">UI themes</span><span class="short-label">Themes</span></button>
             <button type="button" data-lab="motion" aria-controls="panel-motion" aria-pressed="false">Motion</button>
           </div>
         </div>
+        <p id="run-status" class="lab-note" role="status" hidden></p>
+        <section data-panel="runs" id="panel-runs" aria-label="Model runs" hidden>
+          <div class="run-picker" hidden>
+            <button type="button" aria-label="Previous run" data-step="-1">←</button>
+            <select aria-label="Choose a model run"></select>
+            <button type="button" aria-label="Next run" data-step="1">→</button>
+          </div>
+          <div class="run-result"></div>
+          <div class="run-info">
+            <h2 class="section-title" aria-live="polite"></h2>
+            <dl>
+              <div><dt>Model</dt><dd class="run-model"></dd></div>
+              <div><dt>Elapsed time</dt><dd class="run-time"></dd></div>
+            </dl>
+            <div class="prompt-head"><h3>Prompt</h3><button type="button" data-copy="prompt">Copy prompt</button></div>
+            <p class="run-prompt" id="run-prompt"></p>
+            <button class="more-prompt" aria-controls="run-prompt" aria-expanded="false" hidden>Show full prompt</button>
+            <p class="run-notes" hidden></p>
+            <div class="run-actions">
+              <a class="run-download" download>Download</a>
+              <button type="button" data-copy="link">Copy link</button>
+            </div>
+            <span class="sr-only" role="status"></span>
+          </div>
+        </section>
         <div class="lab" data-panel="model" id="panel-model">
           <div class="models" role="group" aria-label="Choose a 3D model">
             <button data-model="c35" aria-pressed="true" disabled><img loading="lazy" src="assets/c35-preview.webp" alt="">Camera</button>
@@ -221,7 +247,7 @@
           </div>
         </div>
         <div class="lab-tail">
-          <p class="lab-note">We made these demos with Blender, AI art and code. Dart and Weaver are still auditioning.</p>
+          <p class="lab-note">We made these previews with Blender, AI art and code. Dart and Weaver get no credit for them.</p>
           <a class="read-link" href="harness.html">Explore Studio →</a>
         </div>
       </div>
@@ -251,7 +277,7 @@
   </footer>
 
   <script src="motion.js?v=20261219i"></script>
-  <script src="playground.js?v=5"></script>
+  <script src="playground.js?v=6"></script>
   <script src="app.js?v=20261219m"></script>
 </body>
 </html>
