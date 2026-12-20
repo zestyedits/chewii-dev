@@ -200,16 +200,16 @@
 
   const FORGE_LENSES = {
     ground: {
-      title: 'Can you read it at a glance?',
-      body: 'Shrink the island to the size of an inventory icon. Can you still pick out the lighthouse, roof and tentacle?'
+      title: document.getElementById('forgeNoteTitle')?.textContent,
+      body: document.getElementById('forgeNoteBody')?.textContent
     },
     vision: {
-      title: 'The night shift.',
-      body: 'Keep a warm reflection on the suckers so the tentacle stands out from the dark water.'
+      title: 'Follow the tonearm',
+      body: 'Trace the curve from the pivot to the cartridge. In the model, check that the stylus reaches the groove and the cartridge clears the record.'
     },
     export: {
-      title: 'A slice of the Atlantic.',
-      body: 'Keep the water clear enough to see the rock below the foam. The cut edge should read as a miniature ocean, not a very expensive blue jelly.'
+      title: 'Can you turn the dial?',
+      body: 'Look for a gap between the knurled dial and the wood. A volume knob fused to the cabinet is technically a mute button.'
     }
   };
 
@@ -745,32 +745,34 @@
 })();
 
 (() => {
-  // Illustrate the two update loops from the lighthouse example on Workflow.
-  const demo = document.querySelector('.beacon-demo');
+  // Compare the record animation at two simulated display rates.
+  const demo = document.querySelector('.record-demo');
   if (!demo) return;
   const choices = demo.querySelectorAll('button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const sweeps = demo.querySelectorAll('.radar');
+  const records = demo.querySelectorAll('.vinyl');
   let animations = [];
   function compare(fixed,play) {
     demo.dataset.fixed = String(fixed);
     choices.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.fixed === String(fixed))));
     animations.forEach(a => a.cancel());
     animations = [];
-    sweeps.forEach((dial,i)=>{
+    records.forEach((dial,i)=>{
       const fps = [30,144][i];
-      const radiansPerFrame = fixed ? 2*Math.PI/(fps*6) : .02;
-      const period = 2*Math.PI/(fps*radiansPerFrame);
+      // Both versions aim for one turn in 1800 ms (108 frames at 60 Hz).
+      const deltaMs = 1000 / fps;
+      const turnsPerFrame = fixed ? deltaMs / 1800 : 1 / 108;
+      const period = 1 / (fps * turnsPerFrame);
       dial.parentElement.querySelector('output').textContent = period.toFixed(2)+' s';
-      const end = 'rotate(' + (6/period) + 'turn)';
+      const end = 'rotate(' + (5.4/period) + 'turn)';
       dial.style.transform = end;
       if (play && !reduced.matches) {
-        animations.push(dial.animate([{transform:'rotate(0turn)'},{transform:end}],{duration:6000}));
+        animations.push(dial.animate([{transform:'rotate(0turn)'},{transform:end}],{duration:5400}));
       }
     });
     demo.querySelector('[role=status]').textContent = fixed
-      ? 'One turn in six seconds at both frame rates.'
-      : 'The same code spins 4.8× faster at 144 FPS.';
+      ? 'Both records turn at 33⅓ RPM.'
+      : 'At 144 FPS the record spins 4.8× faster.';
   }
   choices.forEach(b=>b.addEventListener('click',()=>compare(b.dataset.fixed==='true',true)));
   reduced.addEventListener('change',()=>compare(demo.dataset.fixed==='true',false));

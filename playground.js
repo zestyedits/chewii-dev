@@ -7,9 +7,9 @@
   const pause = lab.querySelector('.toggle-motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const briefs = {
-    harbor: ['Kraken’s Landing', lab.querySelector('[data-panel=art] .brief').textContent, art.querySelector('img').alt],
+    turntable: ['Side A', lab.querySelector('[data-panel=art] .brief').textContent, art.querySelector('img').alt],
     scout: ['Shutterbug', '“Turn a beat-up rangefinder into a spider. Scuff the paint around the screws. Make it look like it just heard the autofocus motor.”', 'An orange and cream camera robot on jointed legs with two huge green lenses.'],
-    moth: ['Porch Light', '“A clockwork moth with stained-glass wings. Let the light spill onto the moss. Yes, this is for a loot drop.”', 'A mechanical moth with gold tracery and emerald glass wings perched on moss.'],
+    moth: ['Porch Light', '“A clockwork moth with stained-glass wings. Let the light spill onto the moss. It’s the cover of a very small album.”', 'A mechanical moth with gold tracery and emerald glass wings perched on moss.'],
     night: lab.querySelector('[data-panel="ui"] .brief').textContent,
     paper: 'Warm paper, serif titles, and framed prints. The same files, if your desktop went to art school.',
     terminal: 'Compact rows and monospace type. For people who would run their fridge from a command line.',

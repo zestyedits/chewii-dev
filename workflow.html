@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project walkthrough | Chewii.dev</title>
-  <meta name="description" content="Follow an example Blender brief, inspect the concept art and test a Godot beacon at two frame rates." />
+  <meta name="description" content="Design a record player, inspect the details and fix a JavaScript animation that spins too fast on high-refresh displays." />
   <meta name="theme-color" content="#0a0b0e" />
   <link rel="canonical" href="https://chewii.dev/workflow.html" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_app_256.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219j" />
+  <link rel="stylesheet" href="styles.css?v=20261219m" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -71,8 +71,8 @@
   </div>
 
   <main class="container reader walkthrough" id="main-content" data-book>
-    <h1 id="page-stage">Kraken’s Landing</h1>
-    <p class="reader-lead">A sample project from Blender to Godot.</p>
+    <h1 id="page-stage">Design a record player</h1>
+    <p class="reader-lead">A sample brief, a design review and a JavaScript fix for the product page.</p>
     <nav class="topics" aria-label="On this page">
       <a data-topic href="#mid-task">The brief</a>
       <a data-topic href="#eyes-on-3d">Art review</a>
@@ -82,73 +82,73 @@
       <div>
         <h2>Change the brief mid-build</h2>
         <div class="dialogue" role="group" aria-label="Example conversation">
-          <button type="button" data-beat="1" aria-current="step">“Build a lighthouse at dusk.”</button>
-          <p>Weaver starts on the rocks, tower and dock. Pick another message to see what happens next.</p>
-          <button type="button" data-beat="2" aria-current="false">“Why is the sea a swimming pool?”</button>
-          <p>Dart suggests darker water near the rocks and broken lines of foam. Weaver keeps building.</p>
-          <button type="button" data-beat="3" aria-current="false">“Give the sea monster a lantern.”</button>
-          <p>Weaver keeps the original dock and wraps one tentacle around a lantern. The kraken works here now.</p>
+          <button type="button" data-beat="1" aria-current="step">“Design a compact turntable in walnut.”</button>
+          <p>Weaver blocks out the base, platter and arm in Blender. Pick a follow-up to steer the design.</p>
+          <button type="button" data-beat="2" aria-current="false">“Dart, why does it look like a toaster?”</button>
+          <p>Dart suggests a warm ivory top and a brushed metal rim. Weaver keeps working on the arm.</p>
+          <button type="button" data-beat="3" aria-current="false">“Keep the wood. Match the button to the label.”</button>
+          <p>Weaver changes the button finish to burnt orange and leaves the walnut alone.</p>
         </div>
         <button class="read-link" id="replayBeatsBtn" type="button">Replay conversation ↻</button>
       </div>
-      <figure class="harbor">
-        <img src="assets/concept-harbor.webp" width="1536" height="1024" alt="Lighthouse at dusk with a kraken holding a lantern at the dock." />
-        <figcaption>AI concept art made outside Studio</figcaption>
+      <figure class="product-study">
+        <img src="assets/concept-turntable.webp" width="1536" height="1024" alt="Walnut turntable with a brushed metal platter and a burnt orange button." />
+        <figcaption>Scripted conversation · AI concept art made outside Studio</figcaption>
       </figure>
       <a href="#eyes-on-3d" class="read-link next-step">Inspect the artwork →</a>
     </section>
     <section id="eyes-on-3d" data-chapter class="scene">
       <div>
-        <h2>Inspect the scene</h2>
-        <p>Pick a detail to inspect before building it in Blender.</p>
+        <h2>Review the design</h2>
+        <p>Zoom in on the concept before signing off on the Blender build.</p>
         <div class="spring-tabs" role="tablist" aria-label="Inspect the concept artwork">
           <span class="spring-pill" aria-hidden="true"></span>
-          <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Full scene</button>
-          <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Lantern</button>
-          <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Water</button>
+          <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Full view</button>
+          <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Tonearm</button>
+          <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Controls</button>
         </div>
         <div class="review-note" aria-live="polite">
-          <h3 id="forgeNoteTitle">Can you read it at a glance?</h3>
-          <p id="forgeNoteBody">Shrink the island to the size of an inventory icon. Can you still pick out the lighthouse, roof and tentacle?</p>
+          <h3 id="forgeNoteTitle">Does it work at thumbnail size?</h3>
+          <p id="forgeNoteBody">The orange label draws your eye to the record. The button repeats that color so you can find it against the walnut.</p>
         </div>
       </div>
       <figure class="forge-object-stage" id="forgeObjectStage" data-lens="ground">
         <div class="forge-frame">
-          <img src="assets/concept-harbor.webp" loading="lazy" width="1536" height="1024" alt="Lighthouse on a miniature island with a kraken holding a lantern beside the dock." />
+          <img src="assets/concept-turntable.webp" loading="lazy" width="1536" height="1024" alt="Record player with an aluminum tonearm resting on a black LP and two controls on the front." />
         </div>
         <figcaption class="forge-object-caption">AI concept art made outside Studio</figcaption>
       </figure>
-      <a href="#self-check" class="read-link next-step">Test the beacon →</a>
+      <a href="#self-check" class="read-link next-step">Test the web animation →</a>
     </section>
     <section id="self-check" data-chapter class="scene">
       <div>
-        <h2>Fix the beacon</h2>
-        <p>The beacon spins faster on a faster PC. Try the fix that uses elapsed time instead of frame count.</p>
+        <h2>Fix the spin speed</h2>
+        <p>Our product page spins the record once every 108 frames. Great at 60 FPS. Try both versions to see why we switched to elapsed time.</p>
         <div class="diff-stage" aria-label="Surgical code fix example">
           <div class="diff-head">
-            <span>lighthouse.gd</span>
-            <span class="diff-status">Example patch · Godot</span>
+            <span>player.js</span>
+            <span class="diff-status">Example patch · JavaScript</span>
           </div>
           <div class="diff-lines">
-            <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>func _process(delta: float):</span></div>
-            <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>    beacon.rotate_y(0.02)</span></div>
-            <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>    beacon.rotate_y(TAU * delta / 6.0)</span></div>
+            <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>// 33⅓ RPM = 1.8 s per turn</span></div>
+            <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>turns += 1 / 108;</span></div>
+            <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>turns += deltaMs / 1800;</span></div>
           </div>
         </div>
-        <a class="read-link" href="specs.html#godot">How Studio checks a Godot scene →</a>
+        <a class="read-link" href="specs.html#checks">How Studio checks a patch →</a>
       </div>
-      <div class="beacon-demo" data-fixed="true">
-        <div class="example-top"><b>Lighthouse timing</b><span>Godot example</span></div>
+      <div class="record-demo" data-fixed="true">
+        <div class="example-top"><b>Time per turn</b><span>Target 33⅓ RPM</span></div>
         <div class="dials">
-          <div><span class="radar" aria-hidden="true"></span><b>30 FPS</b><output>6.00 s</output></div>
-          <div><span class="radar" aria-hidden="true"></span><b>144 FPS</b><output>6.00 s</output></div>
+          <div><span class="vinyl" aria-hidden="true"></span><b>30 FPS</b><output>1.80 s</output></div>
+          <div><span class="vinyl" aria-hidden="true"></span><b>144 FPS</b><output>1.80 s</output></div>
         </div>
         <div class="example-bottom">
-          <div role="group" aria-label="Compare beacon code">
+          <div role="group" aria-label="Compare record animations">
             <button data-fixed="false" aria-pressed="false">Before</button>
             <button data-fixed="true" aria-pressed="true">After fix</button>
           </div>
-          <span role="status">One turn in six seconds at both frame rates.</span>
+          <span role="status">Both records turn at 33⅓ RPM.</span>
         </div>
       </div>
       <a href="harness.html" class="read-link next-step">Explore Studio tools →</a>
@@ -168,6 +168,6 @@
   </footer>
 
   <script src="motion.js?v=20261219i"></script>
-  <script src="app.js?v=20261219i"></script>
+  <script src="app.js?v=20261219m"></script>
 </body>
 </html>

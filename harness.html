@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/chewii_app_256.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219j" />
+  <link rel="stylesheet" href="styles.css?v=20261219m" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -77,9 +77,9 @@
         <select aria-label="Choose a Studio task"></select>
       </div>
       <section id="inside" data-chapter>
-        <h2><a href="#inside" data-topic>Build a Blender prop</a></h2>
+        <h2><a href="#inside" data-topic>Model a product</a></h2>
         <div data-content>
-          <p>Describe a prop. Studio builds it in Blender, checks four angles and gives you the editable .blend file and a turntable to inspect.</p>
+          <p>Describe an object. Studio builds it in Blender, checks four angles and gives you the editable .blend file and a turntable to inspect.</p>
           <a class="read-link" href="specs.html#forge">How the checks work →</a>
           <div class="studio-example">
             <figure class="example-art">
@@ -93,19 +93,19 @@
         <h2><a href="#code" data-topic>Fix a bug</a></h2>
         <div data-content>
           <p>Studio traces the problem, stages a patch in a project copy and runs supported tests. You decide which changes reach your files.</p>
-          <a class="read-link" href="workflow.html#self-check">Test the lighthouse fix →</a>
+          <a class="read-link" href="specs.html#checks">How Studio tests a patch →</a>
           <div class="studio-example">
             <div class="example-sheet">
-              <p>“The beacon spins faster on my new GPU. Please make it less impressed.”</p>
+              <p>“A 0% discount turns into 20% at checkout. Generous. Please stop.”</p>
               <div class="diff-stage" aria-label="Surgical code fix example">
                 <div class="diff-head">
-                  <span>lighthouse.gd</span>
-                  <span class="diff-status">Example patch · Godot</span>
+                  <span>checkout.ts</span>
+                  <span class="diff-status">Example patch · TypeScript</span>
                 </div>
                 <div class="diff-lines">
-                  <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>func _process(delta: float):</span></div>
-                  <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>    beacon.rotate_y(0.02)</span></div>
-                  <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>    beacon.rotate_y(TAU * delta / 6.0)</span></div>
+                  <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>// Only default missing rates</span></div>
+                  <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>const rate = discount || 0.2;</span></div>
+                  <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>const rate = discount ?? 0.2;</span></div>
                 </div>
               </div>
             </div>
@@ -119,11 +119,11 @@
           <a class="read-link" href="specs.html#teams">How teams share a model →</a>
           <div class="studio-example">
             <div class="example-sheet">
-              <p>“Fix the beacon without speeding up the boat.”</p>
+              <p>“Add a time zone to our API. The old mobile app still needs to work.”</p>
               <ul class="job-sample">
-                <li><b>Find</b>Trace the shared timer.</li>
-                <li><b>Edit</b>Change the beacon’s rotation.</li>
-                <li><b>Check</b>Test the boat at both frame rates.</li>
+                <li><b>Find</b>Trace clients that read timestamps.</li>
+                <li><b>Edit</b>Add an optional time zone field.</li>
+                <li><b>Check</b>Replay old requests and test a DST change.</li>
               </ul>
             </div>
           </div>
@@ -136,11 +136,11 @@
           <a class="read-link" href="specs.html#history">Read about recovery →</a>
           <div class="studio-example">
             <div class="example-sheet">
-              <p>“Undo the fog. Keep the lighthouse fix.”</p>
+              <p>“Undo the sidebar experiment. Keep the search shortcut.”</p>
               <ul class="job-sample">
-                <li><b>Keep</b>Fix beacon timing</li>
-                <li><b>Undo</b><s>Turn the harbor into soup</s></li>
-                <li><b>Keep</b>Add the lantern reflection</li>
+                <li><b>Keep</b>Fix the focus order</li>
+                <li><b>Undo</b><s>Add a sidebar to the sidebar</s></li>
+                <li><b>Keep</b>Bind Ctrl + K to search</li>
               </ul>
             </div>
           </div>
@@ -166,10 +166,10 @@
           <a class="read-link" href="specs.html#privacy">See privacy controls →</a>
           <div class="studio-example">
             <div class="example-sheet">
-              <p>“Write the patch notes. Be honest.”</p>
+              <p>“Compare the interview notes. Why are people asking for opposite things?”</p>
               <div class="sample-note">
-                <strong>Harbor update</strong>
-                <p>The lighthouse now turns once every six seconds on every GPU. The sea monster has a lantern and, technically, a job.</p>
+                <strong>Two meanings of “faster”</strong>
+                <p>Editors want smaller previews that load instantly. Print teams want the full file in one click. Show thumbnails with a direct link to the original.</p>
               </div>
             </div>
           </div>
@@ -210,6 +210,6 @@
   </footer>
 
   <script src="motion.js?v=20261219i"></script>
-  <script src="app.js?v=20261219i"></script>
+  <script src="app.js?v=20261219m"></script>
 </body>
 </html>
