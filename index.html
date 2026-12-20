@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="assets/chewii_app_256.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219j" />
+  <link rel="stylesheet" href="styles.css?v=20261219k" />
   <script>
     // Preserve bookmarks to the original inline viewer.
     function openLegacyDemo() {
@@ -91,7 +91,7 @@
       <div class="container landing-grid">
         <div class="pitch">
           <h1 id="hero-heading">Chewii Studio</h1>
-          <p class="intro">Free, local AI for writing code and building 3D props in Blender.</p>
+          <p class="intro">A free desktop app for code and Blender. Run up to four AI workers on one local model.</p>
           <div class="actions">
             <a href="signin.html" class="btn-primary">Join the waitlist</a>
             <a href="spiders.html?spider=weaver" id="homeStageLink" aria-live="polite"><span>Can I run Weaver?</span> ↗</a>
@@ -129,9 +129,34 @@
       </div>
     </section>
 
+    <section class="container studio-tasks" aria-label="What Chewii Studio can do">
+      <a href="specs.html#checks">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6.5 7-5 5 5 5M17.5 7l5 5-5 5M14.5 3l-5 18"/>
+        </svg>
+        <h2>Refactor across files</h2>
+        <p>“Speed up the beacon. Leave the boat alone.” Studio can test the fix across scripts in a copy of your Godot project before you approve it.</p>
+      </a>
+      <a href="specs.html#forge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.5"/>
+          <path d="M12 2v7.5M12 14.5V22M3.34 7l6.5 3.75M14.16 13.25l6.5 3.75M3.34 17l6.5-3.75M14.16 10.75 20.66 7"/>
+        </svg>
+        <h2>Build a ship’s wheel</h2>
+        <p>Studio builds it in Blender and checks that the spokes meet the hub and rim. Review four angles and keep the editable .blend file.</p>
+      </a>
+      <a href="specs.html#history">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 4v5.5H8M3 9.5a9.3 9.3 0 1 1 .75 7.1M12 7v5l3.5 2"/>
+        </svg>
+        <h2>Undo one bad idea</h2>
+        <p>“Lose the fog. Keep the beacon fix.” Studio previews the undo and stops for review if it can’t safely separate the edits.</p>
+      </a>
+    </section>
+
     <section class="container throughput home-speed reveal" aria-labelledby="speedTitle">
       <div>
-        <h2 class="section-title" id="speedTitle">How fast are they?</h2>
+        <h2 class="section-title" id="speedTitle">How fast are Dart and Weaver?</h2>
         <p>Quality comes first. We read files in parallel and still check the code and geometry. A faster bug is still a bug.</p>
         <a href="specs.html#speed" class="inline-link-btn">See the benchmarks →</a>
       </div>

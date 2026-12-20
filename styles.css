@@ -2129,6 +2129,46 @@ select.auth-input {
   .landing-grid { padding-block:94px 32px; gap:20px; }
 }
 
+/* Project examples link directly to the relevant technical notes. */
+.studio-tasks {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5%;
+  padding-block:clamp(14px,1.6vw,26px) clamp(44px,5vw,76px);
+}
+.studio-tasks a {
+  display:grid; grid-template-columns:auto 1fr; align-content:start;
+  align-items:center; gap:12px 10px; border-radius:6px;
+}
+.studio-tasks svg {
+  width:22px; height:22px; color:#aab9ca; fill:none; stroke:currentColor;
+  stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+}
+.studio-tasks h2 {
+  font-size:clamp(17px,1.5vw,20px); font-weight:650;
+  letter-spacing:-.025em; line-height:1.35;
+}
+.studio-tasks h2::after {
+  content:"↗"; display:inline-block; margin-left:8px; font:14px var(--font-sans);
+  color:var(--muted); transition:transform .22s ease,color .22s ease;
+}
+.studio-tasks a:is(:focus-visible,:hover) h2::after {
+  transform:translate(2px,-2px); color:var(--text);
+}
+.studio-tasks p {
+  grid-column:1/-1; color:var(--text-soft); line-height:1.65;
+  font-size:clamp(15px,1.15vw,16px); text-wrap:pretty;
+}
+@media(max-width:960px) {
+  .studio-tasks { gap:3%; }
+  .studio-tasks a { column-gap:7px; }
+  .studio-tasks h2::after { margin-left:5px; }
+}
+@media(max-width:760px) {
+  .studio-tasks { grid-template-columns:1fr; gap:24px; max-width:500px; padding-block:15px 20px; }
+  .studio-tasks a { gap:5px 12px; }
+  .studio-tasks svg { width:20px; height:20px; }
+  .studio-tasks p { grid-column:2; font-size:15px; line-height:1.55; }
+}
+
 /* Home pairs the benchmark averages with their respective portraits. */
 .home-speed {
   grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);
@@ -2142,7 +2182,7 @@ select.auth-input {
   max-width:43ch; margin:14px 0 6px; text-wrap:pretty;
 }
 
-/* The entire spread is one link. The full interactive demo lives on its own page. */
+/* Each print opens its matching demo. */
 .preview-section { overflow:clip; }
 .preview-entry {
   display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:center;
