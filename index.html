@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chewii Studio | Free local AI for code and Blender</title>
-  <meta name="description" content="Chewii writes code, runs tests and builds Blender models on your Windows PC or Mac. Meet Dart and Weaver, two local AI models with no subscription." />
+  <meta name="description" content="Free local AI for code and Blender. Explore Chewii Studio’s background teams, project checks, 3D review and measured model speeds." />
   <meta name="theme-color" content="#0a0b0e" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://chewii.dev/" />
-  <meta property="og:title" content="Chewii Studio | Local AI. Zero rent." />
+  <meta property="og:title" content="Chewii Studio | Local AI for code and Blender" />
   <meta property="og:description" content="Build in Blender, debug code and interrupt whenever you like. Your GPU finally has a day job." />
   <meta property="og:image" content="https://chewii.dev/assets/spider_weaver_portrait.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -17,8 +17,8 @@
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219d" />
-  <link rel="stylesheet" href="playground.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=20261219e" />
+  <link rel="stylesheet" href="playground.css?v=4" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -35,9 +35,10 @@
       </a>
 
       <div class="island-links">
+        <a href="#demo" class="island-link">Playground</a>
         <a href="workflow.html" class="island-link">Workflow</a>
         <a href="harness.html" class="island-link">Studio</a>
-        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="spiders.html" class="island-link">Models</a>
         <a href="specs.html" class="island-link">Nerd Specs</a>
       </div>
 
@@ -61,10 +62,11 @@
   <!-- Fullscreen Glass Mobile Menu Drawer -->
   <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
-      <a href="index.html" class="mobile-link is-current">Home</a>
+      <a href="index.html" class="mobile-link is-current" aria-current="page">Home</a>
+      <a href="#demo" class="mobile-link">Playground</a>
       <a href="workflow.html" class="mobile-link">Workflow</a>
       <a href="harness.html" class="mobile-link">Studio</a>
-      <a href="spiders.html" class="mobile-link">Spiders</a>
+      <a href="spiders.html" class="mobile-link">Models</a>
       <a href="specs.html" class="mobile-link">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
         <span>Join the waitlist</span>
@@ -81,9 +83,10 @@
     <section id="page-stage" class="landing" aria-labelledby="hero-heading">
       <div class="container landing-grid">
         <div class="pitch">
-          <p class="signal">Chewii Studio <span>/</span> Early access</p>
-          <h1 id="hero-heading">Local AI.<br /><em>Zero rent.</em></h1>
-          <p class="intro">Chewii writes code, runs tests, and builds 3D models in Blender. All on your machine. You paid for the whole GPU. Might as well use it.</p>
+          <p class="signal">Desktop preview</p>
+          <h1 id="hero-heading">Chewii Studio</h1>
+          <p class="intro">A free, local AI app for writing code and building 3D props in Blender.</p>
+          <p class="approach">Quality comes first. We tune for speed without skipping project tests or geometry checks. Nobody asked for a faster way to put a wheel through a fender.</p>
           <div class="actions">
             <a href="signin.html" class="btn-primary">
             <span>Join the waitlist</span>
@@ -95,51 +98,22 @@
           </a>
           <a href="#demo" class="btn-secondary">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.6v10.8L13 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              Try the demos
+              Playground
             </a>
           </div>
           <div class="platforms">
             <svg width="14" height="14" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zm8 0h7v7H8zM0 8h7v7H0zm8 0h7v7H8z"/></svg> Windows
-            <img src="assets/apple.svg" width="16" height="16" alt="" /> macOS <span>Free forever</span>
+            <img src="assets/apple.svg" width="16" height="16" alt="" /> macOS planned <span>No subscription</span>
           </div>
         </div>
 
         <div id="spiderStage" data-active="weaver">
-          <div class="habitat">
-            <div class="sky" aria-hidden="true"></div>
-            <svg class="orbit" viewBox="0 0 600 460" fill="none" aria-hidden="true">
-              <g stroke="currentColor" stroke-width=".8">
-                <ellipse cx="300" cy="240" rx="308" ry="131" transform="rotate(-25 300 240)" opacity=".38"/>
-                <ellipse cx="300" cy="240" rx="318" ry="152" transform="rotate(-25 300 240)" stroke-dasharray="2 7" opacity=".5"/>
-                <ellipse cx="300" cy="240" rx="292" ry="145" transform="rotate(22 300 240)" opacity=".16"/>
-                <circle cx="300" cy="238" r="212" stroke-dasharray="1 9" opacity=".5"/>
-              </g>
-              <g fill="currentColor" class="stars">
-                <g transform="rotate(-25 300 240)"><circle class="satellite" r="3"/></g><circle cx="538" cy="239" r="3"/>
-                <circle cx="187" cy="400" r="2"/><circle cx="480" cy="85" r="2"/>
-                <path d="M142 81q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10M528 317q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8"/>
-              </g>
-            </svg>
-            <div class="model-art">
-            <div class="specimen" data-model="weaver">
-              <img
-                src="assets/spider_weaver_portrait.png"
-                alt="Chewii Weaver, flagship jumping spider with emerald iridescent fangs"
-                class="duo-spider-img"
-                width="495"
-                height="455"
-              />
-              <svg class="fang-trace-svg fang-trace--weaver" viewBox="420 260 495 455" fill="none" aria-hidden="true">
-                <path class="fang-glow" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
-                <path class="fang-glow" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
-                <path class="fang-core" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
-                <path class="fang-core" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
-              </svg>
-            </div>
-<div class="specimen" data-model="dart">
+          <div class="habitat" role="group" aria-label="Choose your model">
+            <button type="button" class="specimen" data-spider-pick="dart" aria-pressed="false" data-model="dart">
+              <span class="spider-picture">
               <img
                 src="assets/spider_dart_portrait.png"
-                alt="Chewii Dart, compact jumping spider with sky-blue iridescent fangs"
+                alt=""
                 class="duo-spider-img"
                 width="430"
                 height="375"
@@ -150,20 +124,30 @@
                 <path class="fang-core" pathLength="100" d="M 260 508 C 254 503, 245 507, 243 517 C 242 527, 247 540, 255 543 C 260 544, 263 535, 263 524 C 263 516, 262 511, 260 508 Z"/>
                 <path class="fang-core" pathLength="100" d="M 270 508 C 276 503, 285 507, 287 517 C 288 527, 283 540, 275 543 C 270 544, 267 535, 267 524 C 267 516, 268 511, 270 508 Z"/>
               </svg>
-            </div>
-</div>
-            <div class="scribble" aria-hidden="true">
-              <span>paid in electricity</span>
-              <svg width="86" height="56" viewBox="0 0 86 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path pathLength="1" d="M80 5C56 40 23 10 10 50m-3-14 3 15 14-7"/>
+            </span>
+              <span class="model-name">Dart <small>2.8</small></span>
+              <span class="model-role">Quick edits</span>
+            </button>
+            <button type="button" class="specimen" data-spider-pick="weaver" aria-pressed="true" data-model="weaver">
+              <span class="spider-picture">
+              <img
+                src="assets/spider_weaver_portrait.png"
+                alt=""
+                class="duo-spider-img"
+                width="495"
+                height="455"
+              />
+              <svg class="fang-trace-svg fang-trace--weaver" viewBox="420 260 495 455" fill="none" aria-hidden="true">
+                <path class="fang-glow" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                <path class="fang-glow" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
+                <path class="fang-core" pathLength="100" d="M 661 469 C 651 461, 637 466, 633 481 C 630 495, 638 518, 653 524 C 661 527, 666 515, 666 500 C 666 487, 665 476, 661 469 Z"/>
+                <path class="fang-core" pathLength="100" d="M 684 469 C 694 461, 708 466, 712 481 C 715 495, 707 518, 692 524 C 684 527, 679 515, 679 500 C 679 487, 680 476, 684 469 Z"/>
               </svg>
-            </div>
+            </span>
+              <span class="model-name">Weaver <small>3.9</small></span>
+              <span class="model-role">Complex builds</span>
+            </button>
           </div>
-          <div class="species" role="group" aria-label="Choose a local model">
-            <button type="button" data-spider-pick="weaver" aria-pressed="true">Weaver <small>35B</small></button>
-            <button type="button" data-spider-pick="dart" aria-pressed="false">Dart <small>9B</small></button>
-          </div>
-          <a class="speed-link" href="specs.html#speed"><span id="speedValue">95.1</span> tok/s · test average ↗</a>
           <a href="spiders.html?spider=weaver" id="homeStageLink" aria-live="polite"><span>Can I run Weaver?</span> ↗</a>
         </div>
       </div>
@@ -183,8 +167,8 @@
       <div class="container reveal">
         <div class="lab-heading">
           <div>
-            <span class="chapter-eyebrow">Pre-release playground</span>
-            <h2 class="section-title" id="demo-title">Pick your rabbit hole.</h2>
+            <span class="chapter-eyebrow">Pre-release demos</span>
+            <h2 class="section-title" id="demo-title">Playground</h2>
           </div>
           <div class="lab-nav" role="group" aria-label="Choose a showcase">
             <button type="button" data-lab="model" aria-pressed="true">3D viewer</button>
@@ -193,7 +177,7 @@
             <button type="button" data-lab="motion" aria-pressed="false">Motion</button>
           </div>
         </div>
-        <p class="lab-note">Three Blender models, AI concept art, and a few hand-coded demos. Dart and Weaver get zero credit. Yet.</p>
+        <p class="lab-note">Blender models, AI concept art and hand-coded demos. Dart and Weaver get zero credit. Yet.</p>
         <div class="lab" data-panel="model">
           <div class="lab-controls">
             <div class="lab-options models" role="group" aria-label="Choose a 3D model">
@@ -335,14 +319,14 @@
 
     <section class="container throughput reveal" aria-labelledby="speedTitle">
       <div>
-        <span class="chapter-eyebrow">Local generation speed</span>
-        <h2 class="section-title" id="speedTitle">How fast do they type?</h2>
-        <p>Average output speed across 104 generations per model in our pre-release tests. Your GPU gets a vote.</p>
+        <span class="chapter-eyebrow">Quality &amp; performance</span>
+        <h2 class="section-title" id="speedTitle">Token speeds</h2>
+        <p>Token speed is one part of the wait. We also parallelize file reads and keep a model warm for interruptions. These averages cover 104 generations per model on earlier builds.</p>
         <a href="specs.html#speed" class="inline-link-btn">See ranges and test details →</a>
       </div>
       <div class="rates">
-        <div><b>Dart</b><strong>113.4 <small>tok/s</small></strong></div>
-        <div><b>Weaver</b><strong>95.1 <small>tok/s</small></strong></div>
+        <div><b>Dart 2.7</b><strong>113.4 <small>tok/s</small></strong></div>
+        <div><b>Weaver 3.8</b><strong>95.1 <small>tok/s</small></strong></div>
       </div>
     </section>
 
@@ -382,7 +366,7 @@
             <span class="chapter-row-meta">02 / Studio</span>
             <div class="chapter-row-body">
               <span class="chapter-row-title">A desktop app with an Undo button.</span>
-              <span class="chapter-row-desc">Build props, teach Chewii your taste, and take back a terrible idea in one click.</span>
+              <span class="chapter-row-desc">Meet background teams, review changes and undo just the bit you regret.</span>
             </div>
             <span class="chapter-row-arrow" aria-hidden="true">
               <svg class="ico" viewBox="0 0 16 16" fill="none">
@@ -392,7 +376,7 @@
           </a>
 
           <a href="spiders.html" class="chapter-row reveal">
-            <span class="chapter-row-meta">03 / Spiders</span>
+            <span class="chapter-row-meta">03 / Models</span>
             <div class="chapter-row-body">
               <span class="chapter-row-title">Which spider fits my GPU?</span>
               <span class="chapter-row-desc">Compare Dart and Weaver by memory, workload, and download size.</span>
@@ -407,8 +391,8 @@
           <a href="specs.html" class="chapter-row reveal">
             <span class="chapter-row-meta">04 / Nerd Specs</span>
             <div class="chapter-row-body">
-              <span class="chapter-row-title">Straight to the numbers.</span>
-              <span class="chapter-row-desc">Quantization, latency, and filenames that look like a cat walked across the keyboard.</span>
+              <span class="chapter-row-title">What gets tested, and how fast?</span>
+              <span class="chapter-row-desc">Project checks, model sizes, benchmark methods and the files you’ll need.</span>
             </div>
             <span class="chapter-row-arrow" aria-hidden="true">
               <svg class="ico" viewBox="0 0 16 16" fill="none">
@@ -448,7 +432,7 @@
       <div class="footer-right">
         <a href="workflow.html">Workflow</a>
         <a href="harness.html">Studio</a>
-        <a href="spiders.html">Spiders</a>
+        <a href="spiders.html">Models</a>
         <a href="specs.html">Nerd Specs</a>
         <a href="signin.html">Early Access</a>
         <a href="mailto:support@chewii.dev">support@chewii.dev</a>
@@ -458,6 +442,6 @@
 
   <script src="motion.js?v=20261219"></script>
   <script src="playground.js?v=3"></script>
-  <script src="app.js?v=20261219d"></script>
+  <script src="app.js?v=20261219e"></script>
 </body>
 </html>

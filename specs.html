@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nerd Specs · Under the Hood | Chewii.dev</title>
-  <meta name="description" content="Full technical specifications for Chewii Studio, Dart (9B Dense), and Weaver (35B Sparse MoE): quantization, active parameters, 8-tool Detective Loop, headless Blender 5.2 AST sandbox, latency benchmarks, and exact file manifests." />
+  <title>Nerd Specs · Studio features, model sizes and speed | Chewii.dev</title>
+  <meta name="description" content="Compare Dart 2.8 and Weaver 3.9, read the versioned token benchmarks, and explore Chewii Studio’s local teams, isolated project tests, selective undo and 3D checks." />
   <meta name="theme-color" content="#0a0b0e" />
   <link rel="canonical" href="https://chewii.dev/specs.html" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219d" />
+  <link rel="stylesheet" href="styles.css?v=20261219e" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -27,9 +27,10 @@
       </a>
 
       <div class="island-links">
+        <a href="index.html#demo" class="island-link">Playground</a>
         <a href="workflow.html" class="island-link">Workflow</a>
         <a href="harness.html" class="island-link">Studio</a>
-        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="spiders.html" class="island-link">Models</a>
         <a href="specs.html" class="island-link is-current" aria-current="page">Nerd Specs</a>
       </div>
 
@@ -53,10 +54,11 @@
   <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
+      <a href="index.html#demo" class="mobile-link">Playground</a>
       <a href="workflow.html" class="mobile-link">Workflow</a>
       <a href="harness.html" class="mobile-link">Studio</a>
-      <a href="spiders.html" class="mobile-link">Spiders</a>
-      <a href="specs.html" class="mobile-link is-current">Nerd Specs</a>
+      <a href="spiders.html" class="mobile-link">Models</a>
+      <a href="specs.html" class="mobile-link is-current" aria-current="page">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
         <span>Join the waitlist</span>
         <span class="btn-well" aria-hidden="true">
@@ -69,227 +71,198 @@
   </div>
 
   <main id="main-content">
-    <!-- PAGE HERO -->
     <section id="page-stage" class="page-hero" aria-labelledby="specs-heading">
-      <div class="container">
-        <div class="chapter-intro">
+      <div class="container spec-intro">
         <div class="page-hero-copy">
-          <span class="chapter-eyebrow">04 / Nerd specs</span>
-          <h1 id="specs-heading" class="page-hero-title">Nerd specs.<br /><em>Finally, a table.</em></h1>
-          <p class="page-hero-lead">Weights, VRAM, compiler checks, and the filenames you came here to copy. Just want to know what fits? <a href="spiders.html">Check your hardware</a>.</p>
+          <span class="chapter-eyebrow">Studio preview</span>
+          <h1 id="specs-heading" class="page-hero-title">Nerd specs</h1>
+          <p class="page-hero-lead">We prioritize quality over raw token speed. A good fix should work at 30 FPS and 144 FPS. Try the lighthouse example to see what we check, then dig into how we cut the wait.</p>
+          <a class="inline-link-btn" href="#model-specs">Compare Dart and Weaver →</a>
         </div>
-        <div class="weights" aria-label="Model weights only">
-            <div><b>Dart</b><span>9.1 GB</span></div>
-            <div><b>Weaver</b><span>19.9 GB</span></div>
-            <small>GGUF weights · excludes vision files</small>
+        <div class="beacon-demo" data-fixed="true">
+          <div class="example-top"><b>Lighthouse timing</b><span>Godot example</span></div>
+          <div class="dials">
+            <div><span class="radar" aria-hidden="true"></span><b>30 FPS</b><output>6.00 s</output></div>
+            <div><span class="radar" aria-hidden="true"></span><b>144 FPS</b><output>6.00 s</output></div>
           </div>
-        </div>
-
-        <div class="page-jump-rail" aria-label="Technical sections">
-          <a href="#speed" class="jump-link">Token speeds ↓</a>
-          <a href="#model-specs" class="jump-link"><span>01</span> Model Architecture</a>
-          <a href="#harness-eng" class="jump-link"><span>02</span> Harness Engineering</a>
-          <a href="#file-manifest" class="jump-link"><span>03</span> Release Manifest</a>
+          <div class="example-bottom">
+            <div role="group" aria-label="Compare beacon code">
+              <button data-fixed="false" aria-pressed="false">Before</button>
+              <button data-fixed="true" aria-pressed="true">After fix</button>
+            </div>
+            <span role="status">One turn in six seconds at both frame rates.</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="speed" class="container throughput" aria-labelledby="speedTitle">
-      <div>
-        <span class="chapter-eyebrow">Pre-release benchmarks · Dec 18, 2026 UTC</span>
-        <h2 class="section-title" id="speedTitle">Tokens per second</h2>
-        <p>These numbers measure how fast the models generate output once they start. Loading the model, reading your prompt, and waiting for Blender take additional time.</p>
-        <details>
-          <summary>How we measured it</summary>
-          <p>We ran the same 14 tasks with Dart 2.7 v21 and Weaver 3.8 v24. Each run logged 104 generation rates. We took the arithmetic mean of those rates, giving each generation equal weight. The ranges show the slowest and fastest individual samples.</p>
-          <p>Both runs used temperature 0.2, seed 42, and a zero thinking budget. The reports didn’t record the GPU configuration. Hardware, context size, and quantization can all change your results.</p>
+    <nav class="section-index" aria-label="On this page">
+        <div class="container">
+          <a href="#harness-eng"><span>01</span>Features</a>
+          <a href="#model-specs"><span>02</span>Models</a>
+          <a href="#speed"><span>03</span>Speed</a>
+          <a href="#file-manifest"><span>04</span>Files</a>
+          <a href="#page-stage" class="to-top" aria-label="Back to top">↑</a>
+        </div>
+    </nav>
+
+    <section id="harness-eng" class="reference-section" aria-labelledby="eng-heading">
+      <div class="container feature-guide">
+        <div class="guide-intro">
+          <span class="chapter-eyebrow">01 / Inside Studio</span>
+          <h2 class="section-title" id="eng-heading">How Studio works</h2>
+          <p class="section-lead">Follow an edit from the first draft to the moment you say “actually, undo just that one bit.”</p>
+          <a class="inline-link-btn" href="workflow.html#self-check">See the beacon fix in code →</a>
+          <button type="button" class="all-notes" hidden>Expand all details</button>
+        </div>
+        <div class="feature-notes">
+          <details id="teams">
+            <summary><strong>Background teams</strong><span>One local model, up to four workers and one reply.</span></summary>
+            <p>Choose Automatic teams or request a Background team for a text task. Workers share a local model in LM Studio and keep separate conversations. A coordinator combines their findings. You can steer the job while it runs.</p>
+            <p>For code, the team stages compatible edits together. You can inspect the file diffs in Review changes, then apply or discard the batch. Project permissions still apply. Team drafts stay on this PC. Approving a draft flags it for review without training the model.</p>
+          </details>
+          <details id="checks">
+            <summary><strong>Project tests</strong><span>Run supported tests on a disposable copy of the project.</span></summary>
+            <p>Studio maps imports and reads the relevant lines before proposing a patch. It can target exact text or use line hashes to catch stale edits. It checks that the source still matches, then stages the combined edits in a temporary workspace. Parallel reads and selective asset copying keep the setup work down.</p>
+            <p>On Windows, isolated runners can check supported Python, Node and headless Godot tests. Studio reports failed, skipped and missing tests separately. An empty run earns precisely zero victory laps. Compiler checks, including strict Luau analysis, depend on the tools installed.</p>
+          </details>
+          <details id="history">
+            <summary><strong>Selective undo &amp; recovery</strong><span>Reverse one change while keeping later edits where possible.</span></summary>
+            <p>Ask “What edits can I undo?” Pick a change and review the proposed reversal before confirming. Studio checks overlapping edits against the original version. If it can’t separate them reliably, it stops for review.</p>
+            <p>Code undo and redo run through isolated checks. A failed check can trigger a local repair proposal and another test. Shadow Git keeps local snapshots separate from the project’s Git log.</p>
+          </details>
+          <details id="godot">
+            <summary><strong>Godot scene review</strong><span>Compare previews and trace broken texture references.</span></summary>
+            <p>Studio can rehearse a GDScript edit in memory. Its review separates what changed in the source, which material the scene uses and what actually changed on screen. A different pixel doesn’t prove the chair looks better.</p>
+            <p>For supported texture ID mismatches, Studio tries the repair in a test copy. It checks the scene against the import cache and backs up affected data before applying an approved repair.</p>
+          </details>
+          <details id="forge">
+            <summary><strong>Blender geometry &amp; vision</strong><span>Check joins, grounding and four views before export.</span></summary>
+            <p>Forge checks generated Python before running headless Blender. It inspects normals, floating parts and contact between surfaces. For a spoked wheel, that means checking where the spokes meet the rim as well as the hub.</p>
+            <p>The review uses four 768 × 768 views, screens for blank frames and can propose repairs. Inspect lit, clay and wireframe turntables, then keep the editable .blend or export a GLB with packed material maps.</p>
+          </details>
+          <details id="steering">
+            <summary><strong>Routing &amp; interruptions</strong><span>Change a brief, reorder jobs or ask Dart a side question.</span></summary>
+            <p>Studio routes requests by task. With both models available, Dart can answer while Weaver works. A status question can read the running job’s progress directly. Adjust a material without asking for the whole mesh again.</p>
+            <p>The local runtime can wake a model when needed and release idle GPU memory after you leave. It defers unloading while work is still running.</p>
+          </details>
+          <details id="memory">
+            <summary><strong>Memory, taste &amp; chat history</strong><span>Recall earlier decisions and keep project lessons in their own project.</span></summary>
+            <p>Studio can look up saved chats locally and follow the active conversation branch. Paired mobile and desktop chat lists reconcile changes, including deletions. Project check results inform work on that project.</p>
+            <p>Vote on props, materials, UI and lighting in Taste Arena. The preference carries across chats. You can undo a vote when your brief stops being “more neon, somehow.”</p>
+          </details>
+          <details id="privacy">
+            <summary><strong>Permissions &amp; web research</strong><span>Choose a workspace and decide when to go online.</span></summary>
+            <p>Local tasks use your machine. Workspace permissions limit edits to the project you choose. Optional web research uses a network connection to find and read public pages, with citations so you can check the source.</p>
+            <p>Studio filters retrieved text, redacts detected API keys and tells you when a lookup fails. If you’re offline, stick to local files, saved chats and installed tools.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="model-specs" class="reference-section" aria-labelledby="arch-heading">
+      <div class="container">
+        <span class="chapter-eyebrow">02 / Local models</span>
+        <h2 id="arch-heading" class="section-title">Dart or Weaver?</h2>
+        <p class="section-lead">These are the builds we’re testing in Studio. Choose Dart for a smaller footprint or Weaver for bigger jobs. <a href="spiders.html">Check your setup →</a></p>
+        <table class="compare-builds">
+          <caption class="sr-only">Current pre-release builds. File sizes use decimal GB.</caption>
+          <thead><tr><th scope="col">Preview builds</th>
+            <th scope="col"><img src="assets/spider_dart_portrait.png" loading="lazy" alt="">Dart 2.8</th>
+            <th scope="col"><img src="assets/spider_weaver_portrait.png" loading="lazy" alt="">Weaver 3.9</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">Best for</th><td>Quick edits, screenshots, side questions</td><td>Multi-file changes, Blender scenes, visual review</td></tr>
+            <tr><th scope="row">Architecture</th><td>9B dense · 32 blocks</td><td>Mixture of experts · 41 blocks<br>8 of 256 experts per token</td></tr>
+            <tr><th scope="row">GGUF weights</th><td>Q8_0 · 9.53 GB</td><td>Q4_K_M · 36.08 GB</td></tr>
+            <tr><th scope="row">Vision projector</th><td>BF16 · 0.92 GB</td><td>BF16 · 0.90 GB</td></tr>
+            <tr><th scope="row">Disk space with vision</th><td>10.45 GB</td><td>36.98 GB</td></tr>
+            <tr><th scope="row">Memory planning</th><td>Start around 12–16 GB of VRAM or 16 GB of unified memory.</td><td>Weights alone take 33.6 GiB. On a 24 GB GPU, split the load with system RAM or another GPU.</td></tr>
+            <tr><th scope="row">Background teams</th><td>Up to 4 local workers</td><td>Up to 4 local workers</td></tr>
+          </tbody>
+        </table>
+        <p class="build-note">Leave room for context, vision and the app you’re building in. File size alone won’t tell you what fits in memory. Running both models adds to the total.</p>
+      </div>
+    </section>
+
+    <section id="speed" class="reference-section" aria-labelledby="speedTitle">
+      <div class="container">
+        <div class="throughput">
+          <div>
+            <span class="chapter-eyebrow">03 / Performance</span>
+            <h2 class="section-title" id="speedTitle">Token speeds</h2>
+            <p>We keep a model warm for side questions, read project files in parallel and reuse loaded assets where we can. That cuts waiting time without skipping the checks.</p>
+            <p>The <strong>Dart 2.7 and Weaver 3.8</strong> averages measure how quickly each model generates output. Model loading, reading your prompt, tests and rendering take additional time.</p>
+          </div>
+          <div>
+            <div class="rates">
+              <div><b>Dart 2.7 · v21</b><strong>113.4 <small>tok/s</small></strong><span>56.8–161.6 tok/s</span></div>
+              <div><b>Weaver 3.8 · v24</b><strong>95.1 <small>tok/s</small></strong><span>55.1–136.3 tok/s</span></div>
+            </div>
+            <p class="data-caption">104 generations per model · Dec 18, 2026 UTC</p>
+          </div>
+        </div>
+        <div class="pilot-result">
+          <h3>Weaver 3.9 pilot</h3>
+          <p>We saw <strong>59.2–64.7 tok/s</strong> across four LM Studio requests on a machine with an RTX 5070 and an RTX 4060 Ti. These included short and long prompts and a tool call. We’ll need the same 14 tasks on both current builds for a fair comparison.</p>
+        </div>
+        <details class="test-notes">
+          <summary>How we measured Dart 2.7 and Weaver 3.8</summary>
+          <p>Both models ran the same 14 tasks at temperature 0.2, seed 42 and a zero thinking budget. We averaged the 104 recorded generation rates for each model, giving each generation equal weight. The ranges show the slowest and fastest samples.</p>
+          <p>The two earlier reports didn’t record the GPU configuration. Hardware, context size and quantization affect the results. A faster answer still has to pass the same project checks.</p>
         </details>
       </div>
-      <div class="rates">
-        <div><b>Dart · 2.7 v21</b><strong>113.4 <small>tok/s</small></strong><span>56.8–161.6 tok/s</span></div>
-        <div><b>Weaver · 3.8 v24</b><strong>95.1 <small>tok/s</small></strong><span>55.1–136.3 tok/s</span></div>
-      </div>
     </section>
 
-    <!-- ACT 1: MODEL ARCHITECTURE COMPARISON TABLE (Dart 9B vs Weaver 35B MoE) -->
-    <section id="model-specs" class="section section--band-alt" aria-labelledby="arch-heading">
-      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
+    <section id="file-manifest" class="reference-section" aria-labelledby="manifest-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="chapter-eyebrow">01 · Weights &amp; Architecture</span>
-          <h2 id="arch-heading" class="section-title">Dart and Weaver, side by side.</h2>
-          <p class="section-lead">Both models use compiler-verified RLVR and length-balanced RPO-DPO. We merge the checkpoints in BF16 before quantization and pair each model with a frozen vision encoder. Timings below depend on hardware and workload.</p>
-        </div>
-
-        <div class="spec-table reveal" role="table" aria-label="Dart vs Weaver technical comparison">
-          <div class="spec-row spec-row--head" role="row">
-            <div class="spec-cell spec-cell--key" role="columnheader">Specification</div>
-            <div class="spec-cell" role="columnheader">
-              <span class="spec-col-title">Chewii Dart</span>
-              <span class="spec-col-sub spec-col-sub--sky">9B Dense · Vision Enabled</span>
-            </div>
-            <div class="spec-cell" role="columnheader">
-              <span class="spec-col-title">Chewii Weaver</span>
-              <span class="spec-col-sub">35B Sparse MoE · Vision Enabled</span>
-            </div>
-          </div>
-
-          <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">Active Parameters</div>
-            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">9B dense</span> (all parameters active per token)</div>
-            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">~3B active / token</span> out of 35B total sparse experts</div>
-          </div>
-
-          <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">Distribution Format</div>
-            <div class="spec-cell" data-label="Dart" role="cell"><code>Q8_0</code> GGUF (<code>9.1 GB</code>) + frozen <code>f16 mmproj</code> (<code>0.79 GB</code>)</div>
-            <div class="spec-cell" data-label="Weaver" role="cell"><code>Q4_K_M</code> GGUF (<code>19.9 GB</code>) + frozen <code>f16 mmproj</code> (<code>0.88 GB</code>)</div>
-          </div>
-
-          <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">Hardware Envelope</div>
-            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">12–16 GB VRAM</span> or 16 GB+ Apple Unified Memory</div>
-            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">24 GB+ VRAM</span> (single or dual-GPU split) or 32 GB+ Unified</div>
-          </div>
-
-          <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">Generation speed</div>
-            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">113.4 tok/s</span> average · 56.8–161.6 observed</div>
-            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">95.1 tok/s</span> average · 55.1–136.3 observed</div>
-          </div>
-
-          <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">Verification Gates</div>
-            <div class="spec-cell" data-label="Dart" role="cell">Private compiler holdout + cross-domain everyday calibration (everyday prompts outside game development)</div>
-            <div class="spec-cell" data-label="Weaver" role="cell">Blender 5.2 geometry/contact gate, Godot 4.8, Roblox <code>--!strict</code> Luau, Python/TS/SQL holdouts</div>
-          </div>
-
-          <div class="spec-row" role="row">
-            <div class="spec-cell spec-cell--key" role="rowheader">License &amp; Cost</div>
-            <div class="spec-cell" data-label="Dart" role="cell"><span class="spec-val-strong">$0 forever</span> · 100% local &amp; offline-capable</div>
-            <div class="spec-cell" data-label="Weaver" role="cell"><span class="spec-val-strong">$0 forever</span> · 100% local &amp; offline-capable</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 2: HARNESS ENGINEERING DEEP DIVE (4-Block Flush Hairline Grid) -->
-    <section id="harness-eng" class="section section--band-base" aria-labelledby="eng-heading">
-      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="chapter-eyebrow">02 · Harness Internals</span>
-          <h2 id="eng-heading" class="section-title">Inside the desktop app.</h2>
-          <p class="section-lead">What happens between pressing Enter and finding out whether my code compiles. Spoiler alert, there’s a compiler.</p>
-        </div>
-
-        <div class="hairline-grid spotlight-surface">
-          <article class="hairline-cell reveal">
-            <div class="cell-head">
-              <span class="cell-num">01</span>
-              <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">Runtime &amp; Concurrency</span>
-            </div>
-            <h3 class="cell-title">Mid-render steering &amp; 0.63s warm side channel</h3>
-            <p class="cell-body">
-              Auto-routing detects intent from plain English (passing <code>81/81</code> wording checks). While Weaver or ComfyUI runs, warm Dart serves short side questions in <code>0.63–0.65s</code> in-line. Mid-render steering reuses loaded weights and seeds for images or patches 3D mesh materials without rebuilding geometry. Pressing Enter queues follow-ups (reorder/remove anytime), and <em>“How’s it going?”</em> answers in <code>9ms</code> directly from task telemetry without invoking the model.
-            </p>
-          </article>
-
-          <article class="hairline-cell reveal">
-            <div class="cell-head">
-              <span class="cell-num">02</span>
-              <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">8-Tool Detective Loop</span>
-            </div>
-            <h3 class="cell-title">&lt;15ms import-graph map &amp; &lt;250ms compiler gate</h3>
-            <p class="cell-body">
-              Builds a deterministic <code>&lt;15ms</code> import-graph repo map. Reads exact line spans, verifies changes against local <code>Godot 4.8</code>, <code>luau-analyze</code>, Python, Node, or <code>pytest</code> in <code>&lt;250ms</code>, applies surgical <code>SEARCH/REPLACE</code> and <code>hashline</code> diffs (no full-file rewrites), and captures git-invisible rolling <code>Shadow-Git</code> snapshots for 1-click rollback.
-            </p>
-          </article>
-
-          <article class="hairline-cell reveal">
-            <div class="cell-head">
-              <span class="cell-num">03</span>
-              <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">3D Forge &amp; Vision QA</span>
-            </div>
-            <h3 class="cell-title">AST-sandboxed Blender 5.2 + 768×768 × 4 audit</h3>
-            <p class="cell-body">
-              Executes generated Python inside an AST-validated Blender 5.2 sandbox with scrubbed environment variables. Ships with ForgeKit procedural PBR materials, softbox HDRI lighting, outward-normal checks, BVH floating-part contact inspection, <code>Z = 0.000m</code> auto-grounding, a <code>5ms</code> blank-frame gate, and a 4-angle <code>768×768</code> native vision self-critique pass that auto-repairs flaws before exporting 360° turntables (<code>Lit · Clay · Wire · 1.8m</code>), ORM-packed GLB, and <code>.blend</code> files.
-            </p>
-          </article>
-
-          <article class="hairline-cell reveal">
-            <div class="cell-head">
-              <span class="cell-num">04</span>
-              <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">Taste, Security &amp; Footprint</span>
-            </div>
-            <h3 class="cell-title">Taste memory and workspace limits</h3>
-            <p class="cell-body">
-              Taste Arena &amp; Taste Deck cover 4 visual domains (3D props, PBR/HDRI shader balls, Web UI/HUDs, lighting moods), update cross-chat taste memory immediately with 1-click Undo, and cap local cache under <code>80 MB</code>. Security includes strict workspace path jails, redirect-safe docs lookups with prompt-injection stripping, explicit failed-lookup transparency, and auto API-key redaction inside a <code>~45.2 MB</code> native harness.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 3: EXACT FILE MANIFEST & COMPANION TOOLCHAIN -->
-    <section id="file-manifest" class="section section--band-alt" aria-labelledby="manifest-heading">
-      <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
-      <div class="container">
-        <div class="page-hero-grid" style="margin-bottom: 32px;">
+        <div class="page-hero-grid">
           <div>
-            <span class="chapter-eyebrow">03 · Distribution Manifest</span>
-            <h2 id="manifest-heading" class="section-title">Release files.</h2>
-            <p class="section-lead">Use the GGUF and matching mmproj in Chewii Studio, LM Studio, or llama.cpp. SHA256 checksums will follow when the downloads go live.</p>
+            <span class="chapter-eyebrow">04 / Files &amp; tools</span>
+            <h2 id="manifest-heading" class="section-title">What goes on disk</h2>
+            <p class="section-lead">Pair each GGUF with its matching vision file. These are preview filenames and sizes. Public downloads and checksums are still pending.</p>
           </div>
           <button type="button" class="btn-secondary btn-sm" id="copySpecsManifestBtn">Copy file list</button>
         </div>
-
-        <div class="manifest-table reveal" aria-label="Exact free release files">
+        <div class="manifest-table" aria-label="Pre-release files">
           <div class="manifest-row" data-spec-manifest-row>
             <span class="manifest-file-col">Chewii-Studio-Setup-win-x64.exe</span>
             <span class="manifest-size-col">45.2 MB</span>
-            <span class="manifest-note-col">Windows x64 installer · macOS build planned separately</span>
+            <span class="manifest-note-col">Studio · Windows x64 installer estimate</span>
           </div>
           <div class="manifest-row" data-spec-manifest-row>
-            <span class="manifest-file-col">chewii-weaver-35b-moe-Q4_K_M.gguf</span>
-            <span class="manifest-size-col">19.9 GB</span>
-            <span class="manifest-note-col">Flagship Weaver 35B Sparse MoE weights (~3B active / token)</span>
+            <span class="manifest-file-col">chewii-dart-2.8-v22-r2b-q8_0.gguf</span>
+            <span class="manifest-size-col">9.53 GB</span>
+            <span class="manifest-note-col">Dart 2.8 · model weights</span>
           </div>
           <div class="manifest-row" data-spec-manifest-row>
-            <span class="manifest-file-col">chewii-weaver-mmproj-f16.gguf</span>
-            <span class="manifest-size-col">0.88 GB</span>
-            <span class="manifest-note-col">Frozen native vision projector for Weaver 768px Vision QA</span>
+            <span class="manifest-file-col">mmproj-chewii-dart-2.8-v22-r2b-bf16.gguf</span>
+            <span class="manifest-size-col">0.92 GB</span>
+            <span class="manifest-note-col">Dart 2.8 · vision projector</span>
           </div>
           <div class="manifest-row" data-spec-manifest-row>
-            <span class="manifest-file-col">chewii-dart-9b-Q8_0.gguf</span>
-            <span class="manifest-size-col">9.1 GB</span>
-            <span class="manifest-note-col">Compact Dart 9B Dense daily driver &amp; 0.63s side-question model</span>
+            <span class="manifest-file-col">chewii-weaver-3.9-v25-r2-q4_k_m.gguf</span>
+            <span class="manifest-size-col">36.08 GB</span>
+            <span class="manifest-note-col">Weaver 3.9 · model weights</span>
           </div>
           <div class="manifest-row" data-spec-manifest-row>
-            <span class="manifest-file-col">chewii-dart-mmproj-f16.gguf</span>
-            <span class="manifest-size-col">0.79 GB</span>
-            <span class="manifest-note-col">Frozen native vision projector for Dart</span>
+            <span class="manifest-file-col">mmproj-chewii-weaver-3.9-v25-r2-bf16.gguf</span>
+            <span class="manifest-size-col">0.90 GB</span>
+            <span class="manifest-note-col">Weaver 3.9 · vision projector</span>
           </div>
         </div>
-
-        <div class="reveal" style="margin-top: 44px;">
-          <div class="engine-strip">
-            <span class="engine-strip-label">Verified Companion Toolchains</span>
+        <div class="engine-strip">
+            <span class="engine-strip-label">Companion tools</span>
             <div class="engine-strip-links">
               <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
-                Blender 5.2 LTS / 5.3 <span class="engine-tag">Headless Forge ↗</span>
+                Blender 5.2 <span class="engine-tag">Headless Forge ↗</span>
               </a>
               <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.8 ↗</a>
-              <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal 5.9 ↗</a>
-              <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity 6.7 LTS ↗</a>
+              <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal Engine ↗</a>
+              <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity ↗</a>
               <a href="https://create.roblox.com/" target="_blank" rel="noopener noreferrer" class="engine-link">Roblox Studio ↗</a>
             </div>
           </div>
-        </div>
       </div>
     </section>
 
@@ -333,7 +306,7 @@
         <a href="index.html">Home</a>
         <a href="workflow.html">Workflow</a>
         <a href="harness.html">Studio</a>
-        <a href="spiders.html">Spiders</a>
+        <a href="spiders.html">Models</a>
         <a href="signin.html">Early Access</a>
         <a href="mailto:support@chewii.dev">support@chewii.dev</a>
       </div>
@@ -341,6 +314,6 @@
   </footer>
 
   <script src="motion.js?v=20261219"></script>
-  <script src="app.js?v=20261219d"></script>
+  <script src="app.js?v=20261219e"></script>
 </body>
 </html>

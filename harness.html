@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chewii Studio | Chewii.dev</title>
-  <meta name="description" content="Explore Chewii Studio: a free, lightweight local desktop workshop with live Blender 3D forging, swipe-to-teach Taste Arena, 1-click Undo, thought queuing, and a chill, honest voice." />
+  <meta name="description" content="Explore Chewii Studio’s local coding teams, project tests, Blender tools, visual preferences and selective undo." />
   <meta name="theme-color" content="#0a0b0e" />
   <link rel="canonical" href="https://chewii.dev/harness.html" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219d" />
+  <link rel="stylesheet" href="styles.css?v=20261219e" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -27,9 +27,10 @@
       </a>
 
       <div class="island-links">
+        <a href="index.html#demo" class="island-link">Playground</a>
         <a href="workflow.html" class="island-link">Workflow</a>
         <a href="harness.html" class="island-link is-current" aria-current="page">Studio</a>
-        <a href="spiders.html" class="island-link">Spiders</a>
+        <a href="spiders.html" class="island-link">Models</a>
         <a href="specs.html" class="island-link">Nerd Specs</a>
       </div>
 
@@ -53,9 +54,10 @@
   <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
+      <a href="index.html#demo" class="mobile-link">Playground</a>
       <a href="workflow.html" class="mobile-link">Workflow</a>
-      <a href="harness.html" class="mobile-link is-current">Studio</a>
-      <a href="spiders.html" class="mobile-link">Spiders</a>
+      <a href="harness.html" class="mobile-link is-current" aria-current="page">Studio</a>
+      <a href="spiders.html" class="mobile-link">Models</a>
       <a href="specs.html" class="mobile-link">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
         <span>Join the waitlist</span>
@@ -74,9 +76,9 @@
       <div class="container">
         <div class="page-hero-grid">
           <div class="page-hero-copy">
-            <span class="chapter-eyebrow">02 / The Studio</span>
-            <h1 id="studio-heading" class="page-hero-title">Chewii Studio.<br /><em>Some assembly included.</em></h1>
-            <p class="page-hero-lead">A free desktop app for Blender, code, and the six unrelated things you remembered mid-render. The app is about 45 MB. The models have a slightly different relationship with disk space.</p>
+            <span class="chapter-eyebrow">Desktop app</span>
+            <h1 id="studio-heading" class="page-hero-title">Inside Chewii Studio</h1>
+            <p class="page-hero-lead">A free desktop app for code and Blender. Give a local team a job, review the changes together and undo the one edit that seemed like a good idea at 2 a.m.</p>
           </div>
 
           <div class="mascot-inline">
@@ -100,11 +102,40 @@
       </div>
     </section>
 
+    <nav class="section-index" aria-label="On this page">
+        <div class="container">
+          <a href="#team-flow"><span>01</span>Teams</a>
+          <a href="#inside"><span>02</span>Tools</a>
+          <a href="#recovery"><span>03</span>Recovery</a>
+          <a href="#page-stage" class="to-top" aria-label="Back to top">↑</a>
+        </div>
+    </nav>
+
+    <section id="team-flow" class="reference-section">
+      <div class="container feature-guide">
+        <div>
+          <span class="chapter-eyebrow">Background teams</span>
+          <h2 class="section-title">One request. A local team.</h2>
+          <p class="section-lead">Automatic teams can split complex writing and multi-file edits across up to four workers sharing one model. You get one reply and a local draft to review.</p>
+          <a class="inline-link-btn" href="specs.html#teams">How teams share a model →</a>
+        </div>
+        <div class="work-example">
+          <span class="chapter-eyebrow">Example request</span>
+          <h3>“Fix the beacon without speeding up the boat.”</h3>
+          <ol>
+            <li>Trace the rotation bug and check which scripts share the timer.</li>
+            <li>Combine compatible edits and run the available tests in a project copy.</li>
+            <li>Review the proposed changes together. The boat gets to stay a boat.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <!-- ACT 1: FLUSH 1PX HAIRLINE WORKSHOP GRID (Cursor-Reactive Spotlight, Zero Nested Boxes) -->
-    <section class="section section--band-alt" aria-labelledby="inside-heading">
+    <section id="inside" class="section section--band-alt" aria-labelledby="inside-heading">
       <div class="chapter-divider" aria-hidden="true"><span class="chapter-diamond"></span></div>
       <div class="container">
-        <h2 id="inside-heading" class="sr-only">What lives inside Chewii Studio</h2>
+        <h2 id="inside-heading" class="section-title">Studio tools</h2>
 
         <div class="hairline-grid spotlight-surface">
           <!-- 01 -->
@@ -165,7 +196,7 @@
             <div class="cell-head">
               <span class="cell-num">03</span>
               <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">ADHD-Friendly Flow</span>
+              <span class="cell-tag">Task queue</span>
             </div>
             <h3 class="cell-title">A queue for the other tabs in your head</h3>
             <p class="cell-body">Press Enter to queue a follow-up while the current job runs. Reorder it, drop it, or ask Dart a quick question without stopping Weaver.</p>
@@ -188,8 +219,8 @@
               <span class="cell-rule" aria-hidden="true"></span>
               <span class="cell-tag">Safety Net</span>
             </div>
-            <h3 class="cell-title">One click to unscrew it</h3>
-            <p class="cell-body">Chewii works inside the project folder you choose. It snapshots your files and runs local checks. If you hate the patch, roll it back.</p>
+            <h3 class="cell-title">Review before you commit</h3>
+            <p class="cell-body">Studio stages edits in a copy of your project and runs supported tests there. Review the diff, keep the batch or discard it. Your project folder has suffered enough.</p>
           </article>
 
           <!-- 05 -->
@@ -207,7 +238,7 @@
             <div class="cell-head">
               <span class="cell-num">05</span>
               <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">Everyday Range</span>
+              <span class="cell-tag">Code &amp; writing</span>
             </div>
             <h3 class="cell-title">Sometimes you just need SQL</h3>
             <p class="cell-body">Debug Python, untangle a join, or outline a chapter. Chewii can get through a conversation about a coffee mug without suggesting you retopologize it.</p>
@@ -228,10 +259,10 @@
             <div class="cell-head">
               <span class="cell-num">06</span>
               <span class="cell-rule" aria-hidden="true"></span>
-              <span class="cell-tag">Human Voice</span>
+              <span class="cell-tag">Web research</span>
             </div>
             <h3 class="cell-title">Skip the acceptance speech</h3>
-            <p class="cell-body">Ask a question and get the answer first. If a docs lookup fails, Chewii says so. Apparently “I couldn’t find it” was an option all along.</p>
+            <p class="cell-body">Optional web research brings back sources you can open. If a lookup fails, Chewii says so. Apparently “I couldn’t find it” was an option all along.</p>
           </article>
         </div>
 
@@ -257,10 +288,27 @@
     </section>
 
     <!-- NEXT CHAPTER RAIL -->
+    <section class="reference-section" id="recovery">
+      <div class="container feature-guide">
+        <div>
+          <span class="chapter-eyebrow">Project history</span>
+          <h2 class="section-title">Keep the fix. Undo the rest.</h2>
+          <p class="section-lead">Selective undo can reverse one verified change while preserving later work. If two edits overlap and Studio can’t safely separate them, it stops for review.</p>
+          <a class="inline-link-btn" href="specs.html#history">Explore recovery checks →</a>
+        </div>
+        <div class="work-example">
+          <span class="chapter-eyebrow">Example conversation</span>
+          <h3>“What edits can I undo?”</h3>
+          <p>Choose a change, inspect the reversal and confirm. Studio checks code after undo and redo, with a local repair proposal if a check fails.</p>
+          <a class="guide-link" href="specs.html#godot">See how Godot resource recovery works →</a>
+        </div>
+      </div>
+    </section>
+
     <section class="next-chapter-band" aria-label="Next page">
       <div class="container next-chapter-inner">
         <a href="spiders.html" class="next-chapter-link">
-          <span class="next-chapter-kicker">Up next · 03 / Spiders</span>
+          <span class="next-chapter-kicker">Up next · 03 / Models</span>
           <span class="next-chapter-title">
             Find a model for your machine
             <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
@@ -295,7 +343,7 @@
       <div class="footer-right">
         <a href="index.html">Home</a>
         <a href="workflow.html">Workflow</a>
-        <a href="spiders.html">Spiders</a>
+        <a href="spiders.html">Models</a>
         <a href="specs.html">Nerd Specs</a>
         <a href="signin.html">Early Access</a>
         <a href="mailto:support@chewii.dev">support@chewii.dev</a>
@@ -304,6 +352,6 @@
   </footer>
 
   <script src="motion.js?v=20261219"></script>
-  <script src="app.js?v=20261219d"></script>
+  <script src="app.js?v=20261219e"></script>
 </body>
 </html>

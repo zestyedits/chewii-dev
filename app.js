@@ -143,7 +143,6 @@
         const model = button.dataset.spiderPick;
         homeStage.dataset.active = model;
         choices.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        document.getElementById('speedValue').textContent = model === 'dart' ? '113.4' : '95.1';
         hardware.href = 'spiders.html?spider=' + model;
         hardware.querySelector('span').textContent = model === 'dart' ? 'Can I run Dart?' : 'Can I run Weaver?';
         document.querySelectorAll('a[href^="signin.html"]').forEach(link => {
@@ -244,23 +243,23 @@
     weaver: {
       name: 'Chewii Weaver',
       short: 'Weaver (Heavy Lifter)',
-      vram: '24 GB+ VRAM / 32 GB Mac',
-      bundleSize: '~20.9 GB',
-      modelSize: '~20.8 GB',
+      vram: '33.6 GiB for weights alone',
+      bundleSize: '~37.0 GB',
+      modelSize: '36.98 GB',
       files: [
-        { name: 'chewii-weaver-35b-moe-Q4_K_M.gguf', size: '19.9 GB', sha: 'SHA256 locks at public release' },
-        { name: 'chewii-weaver-mmproj-f16.gguf', size: '0.88 GB', sha: 'Built-in vision encoder' }
+        { name: 'chewii-weaver-3.9-v25-r2-q4_k_m.gguf', size: '36.08 GB', sha: 'Model weights · checksum at release' },
+        { name: 'mmproj-chewii-weaver-3.9-v25-r2-bf16.gguf', size: '0.90 GB', sha: 'Matching BF16 vision projector' }
       ]
     },
     dart: {
       name: 'Chewii Dart',
       short: 'Dart (Quick & Light)',
       vram: '12–16 GB VRAM / 16 GB+ Mac',
-      bundleSize: '~10.0 GB',
-      modelSize: '~9.9 GB',
+      bundleSize: '~10.5 GB',
+      modelSize: '10.45 GB',
       files: [
-        { name: 'chewii-dart-9b-Q8_0.gguf', size: '9.1 GB', sha: 'SHA256 locks at public release' },
-        { name: 'chewii-dart-mmproj-f16.gguf', size: '0.79 GB', sha: 'Built-in vision encoder' }
+        { name: 'chewii-dart-2.8-v22-r2b-q8_0.gguf', size: '9.53 GB', sha: 'Model weights · checksum at release' },
+        { name: 'mmproj-chewii-dart-2.8-v22-r2b-bf16.gguf', size: '0.92 GB', sha: 'Matching BF16 vision projector' }
       ]
     }
   };
@@ -268,7 +267,7 @@
   const HARNESS_FILE = {
     name: 'Chewii-Studio-Setup-win-x64.exe',
     size: '45.2 MB',
-    sha: 'Lightweight free desktop app (Windows & macOS)'
+    sha: 'Lightweight free desktop app (Windows · macOS planned)'
   };
 
   const RIG_GUIDES = {
@@ -278,7 +277,7 @@
     },
     desktop: {
       spider: 'weaver', badge: 'Best match: Weaver', headline: 'Give Weaver the big jobs.',
-      copy: 'For detailed Blender work and multi-file fixes, aim for 24 GB of VRAM across one or two GPUs, or a Mac with 32 GB of unified memory.'
+      copy: 'Weaver 3.9 uses 33.6 GiB for weights alone. A 24 GB card needs help from system RAM or a second GPU. Leave extra memory for context and vision.'
     },
     both: {
       spider: 'weaver', badge: 'Weaver + Dart', headline: 'Room for two?',
@@ -299,8 +298,8 @@
   const harnessNote = document.getElementById('harnessNote');
 
   const SPIDER_QUIPS = {
-    dart: 'Dart · 9B dense',
-    weaver: 'Weaver · 35B MoE'
+    dart: 'Dart · 2.8 dense',
+    weaver: 'Weaver · 3.9 MoE'
   };
 
   function updateDownloadPanel(triggerFang = false) {
@@ -345,14 +344,14 @@
         dlDesc.textContent = `Studio, the Blender bridge, ${spider.name}, and its vision files.`;
       }
       if (dlBtnLabel) dlBtnLabel.textContent = 'Join the waitlist';
-      if (dlMetaLine) dlMetaLine.textContent = `$0 forever · Windows & macOS · ${spider.bundleSize}`;
+      if (dlMetaLine) dlMetaLine.textContent = `$0 forever · Windows · macOS planned · ${spider.bundleSize}`;
     } else if (selectedPkg === 'harness') {
       if (dlTitle) dlTitle.textContent = 'Chewii Studio App Only (Free)';
       if (dlDesc) {
         dlDesc.textContent = 'Just the lightweight desktop app (~45 MB). Great if you already downloaded your Spider files separately.';
       }
       if (dlBtnLabel) dlBtnLabel.textContent = 'Join the waitlist';
-      if (dlMetaLine) dlMetaLine.textContent = '$0 forever · Windows & macOS · ~45 MB';
+      if (dlMetaLine) dlMetaLine.textContent = '$0 forever · Windows · macOS planned · ~45 MB';
     } else {
       if (dlTitle) dlTitle.textContent = `${spider.name} Model Files Only (Free)`;
       if (dlDesc) {
@@ -537,21 +536,21 @@
     if (selectedPkg === 'harness') {
       if (modalPill) modalPill.textContent = 'Free Release · App Only';
       if (modalTitle) modalTitle.textContent = 'Chewii Studio Desktop App';
-      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Exact installer file ready for launch:';
+      if (modalDesc) modalDesc.textContent = 'Preview installer. Public downloads are pending.';
       files = [HARNESS_FILE];
-      hw = ['Windows & macOS', '~45.2 MB installer', '$0 forever'];
+      hw = ['Windows · macOS planned', '~45.2 MB installer', '$0 forever'];
       if (modalHarnessInline) modalHarnessInline.hidden = false;
     } else if (selectedPkg === 'bundle') {
       if (modalPill) modalPill.textContent = 'Free Release · Full Bundle';
       if (modalTitle) modalTitle.textContent = `Chewii Studio + ${spider.name}`;
-      if (modalDesc) modalDesc.textContent = 'Public download mirrors are being staged. Exact free bundle manifest ready for launch:';
+      if (modalDesc) modalDesc.textContent = 'Preview bundle. File sizes may change before public downloads open.';
       files = [HARNESS_FILE, ...spider.files];
-      hw = ['Windows & macOS', spider.vram, `Total ${spider.bundleSize}`];
+      hw = ['Windows · macOS planned', spider.vram, `Total ${spider.bundleSize}`];
       if (modalHarnessInline) modalHarnessInline.hidden = true;
     } else {
       if (modalPill) modalPill.textContent = 'Free Release · GGUF + Vision';
-      if (modalTitle) modalTitle.textContent = `${spider.name} (Weights Only)`;
-      if (modalDesc) modalDesc.textContent = 'Drop these quantized files straight into Chewii Studio, LM Studio, or llama.cpp:';
+      if (modalTitle) modalTitle.textContent = `${spider.name} (Model + Vision)`;
+      if (modalDesc) modalDesc.textContent = 'Preview model and matching BF16 vision projector for a compatible local runtime.';
       files = [...spider.files];
       hw = ['LM Studio / llama.cpp', spider.vram, `Total ${spider.modelSize}`];
       if (modalHarnessInline) modalHarnessInline.hidden = true;
@@ -706,4 +705,84 @@
       window.addEventListener('hashchange', () => setTimeout(revealInViewport, 80));
     }
   }
+})();
+
+// Native anchors keep the section URLs useful with scripts disabled.
+(() => {
+  const nav = document.querySelector('.section-index');
+  if (!nav) return;
+  const entries = [...nav.querySelectorAll('a:not(.to-top)')].map(link => ({
+    link, target:document.getElementById(link.hash.slice(1))
+  }));
+  let queued = false;
+  function updateIndex() {
+    queued = false;
+    const threshold = document.querySelector('.topbar-wrap').offsetHeight + nav.offsetHeight + 32;
+    const active = entries.filter(item => item.target.getBoundingClientRect().top <= threshold).pop();
+    entries.forEach(item => {
+      if (item === active) item.link.setAttribute('aria-current','location');
+      else item.link.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    if (!queued) requestAnimationFrame(updateIndex);
+    queued = true;
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('pageshow',schedule);
+  schedule();
+
+  const notes = [...document.querySelectorAll('.feature-notes details')];
+  if (!notes.length) return;
+  const toggle = document.querySelector('.all-notes');
+  toggle.hidden = false;
+  const allOpen = () => notes.every(node => node.open);
+  toggle.addEventListener('click', () => {
+    const open = !allOpen();
+    notes.forEach(node => node.open = open);
+  });
+  notes.forEach(node => node.addEventListener('toggle', () => {
+    toggle.textContent = allOpen() ? 'Collapse all details' : 'Expand all details';
+    schedule();
+  }));
+  function revealTopic() {
+    const item = notes.find(node => location.hash === '#' + node.id);
+    if (item) {
+      item.open = true;
+      item.scrollIntoView({behavior:'instant'});
+    }
+  }
+  window.addEventListener('hashchange',revealTopic);
+  revealTopic();
+
+  // Illustrate the two update loops from the lighthouse example on Workflow.
+  const demo = document.querySelector('.beacon-demo');
+  const choices = demo.querySelectorAll('button');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sweeps = demo.querySelectorAll('.radar');
+  let animations = [];
+  function compare(fixed,play) {
+    demo.dataset.fixed = String(fixed);
+    choices.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.fixed === String(fixed))));
+    animations.forEach(a => a.cancel());
+    animations = [];
+    sweeps.forEach((dial,i)=>{
+      const fps = [30,144][i];
+      const radiansPerFrame = fixed ? 2*Math.PI/(fps*6) : .02;
+      const period = 2*Math.PI/(fps*radiansPerFrame);
+      dial.parentElement.querySelector('output').textContent = period.toFixed(2)+' s';
+      const end = 'rotate(' + (6/period) + 'turn)';
+      dial.style.transform = end;
+      if (play && !reduced.matches) {
+        animations.push(dial.animate([{transform:'rotate(0turn)'},{transform:end}],{duration:6000}));
+      }
+    });
+    demo.querySelector('[role=status]').textContent = fixed
+      ? 'One turn in six seconds at both frame rates.'
+      : 'The same code spins 4.8× faster at 144 FPS.';
+  }
+  choices.forEach(b=>b.addEventListener('click',()=>compare(b.dataset.fixed==='true',true)));
+  reduced.addEventListener('change',()=>compare(demo.dataset.fixed==='true',false));
+  compare(true,false);
 })();

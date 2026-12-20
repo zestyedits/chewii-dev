@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meet the Spiders | Chewii.dev</title>
-  <meta name="description" content="New to local AI? Meet Dart and Weaver, two 100% free local models with a 10-second plain-English guide to picking the right one for your Windows PC or Mac." />
+  <title>Dart and Weaver · Local models | Chewii.dev</title>
+  <meta name="description" content="Compare Chewii Dart 2.8 and Weaver 3.9 by memory, disk space and workload. See preview bundles and sign up for release updates." />
   <meta name="theme-color" content="#0a0b0e" />
   <link rel="canonical" href="https://chewii.dev/spiders.html" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_logo_512.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219d" />
+  <link rel="stylesheet" href="styles.css?v=20261219e" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -27,9 +27,10 @@
       </a>
 
       <div class="island-links">
+        <a href="index.html#demo" class="island-link">Playground</a>
         <a href="workflow.html" class="island-link">Workflow</a>
         <a href="harness.html" class="island-link">Studio</a>
-        <a href="spiders.html" class="island-link is-current" aria-current="page">Spiders</a>
+        <a href="spiders.html" class="island-link is-current" aria-current="page">Models</a>
         <a href="specs.html" class="island-link">Nerd Specs</a>
       </div>
 
@@ -53,9 +54,10 @@
   <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
+      <a href="index.html#demo" class="mobile-link">Playground</a>
       <a href="workflow.html" class="mobile-link">Workflow</a>
       <a href="harness.html" class="mobile-link">Studio</a>
-      <a href="spiders.html" class="mobile-link is-current">Spiders</a>
+      <a href="spiders.html" class="mobile-link is-current" aria-current="page">Models</a>
       <a href="specs.html" class="mobile-link">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
         <span>Join the waitlist</span>
@@ -74,9 +76,9 @@
       <div class="container">
         <div class="chapter-intro">
         <div class="page-hero-copy">
-          <span class="chapter-eyebrow">03 / Meet the Spiders</span>
-          <h1 id="spiders-heading" class="page-hero-title">Pick a spider.<br /><em>Check your VRAM.</em></h1>
-          <p class="page-hero-lead">Dart and Weaver are both free. Your GPU gets the deciding vote. Choose the closest match below or <a href="specs.html">compare the full specs</a>.</p>
+          <span class="chapter-eyebrow">Local models</span>
+          <h1 id="spiders-heading" class="page-hero-title">Dart and Weaver</h1>
+          <p class="page-hero-lead">Dart and Weaver are both free. Your GPU gets the deciding vote. Pick a setup or <a href="specs.html#model-specs">compare the full specs</a>.</p>
         </div>
         <div class="pair" aria-hidden="true">
             <img src="assets/spider_dart_portrait.png" alt="" />
@@ -87,11 +89,11 @@
         <!-- 10-Second Plain-English Computer Picker -->
         <div class="rig-helper" id="rigHelper" style="margin-top: 38px;">
           <div class="rig-helper-prompt">
-            <span class="rig-helper-label">How much memory do you have?</span>
+            <span class="rig-helper-label">What are you running?</span>
             <div class="spring-tabs" role="tablist" aria-label="Choose your computer type">
               <span class="spring-pill" aria-hidden="true"></span>
               <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-rig="laptop">12–16 GB GPU / 16 GB Mac</button>
-              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-rig="desktop">24 GB GPU / 32 GB Mac</button>
+              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-rig="desktop">Large GPU / split memory</button>
               <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-rig="both">Both models</button>
             </div>
           </div>
@@ -99,11 +101,19 @@
           <div class="rig-helper-answer" aria-live="polite">
             <span class="rig-badge" id="rigGuideBadge" data-tone="weaver">Best match: Weaver</span>
             <h2 class="rig-headline" id="rigGuideHeadline">Give Weaver the big jobs.</h2>
-            <p class="rig-copy" id="rigGuideCopy">For detailed Blender work and multi-file fixes, aim for 24 GB of VRAM across one or two GPUs, or a Mac with 32 GB of unified memory.</p>
+            <p class="rig-copy" id="rigGuideCopy">Weaver 3.9 uses 33.6 GiB for weights alone. A 24 GB card needs help from system RAM or a second GPU. Leave extra memory for context and vision.</p>
           </div>
         </div>
       </div>
     </section>
+    <nav class="section-index" aria-label="On this page">
+        <div class="container">
+          <a href="#rigHelper"><span>01</span>Hardware</a>
+          <a href="#models"><span>02</span>Bundles</a>
+          <a href="#conscience"><span>03</span>Disk space</a>
+          <a href="#page-stage" class="to-top" aria-label="Back to top">↑</a>
+        </div>
+    </nav>
 
     <!-- ACT 1: ASYMMETRIC 2-SPIDER ROSTER + LIVE PORTRAIT SPOTLIGHT + FREE WAITLIST -->
     <section id="models" class="section section--band-base section--compact" aria-labelledby="roster-heading">
@@ -118,11 +128,11 @@
                 <div class="roster-row-head">
                   <span class="roster-idx">01</span>
                   <span class="roster-name">Dart</span>
-                  <span class="roster-tag">9B · 113.4 tok/s avg</span>
+                  <span class="roster-tag">Dart 2.8 · Dense</span>
                 </div>
                 <div class="roster-row-body">
                   <p class="roster-desc">A 9B model for code, screenshots, and quick questions. Dart can also handle the interruptions while Weaver works.</p>
-                  <span class="roster-spec">Fits: 12–16 GB GPU or 16 GB+ Mac · ~10 GB download</span>
+                  <span class="roster-spec">12–16 GB VRAM suggested · 10.45 GB with vision</span>
                 </div>
               </button>
 
@@ -130,11 +140,11 @@
                 <div class="roster-row-head">
                   <span class="roster-idx">02</span>
                   <span class="roster-name">Weaver</span>
-                  <span class="roster-tag">35B · 95.1 tok/s avg</span>
+                  <span class="roster-tag">Weaver 3.9 · MoE</span>
                 </div>
                 <div class="roster-row-body">
-                  <p class="roster-desc">A 35B mixture of experts for Blender scenes, multi-file fixes, and visual checks. Around 3B parameters are active per token.</p>
-                  <span class="roster-spec">Fits: 24 GB+ GPU (1 or 2 cards) or 32 GB+ Mac · ~21 GB download</span>
+                  <p class="roster-desc">A mixture of experts for Blender scenes, multi-file fixes and visual checks. Weaver picks eight experts per token.</p>
+                  <span class="roster-spec">33.6 GiB for weights alone · 36.98 GB with vision</span>
                 </div>
               </button>
             </div>
@@ -218,7 +228,7 @@
               </form>
               <div class="waitlist-status" id="waitlistStatus" role="status" hidden></div>
               <div class="roster-meta-row">
-                <span class="download-meta-line" id="dlMetaLine">$0 forever · Windows &amp; macOS · ~20.9 GB</span>
+                <span class="download-meta-line" id="dlMetaLine">$0 forever · Windows · macOS planned · ~37.0 GB</span>
                 <button type="button" class="waitlist-manifest-link" id="openDownloadModalBtn">View exact files ↗</button>
               </div>
             </div>
@@ -235,17 +245,17 @@
           <div>
             <span class="chapter-eyebrow">Disk space</span>
             <h2 id="footprint-heading" class="footprint-open-title">Free, yes.<br />Tiny, no.</h2>
-            <p class="footprint-open-lead">Local inference uses your hardware and your electricity. Here’s how much space each bundle needs before you start deleting games you’ll definitely play again.</p>
+            <p class="footprint-open-lead">Local inference uses your hardware and your electricity. These estimates include the preview app and vision files. Leave room for context in memory and your own files on disk.</p><a class="inline-link-btn" href="specs.html#speed">See versioned token benchmarks →</a>
           </div>
 
           <div class="scale-visual" aria-label="Approximate bundle sizes">
             <div class="scale-bar-group">
               <div class="scale-bar-head">
                 <span class="scale-bar-name scale-bar-name--chewii">Studio + Dart</span>
-                <span class="scale-bar-val scale-bar-val--chewii">~10.0 GB</span>
+                <span class="scale-bar-val scale-bar-val--chewii">~10.5 GB</span>
               </div>
               <div class="scale-track">
-                <div class="scale-fill scale-fill--chewii" style="width: 47.85%;"></div>
+                <div class="scale-fill scale-fill--chewii" style="width: 28.38%;"></div>
               </div>
               <p class="scale-caption">Includes Dart’s Q8_0 weights and vision files.</p>
             </div>
@@ -253,7 +263,7 @@
             <div class="scale-bar-group">
               <div class="scale-bar-head">
                 <span class="scale-bar-name">Studio + Weaver</span>
-                <span class="scale-bar-val">~20.9 GB</span>
+                <span class="scale-bar-val">~37.0 GB</span>
               </div>
               <div class="scale-track">
                 <div class="scale-fill scale-fill--giant" style="width: 100%;"></div>
@@ -401,6 +411,6 @@
 
   <script src="waitlist-config.js"></script>
   <script src="motion.js?v=20261219"></script>
-  <script src="app.js?v=20261219d"></script>
+  <script src="app.js?v=20261219e"></script>
 </body>
 </html>

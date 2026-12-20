@@ -9,7 +9,7 @@
   padding:11px 18px; transition:background .25s, color .25s, transform .25s;
 }
 .lab-nav button:hover, .lab-options button:hover { color:white; background:var(--line-1); }
-.lab-nav button[aria-pressed=true] { background:var(--emerald-solid); color:#06271c; }
+.lab-nav button[aria-pressed=true] { background:#dde1e6; color:#111318; }
 .lab-note { color:var(--text-soft); margin:16px 0 32px; font-size:14px; }
 .lab {
   display:grid; grid-template-columns: 1fr 1.72fr; gap:5%; align-items:center;
@@ -17,12 +17,12 @@
 }
 .lab-controls { min-width:0; }
 .lab-type, .lab-controls small, .toggle-motion { font:12px/1.7 var(--font-mono); color:var(--text-soft); }
-.lab-type { color:var(--emerald-solid); }
+.lab-type { color:var(--text-soft); }
 .lab h3 { font-size:clamp(27px,2.7vw,39px); letter-spacing:-.045em; margin:12px 0 16px; line-height:1.12; }
 .brief { font-size:clamp(16px,1.4vw,19px); color:#bec6d1; line-height:1.65; text-wrap:pretty; }
 .lab-options { margin-top:30px; }
 .lab-options button { border:1px solid var(--line-2); flex:1; padding:10px 5px; }
-.lab-options [aria-pressed=true] { color:var(--emerald-solid); border-color:var(--emerald); background:var(--emerald-soft); }
+.lab-options [aria-pressed=true] { color:var(--text); border-color:#98a3b2; background:#232831; }
 .lab-options img { width:100%; aspect-ratio:1.5; border-radius:8px; margin-bottom:6px; }
 [data-panel=art] .lab-options button { border-radius:13px; padding:4px 4px 8px; font-size:12px; }
 .lab-controls small,.toggle-motion { display:block; margin-top:18px; }
@@ -211,7 +211,7 @@ body:has(#artViewer[open]) { overflow:hidden; }
 .models img { display:block; height:clamp(55px,5vw,70px); object-fit:contain; margin:0; }
 .model-actions { display:flex; gap:8px; margin-top:12px; }
 .model-actions #wire,#mechanism { flex:1; margin:0; }
-#mechanism { background:var(--emerald-solid); color:#06271c; border-radius:12px; font-size:14px; font-weight:650; }
+#mechanism { background:#dde1e6; color:#111318; border-radius:12px; font-size:14px; font-weight:650; }
 #mechanism:hover { filter:brightness(1.1); }
 [data-panel=model] .finishes { margin-top:18px; }
 [data-panel=model] .brief { line-height:1.55; font-size:clamp(16px,1.26vw,18px); min-height:4.65em; }
