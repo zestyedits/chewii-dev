@@ -1,4 +1,5 @@
-#demo { padding-block:clamp(24px,3vw,48px) clamp(60px,7vw,104px); }
+#demo { padding-block:clamp(112px,9.6vw,148px) clamp(40px,5vw,72px); }
+#demo h1 { font-size:clamp(30px,3vw,42px); letter-spacing:-.045em; }
 .lab-heading, .lab-nav, .lab-options, #artViewer div {
   display:flex; align-items:center; gap:8px;
 }
@@ -52,7 +53,7 @@ body:has(#artViewer[open]) { overflow:hidden; }
   grid-column:1;
   grid-row:1;
   aspect-ratio:auto;
-  height:clamp(422px,43vw,550px);
+  height:clamp(422px,min(43vw,60svh),550px);
   background:radial-gradient(ellipse at 50% 42%,#31404b,#171e27 60%,#11161d);
 }
 .model-stage::after { border:0; }
@@ -270,7 +271,7 @@ body:has(#artViewer[open]) { overflow:hidden; }
 }
 
 @media (max-width:760px) {
-  #demo { scroll-margin-top:48px; }
+  #demo { padding-block:92px 32px; }
   .lab-nav button,.lab-options button,.toggle-motion { min-height:44px; }
   #demo .lab-tail { gap:0; }
 }

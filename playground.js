@@ -22,10 +22,24 @@
     group.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   }
 
-  const tabs = lab.querySelectorAll('[data-lab]');
+  const tabs = [...lab.querySelectorAll('[data-lab]')];
+  const panels = lab.querySelectorAll('[data-panel]');
+  function showDemo() {
+    const [name, subject] = location.hash.slice(1).split('/');
+    const active = tabs.find(tab => tab.dataset.lab === name) || tabs[0];
+    select(active, tabs);
+    panels.forEach(panel => panel.hidden = panel.dataset.panel !== active.dataset.lab);
+    if (name === 'art') {
+      const target = artworks.find(button => button.dataset.choice === subject) || artworks[0];
+      select(target, artworks);
+      showArt(target);
+    }
+  }
   tabs.forEach(tab => tab.addEventListener('click', () => {
-    select(tab, tabs);
-    lab.querySelectorAll('[data-panel]').forEach(panel => panel.hidden = panel.dataset.panel !== tab.dataset.lab);
+    if (tab.getAttribute('aria-pressed') === 'true') return;
+    const hash = tab.dataset.lab === 'art' ? 'art/' + artworks[current].dataset.choice : tab.dataset.lab;
+    history.pushState(null, '', '#' + hash);
+    showDemo();
   }));
 
   const artworks = [...lab.querySelectorAll('[data-panel="art"] [data-choice]')];
@@ -52,12 +66,18 @@
     button.addEventListener('click', () => {
       select(button, panel.querySelectorAll('[data-choice]'));
       const choice = button.dataset.choice;
-      if (panel.dataset.panel === 'art') return showArt(button);
+      if (panel.dataset.panel === 'art') {
+        history.replaceState(null, '', '#art/' + choice);
+        return showArt(button);
+      }
       panel.querySelector('.brief').textContent = briefs[choice];
       if (panel.dataset.panel === 'ui') library.dataset.theme = choice;
       else bot.dataset.pose = choice;
     });
   });
+  window.addEventListener('hashchange', showDemo);
+  showDemo();
+
   art.addEventListener('click', () => {
     viewer.showModal();
     showArt(artworks[current]);
