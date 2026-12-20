@@ -17,8 +17,8 @@
   <link rel="apple-touch-icon" href="assets/chewii_app_256.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219g" />
-  <link rel="stylesheet" href="playground.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=20261219h" />
+  <link rel="stylesheet" href="playground.css?v=6" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -83,33 +83,17 @@
     <section id="page-stage" class="landing" aria-labelledby="hero-heading">
       <div class="container landing-grid">
         <div class="pitch">
-          <p class="signal">Desktop preview</p>
           <h1 id="hero-heading">Chewii Studio</h1>
-          <p class="intro">A free, local AI app for writing code and building 3D props in Blender.</p>
-          <p class="approach">Quality comes first. We tune for speed without skipping project tests or geometry checks. Nobody asked for a faster way to put a wheel through a fender.</p>
+          <p class="intro">Free, local AI for writing code and building 3D props in Blender.</p>
           <div class="actions">
-            <a href="signin.html" class="btn-primary">
-            <span>Join the waitlist</span>
-            <span class="btn-well" aria-hidden="true">
-              <svg class="ico-sm" viewBox="0 0 16 16" fill="none">
-                <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
-          <a href="#demo" class="btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.6v10.8L13 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              Playground
-            </a>
-          </div>
-          <div class="platforms">
-            <svg width="14" height="14" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true"><path d="M0 0h7v7H0zm8 0h7v7H8zM0 8h7v7H0zm8 0h7v7H8z"/></svg> Windows
-            <img src="assets/apple.svg" width="16" height="16" alt="" /> macOS planned <span>No subscription</span>
+            <a href="signin.html" class="btn-primary">Join the waitlist</a>
+            <a href="spiders.html?spider=weaver" id="homeStageLink" aria-live="polite"><span>Can I run Weaver?</span> ↗</a>
           </div>
         </div>
 
         <div id="spiderStage" data-active="weaver">
           <div class="habitat" role="group" aria-label="Choose your model">
-            <button type="button" class="specimen" data-spider-pick="dart" aria-pressed="false" data-model="dart">
+            <button type="button" class="specimen" data-spider-pick="dart" title="Dart 2.8 · Quick edits" aria-label="Dart 2.8, quick edits" aria-pressed="false" data-model="dart">
               <span class="spider-picture">
                 <img
                   src="assets/spider_dart_portrait.png"
@@ -119,10 +103,9 @@
                   height="375"
                 />
               </span>
-              <span class="model-name">Dart <small>2.8</small></span>
-              <span class="model-role">Quick edits</span>
+              <span class="model-name">Dart</span>
             </button>
-            <button type="button" class="specimen" data-spider-pick="weaver" aria-pressed="true" data-model="weaver">
+            <button type="button" class="specimen" data-spider-pick="weaver" title="Weaver 3.9 · Complex builds" aria-label="Weaver 3.9, complex builds" aria-pressed="true" data-model="weaver">
               <span class="spider-picture">
                 <img
                   src="assets/spider_weaver_portrait.png"
@@ -132,21 +115,9 @@
                   height="455"
                 />
               </span>
-              <span class="model-name">Weaver <small>3.9</small></span>
-              <span class="model-role">Complex builds</span>
+              <span class="model-name">Weaver</span>
             </button>
           </div>
-          <a href="spiders.html?spider=weaver" id="homeStageLink" aria-live="polite"><span>Can I run Weaver?</span> ↗</a>
-        </div>
-      </div>
-      <div class="toolstrip">
-        <div class="container"><strong>Plays well with</strong>
-          <span><img src="assets/blender.svg" alt="" width="26" height="26" />Blender</span>
-          <span><img src="assets/godotengine.svg" alt="" width="26" height="26" />Godot</span>
-          <span><img src="assets/unrealengine.svg" alt="" width="26" height="26" />Unreal Engine</span>
-          <span><img src="assets/unity.svg" alt="" width="26" height="26" />Unity</span>
-          <span><img src="assets/roblox.svg" alt="" width="26" height="26" />Roblox Studio</span>
-
         </div>
       </div>
     </section>
@@ -154,10 +125,7 @@
     <section class="section" id="demo" aria-labelledby="demo-title">
       <div class="container reveal">
         <div class="lab-heading">
-          <div>
-            <span class="chapter-eyebrow">Pre-release demos</span>
-            <h2 class="section-title" id="demo-title">Playground</h2>
-          </div>
+          <h2 class="section-title" id="demo-title">Playground</h2>
           <div class="lab-nav" role="group" aria-label="Choose a showcase">
             <button type="button" data-lab="model" aria-pressed="true">3D viewer</button>
             <button type="button" data-lab="art" aria-pressed="false">Concept art</button>
@@ -165,31 +133,27 @@
             <button type="button" data-lab="motion" aria-pressed="false">Motion</button>
           </div>
         </div>
-        <p class="lab-note">Blender models, AI concept art and hand-coded demos. Dart and Weaver get zero credit. Yet.</p>
         <div class="lab" data-panel="model">
-          <div class="lab-controls">
-            <div class="lab-options models" role="group" aria-label="Choose a 3D model">
-              <button data-model="c35" aria-pressed="true" disabled><img loading="lazy" src="assets/c35-preview.webp" alt="">Camera</button>
-              <button data-model="beetle" aria-pressed="false" disabled><img loading="lazy" src="assets/beetle-preview.webp" alt="">Beetle</button>
-              <button data-model="drone" aria-pressed="false" disabled><img loading="lazy" src="assets/drone-preview.webp" alt="">Drone</button>
-            </div>
-            <h3>Chewii C35</h3>
-            <p class="brief">A little 35 mm camera with a very expensive lens. Fortunately, the whole thing is made of triangles.</p>
-            <div class="lab-options finishes" role="group" aria-label="Material finish">
-              <button data-finish="ember" aria-pressed="true" disabled>Ember</button>
-              <button data-finish="marine" aria-pressed="false" disabled>Reef</button>
-              <button data-finish="noir" aria-pressed="false" disabled>Noir</button>
-              <button data-finish="clay" aria-pressed="false" disabled>Clay</button>
-            </div>
-            <div class="model-actions">
+          <div class="models" role="group" aria-label="Choose a 3D model">
+            <button data-model="c35" aria-pressed="true" disabled><img loading="lazy" src="assets/c35-preview.webp" alt="">Camera</button>
+            <button data-model="beetle" aria-pressed="false" disabled><img loading="lazy" src="assets/beetle-preview.webp" alt="">Beetle</button>
+            <button data-model="drone" aria-pressed="false" disabled><img loading="lazy" src="assets/drone-preview.webp" alt="">Drone</button>
+          </div>
+          <div class="finishes" role="group" aria-label="Material finish">
+            <button data-finish="ember" aria-pressed="true" disabled><span>Ember</span></button>
+            <button data-finish="marine" aria-pressed="false" disabled><span>Reef</span></button>
+            <button data-finish="noir" aria-pressed="false" disabled><span>Noir</span></button>
+            <button data-finish="clay" aria-pressed="false" disabled><span>Clay</span></button>
+          </div>
+          <div class="model-actions">
             <button id="mechanism" hidden disabled></button>
-            <button id="wire" aria-pressed="false" disabled>
+            <button id="wire" aria-label="Wireframe" aria-pressed="false" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.5"><path d="M12 2 22 7v10l-10 5-10-5V7Zm0 0v10m10-5-10 5L2 7m10 5v10m0-10 10 5M2 17l10-5"/></svg>
               Wireframe
             </button>
-            </div>
           </div>
           <div class="lab-stage model-stage">
+            <h3 aria-live="polite">Chewii C35</h3>
             <canvas tabindex="0" aria-label="Camera model. Drag or use arrow keys to rotate. Pinch, scroll or use plus and minus to zoom. Home resets."></canvas>
             <span class="model-status" role="status">Loading model…</span>
             <a class="download-model" href="assets/c35.glb" download aria-label="Download Chewii C35 GLB">
@@ -200,14 +164,14 @@
               <button id="zoom-in" aria-label="Zoom in" disabled>+</button>
               <button id="camera-reset" aria-label="Reset view" disabled>↺</button>
             </div>
-            <span class="model-hint">Drag to orbit · Pinch or scroll to zoom</span>
+            <span class="model-hint">Drag to rotate</span>
           </div>
+          <p class="brief">A 35 mm camera with a very expensive lens. Fortunately, we paid in triangles.</p>
         </div>
 
 
         <div class="lab" data-panel="art" hidden>
           <div class="lab-controls">
-            <span class="lab-type">02 / Art direction</span>
             <h3>Kraken’s Landing</h3>
             <p class="brief" aria-live="polite">“Build a tiny lighthouse at dusk. Give the sea monster a lantern. He’s on the night shift.”</p>
             <div class="lab-options" role="group" aria-label="Choose artwork">
@@ -223,7 +187,6 @@
         </div>
         <div class="lab" data-panel="ui" hidden>
           <div class="lab-controls">
-            <span class="lab-type">03 / Interface design</span>
             <h3>Restyle the library.</h3>
             <p class="brief" aria-live="polite">Pick a theme to change the layout, type, and colors. Star an asset, then switch themes. Your favorites stick around.</p>
             <div class="lab-options" role="group" aria-label="Asset library theme">
@@ -253,7 +216,6 @@
 
         <div class="lab" data-panel="motion" hidden>
           <div class="lab-controls">
-            <span class="lab-type">04 / Character animation</span>
             <h3>Meet Ping.</h3>
             <p class="brief" aria-live="polite">“Give the little guy an idle animation. He’s waiting for a build. He’s been here since Tuesday.”</p>
             <div class="lab-options" role="group" aria-label="Robot animation">
@@ -301,7 +263,7 @@
             </svg>
           </div>
         </div>
-        <a class="inline-link-btn" href="workflow.html">Explore the workflow →</a>
+        <p class="lab-note">Demos built with Blender, AI art and code. Dart and Weaver get zero credit. Yet.</p>
       </div>
     </section>
 
@@ -309,12 +271,13 @@
       <div>
         <span class="chapter-eyebrow">Quality &amp; performance</span>
         <h2 class="section-title" id="speedTitle">Token speeds</h2>
-        <p>Token speed is one part of the wait. We also parallelize file reads and keep a model warm for interruptions. These averages cover 104 generations per model on earlier builds.</p>
-        <a href="specs.html#speed" class="inline-link-btn">See ranges and test details →</a>
+        <p>Quality comes first. We read files in parallel and keep a model warm for interruptions, but we still test the code and check the geometry. Nobody needs a faster way to put a wheel through a fender.</p>
+        <a href="specs.html#speed" class="inline-link-btn">See the benchmarks →</a>
       </div>
       <div class="rates">
         <div><b>Dart 2.7</b><strong>113.4 <small>tok/s</small></strong></div>
         <div><b>Weaver 3.8</b><strong>95.1 <small>tok/s</small></strong></div>
+        <span class="sample-size">Earlier builds, 104 generations per model</span>
       </div>
     </section>
 
@@ -392,7 +355,7 @@
     </section>
     <div class="container closing reveal">
       <h2 class="section-title">Get the launch email.</h2>
-      <p>I barely have time to write code. Your inbox is safe from a weekly newsletter.</p>
+      <p>Windows first, macOS planned. Free to run on your own machine.</p>
       <a href="signin.html" class="btn-primary">
             <span>Join the waitlist</span>
             <span class="btn-well" aria-hidden="true">
