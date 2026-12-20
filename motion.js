@@ -1,36 +1,6 @@
-// Pointer effects, reveals and tab indicators. Navigation stays native.
+// Tab indicators. Navigation stays native.
 (() => {
   'use strict';
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // Follow the pointer within each directory link.
-  if (finePointer && !reduceMotion) {
-    document.querySelectorAll('.spotlight-surface').forEach((surface) => {
-      let pending = false;
-      let lastX = 0;
-      let lastY = 0;
-
-      surface.addEventListener(
-        'pointermove',
-        (ev) => {
-          const rect = surface.getBoundingClientRect();
-          lastX = ev.clientX - rect.left;
-          lastY = ev.clientY - rect.top;
-          if (!pending) {
-            pending = true;
-            requestAnimationFrame(() => {
-              surface.style.setProperty('--mx', `${lastX.toFixed(1)}px`);
-              surface.style.setProperty('--my', `${lastY.toFixed(1)}px`);
-              pending = false;
-            });
-          }
-        },
-        { passive: true }
-      );
-    });
-  }
 
   /* Reusable Spring-Sliding Indicator for .spring-tabs */
   function positionSpringPill(group) {
@@ -63,10 +33,4 @@
 
   // Expose helper so app.js can sync pills after programmatic tab switches
   window.chewiiSyncSpringPills = () => springGroups.forEach(positionSpringPill);
-
-  /* Stagger the tools and directory links */
-  document.querySelectorAll('.tool-grid > *, .chapter-index > *').forEach((item, idx) => {
-    item.style.setProperty('--stagger-delay', `${Math.min(idx, 5) * 55}ms`);
-  });
-
 })();

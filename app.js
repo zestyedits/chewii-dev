@@ -189,29 +189,30 @@
           return;
         }
         setActiveBeat(step);
-      }, 1500);
+      }, 3600);
     });
   }
 
+  document.addEventListener('chapterchange', () => {
+    clearInterval(beatTimer);
+    beatTimer = null;
+  });
+
   const FORGE_LENSES = {
     ground: {
-      kicker: 'Silhouette',
       title: 'Can you read it at a glance?',
-      body: 'Look for three big shapes first. The lighthouse, the roof, and the tentacle should still read when the whole island is the size of an inventory icon.'
+      body: 'Shrink the island to the size of an inventory icon. Can you still pick out the lighthouse, roof and tentacle?'
     },
     vision: {
-      kicker: 'Lighting',
       title: 'The night shift.',
-      body: 'The lantern frames the curve of the tentacle. Keep the warm reflection on the suckers so the arm has some volume against the dark water.'
+      body: 'Keep a warm reflection on the suckers so the tentacle stands out from the dark water.'
     },
     export: {
-      kicker: 'Materials',
       title: 'A slice of the Atlantic.',
       body: 'Keep the water clear enough to see the rock below the foam. The cut edge should read as a miniature ocean, not a very expensive blue jelly.'
     }
   };
 
-  const forgeNoteKicker = document.getElementById('forgeNoteKicker');
   const forgeNoteTitle = document.getElementById('forgeNoteTitle');
   const forgeNoteBody = document.getElementById('forgeNoteBody');
   const forgeStage = document.getElementById('forgeObjectStage');
@@ -228,7 +229,6 @@
       });
 
       if (forgeStage) forgeStage.setAttribute('data-lens', key);
-      if (forgeNoteKicker) forgeNoteKicker.textContent = lens.kicker;
       if (forgeNoteTitle) forgeNoteTitle.textContent = lens.title;
       if (forgeNoteBody) forgeNoteBody.textContent = lens.body;
       if (window.chewiiSyncSpringPills) window.chewiiSyncSpringPills();
@@ -269,19 +269,9 @@
     sha: 'Lightweight free desktop app (Windows · macOS planned)'
   };
 
-  const RIG_GUIDES = {
-    laptop: {
-      spider: 'dart', badge: 'Best match: Dart', headline: 'Start with Dart.',
-      copy: 'Aim for 12–16 GB of VRAM or a Mac with at least 16 GB of unified memory. Dart handles code, screenshots, and the occasional rubber duck session.'
-    },
-    desktop: {
-      spider: 'weaver', badge: 'Best match: Weaver', headline: 'Give Weaver the big jobs.',
-      copy: 'Weaver 3.9 uses 33.6 GiB for weights alone. A 24 GB card needs help from system RAM or a second GPU. Leave extra memory for context and vision.'
-    },
-    both: {
-      spider: 'weaver', badge: 'Weaver + Dart', headline: 'Room for two?',
-      copy: 'Start with Weaver, then add Dart for quick questions. Allow extra memory for the second model. The bundle below includes one model at a time.'
-    }
+  const modelAdvice = {
+    dart: 'For quick edits and screenshots, allow 12–16 GB of VRAM and 10.45 GB on disk. The planned Mac version targets 16 GB of unified memory.',
+    weaver: 'For Blender and larger edits, allow 36.98 GB on disk and 33.6 GiB in memory for the weights alone. A 24 GB GPU needs help from system RAM or a second GPU.'
   };
 
   const params = new URLSearchParams(window.location.search);
@@ -293,13 +283,7 @@
   const dlDesc = document.getElementById('dlDesc');
   const dlBtnLabel = document.getElementById('dlBtnLabel');
   const dlMetaLine = document.getElementById('dlMetaLine');
-  const dlQuip = document.getElementById('dlQuip');
   const harnessNote = document.getElementById('harnessNote');
-
-  const SPIDER_QUIPS = {
-    dart: 'Dart · 2.8 dense',
-    weaver: 'Weaver · 3.9 MoE'
-  };
 
   function updateDownloadPanel(triggerFang = false) {
     const spider = SPIDERS[selectedSpider] || SPIDERS.weaver;
@@ -307,14 +291,11 @@
     document.querySelectorAll('a[href^="signin.html"]').forEach(link => {
       link.href = 'signin.html?spider=' + selectedSpider;
     });
-    if (dlQuip) {
-      dlQuip.textContent = SPIDER_QUIPS[selectedSpider] || '';
-      dlQuip.hidden = !dlQuip.textContent;
-    }
+    document.getElementById('rigGuideCopy').textContent = modelAdvice[selectedSpider];
 
     document.querySelectorAll('[data-spider]').forEach((row) => {
       const isSel = row.getAttribute('data-spider') === selectedSpider;
-      row.classList.toggle('is-selected', isSel);
+      row.tabIndex = isSel ? 0 : -1;
       row.setAttribute('aria-checked', String(isSel));
     });
 
@@ -333,71 +314,38 @@
       const active = tab.getAttribute('data-pkg') === selectedPkg;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
     });
 
     if (harnessNote) harnessNote.hidden = selectedPkg !== 'harness';
 
     if (selectedPkg === 'bundle') {
-      if (dlTitle) dlTitle.textContent = `Chewii Studio + ${spider.name} (Free)`;
+      if (dlTitle) dlTitle.textContent = `Studio + ${spider.name}`;
       if (dlDesc) {
-        dlDesc.textContent = `Studio, the Blender bridge, ${spider.name}, and its vision files.`;
+        dlDesc.textContent = `Includes the Blender bridge, model weights and vision files.`;
       }
       if (dlBtnLabel) dlBtnLabel.textContent = 'Join the waitlist';
-      if (dlMetaLine) dlMetaLine.textContent = `$0 forever · Windows · macOS planned · ${spider.bundleSize}`;
+      if (dlMetaLine) dlMetaLine.textContent = `Windows · ${spider.bundleSize}`;
     } else if (selectedPkg === 'harness') {
-      if (dlTitle) dlTitle.textContent = 'Chewii Studio App Only (Free)';
+      if (dlTitle) dlTitle.textContent = 'Chewii Studio';
       if (dlDesc) {
-        dlDesc.textContent = 'Just the lightweight desktop app (~45 MB). Great if you already downloaded your Spider files separately.';
+        dlDesc.textContent = 'The Windows app and Blender bridge, without model files.';
       }
       if (dlBtnLabel) dlBtnLabel.textContent = 'Join the waitlist';
-      if (dlMetaLine) dlMetaLine.textContent = '$0 forever · Windows · macOS planned · ~45 MB';
+      if (dlMetaLine) dlMetaLine.textContent = 'Windows · ~45 MB';
     } else {
-      if (dlTitle) dlTitle.textContent = `${spider.name} Model Files Only (Free)`;
+      if (dlTitle) dlTitle.textContent = `${spider.name}`;
       if (dlDesc) {
-        dlDesc.textContent = 'Just the raw local model + vision files if you already love running LM Studio or llama.cpp yourself.';
+        dlDesc.textContent = 'Use the weights and vision files with LM Studio or llama.cpp.';
       }
       if (dlBtnLabel) dlBtnLabel.textContent = 'Get release updates';
-      if (dlMetaLine) dlMetaLine.textContent = `$0 forever · GGUF + vision · ${spider.modelSize}`;
+      if (dlMetaLine) dlMetaLine.textContent = `GGUF + vision · ${spider.modelSize}`;
     }
-  }
-
-  // Beginner Rig Helper Tabs on spiders.html
-  const rigBadge = document.getElementById('rigGuideBadge');
-  const rigHeadline = document.getElementById('rigGuideHeadline');
-  const rigCopy = document.getElementById('rigGuideCopy');
-
-  function setRigHelper(key, syncSpider = true) {
-    const g = RIG_GUIDES[key] || RIG_GUIDES.desktop;
-    document.querySelectorAll('[data-rig]').forEach((btn) => {
-      const on = btn.getAttribute('data-rig') === key;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-selected', String(on));
-    });
-    if (rigBadge) {
-      rigBadge.textContent = g.badge;
-      rigBadge.setAttribute('data-tone', g.spider);
-    }
-    if (rigHeadline) rigHeadline.textContent = g.headline;
-    if (rigCopy) rigCopy.textContent = g.copy;
-    if (syncSpider) {
-      selectedSpider = g.spider;
-      updateDownloadPanel(true);
-    }
-    if (window.chewiiSyncSpringPills) window.chewiiSyncSpringPills();
-  }
-
-  document.querySelectorAll('[data-rig]').forEach((btn) => {
-    btn.addEventListener('click', () => setRigHelper(btn.getAttribute('data-rig') || 'desktop', true));
-  });
-
-  if (document.getElementById('rigHelper')) {
-    setRigHelper(selectedSpider === 'dart' ? 'laptop' : 'desktop', false);
   }
 
   document.querySelectorAll('[data-spider]').forEach((row) => {
     row.addEventListener('click', () => {
       selectedSpider = row.getAttribute('data-spider') || 'weaver';
-      setRigHelper(selectedSpider === 'dart' ? 'laptop' : 'desktop', false);
       updateDownloadPanel(true);
     });
   });
@@ -451,7 +399,10 @@
     const label = submit.querySelector('span');
     const model = document.getElementById('authSpider');
     const engine = document.getElementById('authEngine');
-    if (model && ['unsure', 'dart', 'weaver', 'both'].includes(urlSpider)) model.value = urlSpider;
+    if (model && ['unsure', 'dart', 'weaver', 'both'].includes(urlSpider)) {
+      model.value = urlSpider;
+      model.closest('details').open = true;
+    }
 
     signup.addEventListener('submit', async event => {
       event.preventDefault();
@@ -584,7 +535,7 @@
     closeModals();
     selectedPkg = 'models';
     updateDownloadPanel(false);
-    document.querySelector('.roster-row.is-selected').focus();
+    document.querySelector('[data-pkg=models]').focus();
   });
   document.getElementById('flSwitchBundleBtn')?.addEventListener('click', () => {
     selectedPkg = 'bundle';
@@ -706,31 +657,78 @@
   }
 })();
 
-// Native anchors keep the section URLs useful with scripts disabled.
+// Each topic has a stable URL. Without JS the full document stays readable.
 (() => {
-  const nav = document.querySelector('.section-index');
-  if (!nav) return;
-  const entries = [...nav.querySelectorAll('a:not(.to-top)')].map(link => ({
-    link, target:document.getElementById(link.hash.slice(1))
-  }));
-  let queued = false;
-  function updateIndex() {
-    queued = false;
-    const threshold = document.querySelector('.topbar-wrap').offsetHeight + nav.offsetHeight + 32;
-    const active = entries.filter(item => item.target.getBoundingClientRect().top <= threshold).pop();
-    entries.forEach(item => {
-      if (item === active) item.link.setAttribute('aria-current','location');
-      else item.link.removeAttribute('aria-current');
+  const book = document.querySelector('[data-book]');
+  if (!book) return;
+  const topics = [...book.querySelectorAll('[data-topic]')];
+  const chapters = [...book.querySelectorAll('[data-chapter]')];
+
+  // Use the same titles, URLs and history on both screen sizes.
+  const picker = book.querySelector('.task-picker select');
+  if (picker) {
+    for (const link of topics) picker.add(new Option(link.textContent,link.hash));
+    picker.parentElement.hidden = false;
+    picker.addEventListener('change', () => navigate(picker.value));
+  }
+  function showTopic(followLink = false) {
+    const target = document.getElementById(location.hash.slice(1));
+    const current = target?.closest('[data-chapter]') || chapters[0];
+    book.classList.add('enhanced');
+    if (picker) picker.value = '#' + current.id;
+    for (const chapter of chapters) {
+      const content = chapter.querySelector('[data-content]') || chapter;
+      content.hidden = chapter !== current;
+    }
+    for (const link of topics) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    if (target?.matches('.feature-notes details')) target.open = true;
+    document.dispatchEvent(new Event('chapterchange'));
+    window.chewiiSyncSpringPills?.();
+    if (target?.matches('.feature-notes details')) {
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    } else if (followLink && target && target.closest('[data-chapter]')) {
+      const header = document.querySelector('.topbar-wrap').offsetHeight;
+      const nav = book.querySelector('.topics');
+      // A pinned topic bar should stay under the finger, with the first line
+      // of the new section directly beneath it.
+      if (nav && getComputedStyle(nav).position === 'sticky' && nav.getBoundingClientRect().top <= header + 1) {
+        const top = current.getBoundingClientRect().top;
+        window.scrollBy({top:top-header-nav.offsetHeight-20,behavior:'instant'});
+      } else if ((nav || picker) && book.getBoundingClientRect().top < header) {
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+    }
+  }
+
+  function navigate(hash) {
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    showTopic(true);
+  }
+
+  book.querySelectorAll('[data-topic], .next-step[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const next = link.classList.contains('next-step');
+      navigate(link.hash);
+      if (next) {
+        book.querySelector('[data-topic][aria-current]').focus({preventScroll:true});
+        window.scrollTo({top:0, behavior:'instant'});
+      }
     });
-  }
-  function schedule() {
-    if (!queued) requestAnimationFrame(updateIndex);
-    queued = true;
-  }
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule);
-  window.addEventListener('pageshow',schedule);
-  schedule();
+  });
+  window.addEventListener('hashchange', () => showTopic(true));
+  showTopic();
+  // The browser may still be resolving a fragment as the page loads.
+  const initialHash = location.hash;
+  if (initialHash) window.addEventListener('load', () => {
+    if (location.hash !== initialHash || initialHash === '#main-content') return;
+    if (document.querySelector('.feature-notes details:target')) showTopic(true);
+    else window.scrollTo({top:0,behavior:'instant'});
+  }, { once:true });
 
   const notes = [...document.querySelectorAll('.feature-notes details')];
   if (!notes.length) return;
@@ -743,20 +741,13 @@
   });
   notes.forEach(node => node.addEventListener('toggle', () => {
     toggle.textContent = allOpen() ? 'Collapse all details' : 'Expand all details';
-    schedule();
   }));
-  function revealTopic() {
-    const item = notes.find(node => location.hash === '#' + node.id);
-    if (item) {
-      item.open = true;
-      item.scrollIntoView({behavior:'instant'});
-    }
-  }
-  window.addEventListener('hashchange',revealTopic);
-  revealTopic();
+})();
 
+(() => {
   // Illustrate the two update loops from the lighthouse example on Workflow.
   const demo = document.querySelector('.beacon-demo');
+  if (!demo) return;
   const choices = demo.querySelectorAll('button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const sweeps = demo.querySelectorAll('.radar');

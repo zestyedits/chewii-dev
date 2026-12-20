@@ -250,9 +250,10 @@ body:has(#artViewer[open]) { overflow:hidden; }
   .lab-nav button { flex:auto; font-size:clamp(12px,3.4vw,14px); padding:13px 3px; }
 }
 @media (max-width:550px) {
-  .model-stage { aspect-ratio:1; }
-  .models button { flex-direction:column; }
-  .models img { width:58px; height:40px; }
+  .model-stage { aspect-ratio:1.15; }
+  .lab-heading { gap:8px; margin-bottom:10px; }
+  .models button { min-height:46px; }
+  .models img { width:clamp(32px,10vw,48px); height:32px; }
   .model-actions button { font-size:12px; padding-inline:10px; }
   .model-actions:has(#mechanism:not([hidden])) #wire { font-size:0; gap:0; }
   .finishes { gap:0; }
@@ -260,8 +261,22 @@ body:has(#artViewer[open]) { overflow:hidden; }
   .finishes button::before { width:25px; height:25px; }
 }
 @media (max-width:360px) {
+  .models button { flex-direction:column; }
+  .models img { width:44px; }
   .finishes button { width:36px; }
   .model-actions #wire { font-size:0; gap:0; }
   .model-actions button { padding-inline:8px; }
   .model-actions { gap:4px; }
+}
+
+@media (max-width:760px) {
+  #demo { scroll-margin-top:48px; }
+  .lab-nav button,.lab-options button,.toggle-motion { min-height:44px; }
+  #demo .lab-tail { gap:0; }
+}
+/* OrbitControls sets touch-action inline. Keep vertical page swipes native. */
+@media (pointer:coarse) {
+  .model-stage canvas { touch-action:pan-y !important; }
+  .model-hint { font-size:0; }
+  .model-hint::after { content:"Swipe ↔ to rotate"; font-size:12px; }
 }

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Workflow | Chewii.dev</title>
-  <meta name="description" content="See how Chewii actually feels to work with: ask side questions while a render runs, steer changes without restarting, verify code with 1-click Undo, and inspect real Blender 3D models." />
+  <title>Project walkthrough | Chewii.dev</title>
+  <meta name="description" content="Follow an example Blender brief, inspect the concept art and test a Godot beacon at two frame rates." />
   <meta name="theme-color" content="#0a0b0e" />
   <link rel="canonical" href="https://chewii.dev/workflow.html" />
   <link rel="icon" type="image/x-icon" href="assets/chewii_app.ico" />
   <link rel="apple-touch-icon" href="assets/chewii_app_256.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219g" />
+  <link rel="stylesheet" href="styles.css?v=20261219i" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -27,9 +27,9 @@
       </a>
 
       <div class="island-links">
-        <a href="index.html#demo" class="island-link">Playground</a>
-        <a href="workflow.html" class="island-link is-current" aria-current="page">Workflow</a>
         <a href="harness.html" class="island-link">Studio</a>
+        <a href="workflow.html" class="island-link is-current" aria-current="page">Workflow</a>
+        <a href="index.html#demo" class="island-link">Playground</a>
         <a href="spiders.html" class="island-link">Models</a>
         <a href="specs.html" class="island-link">Nerd Specs</a>
       </div>
@@ -54,9 +54,9 @@
   <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
-      <a href="index.html#demo" class="mobile-link">Playground</a>
-      <a href="workflow.html" class="mobile-link is-current" aria-current="page">Workflow</a>
       <a href="harness.html" class="mobile-link">Studio</a>
+      <a href="workflow.html" class="mobile-link is-current" aria-current="page">Workflow</a>
+      <a href="index.html#demo" class="mobile-link">Playground</a>
       <a href="spiders.html" class="mobile-link">Models</a>
       <a href="specs.html" class="mobile-link">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
@@ -70,210 +70,104 @@
     </div>
   </div>
 
-  <main id="main-content">
-    <!-- PAGE HERO -->
-    <section id="page-stage" class="page-hero" aria-labelledby="wf-heading">
-      <div class="container">
-        <div class="chapter-intro">
-        <div class="page-hero-copy">
-          <span class="chapter-eyebrow">Workflow</span>
-          <h1 id="wf-heading" class="page-hero-title">A project walkthrough</h1>
-          <p class="page-hero-lead">Follow a lighthouse from the first Blender request to a timing bug in Godot. There’s also a sea monster. Scope creep happens.</p>
-        </div>
-        <div class="job-log" aria-label="Example task activity">
-            <p><b>Weaver</b> building harbor.blend</p>
-            <p><b>Dart</b> answering side question</p>
-            <p><b>You</b> one tiny change…</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <nav class="section-index" aria-label="On this page">
-        <div class="container">
-          <a href="#mid-task"><span>01</span>Steering</a>
-          <a href="#self-check"><span>02</span>Code checks</a>
-          <a href="#eyes-on-3d"><span>03</span>Art review</a>
-          <a href="#page-stage" class="to-top" aria-label="Back to top">↑</a>
-        </div>
+  <main class="container reader walkthrough" id="main-content" data-book>
+    <h1 id="page-stage">Kraken’s Landing</h1>
+    <p class="reader-lead">A sample project from Blender to Godot.</p>
+    <nav class="topics" aria-label="On this page">
+      <a data-topic href="#mid-task">The brief</a>
+      <a data-topic href="#eyes-on-3d">Art review</a>
+      <a data-topic href="#self-check">Code fix</a>
     </nav>
-
-    <!-- BAND 1: MID-TASK STEERING & SIDE TALK (Frameless Open Vertical Beat Rail) -->
-    <section id="mid-task" class="section section--band-alt" aria-labelledby="midtask-heading">
-      <div class="container">
-        <div class="wf-split reveal">
-          <div>
-            <span class="chapter-eyebrow">01 / Mid-task changes</span>
-            <h2 id="midtask-heading" class="section-title">Change the brief mid-render.</h2>
-            <p class="section-lead">The brief was a quiet little lighthouse. By the third message we’ve put a kraken on payroll. Here’s how that conversation could go.</p>
-            <div class="wf-meta-actions">
-              <button type="button" class="btn-secondary btn-sm" id="replayBeatsBtn">Replay example</button>
-              <span class="wf-tiny-note">Illustrative conversation</span>
-            </div>
-          </div>
-
-          <div class="beat-rail" aria-label="Illustrative conversation">
-            <button type="button" class="beat-item is-active" data-beat="1" aria-current="step">
-              <span class="beat-kicker">Step 01 · Main job running (Weaver)</span>
-              <div class="beat-quote">“Build a lighthouse on a chunk of ocean. Tiny dock, warm windows, dusk.”</div>
-              <p class="beat-result">Weaver blocks out the rocks, tower, and jetty in Blender.</p>
-            </button>
-
-            <button type="button" class="beat-item beat-item--sky" data-beat="2" aria-current="false">
-              <span class="beat-kicker">Step 02 · Side question (Dart)</span>
-              <div class="beat-quote">“Why does the water look like a swimming pool?”</div>
-              <p class="beat-result">Dart suggests darker water near the rocks and broken lines of foam where waves hit the dock.</p>
-            </button>
-
-            <button type="button" class="beat-item" data-beat="3" aria-current="false">
-              <span class="beat-kicker">Step 03 · A minor revision</span>
-              <div class="beat-quote">“Give the sea monster a lantern. He works here.”</div>
-              <p class="beat-result">Keep the dock and cottage. Curl one tentacle around a lantern and let the other surface beside the boat.</p>
-            </button>
-          </div>
+    <section id="mid-task" data-chapter class="scene">
+      <div>
+        <h2>Change the brief mid-build</h2>
+        <div class="dialogue" role="group" aria-label="Example conversation">
+          <button type="button" data-beat="1" aria-current="step">“Build a lighthouse at dusk.”</button>
+          <p>Weaver starts on the rocks, tower and dock. Pick another message to see what happens next.</p>
+          <button type="button" data-beat="2" aria-current="false">“Why is the sea a swimming pool?”</button>
+          <p>Dart suggests darker water near the rocks and broken lines of foam. Weaver keeps building.</p>
+          <button type="button" data-beat="3" aria-current="false">“Give the sea monster a lantern.”</button>
+          <p>Weaver keeps the original dock and wraps one tentacle around a lantern. The kraken works here now.</p>
         </div>
+        <button class="read-link" id="replayBeatsBtn" type="button">Replay conversation ↻</button>
       </div>
+      <figure class="harbor">
+        <img src="assets/concept-harbor.webp" width="1536" height="1024" alt="Lighthouse at dusk with a kraken holding a lantern at the dock." />
+        <figcaption>AI concept art made outside Studio</figcaption>
+      </figure>
+      <a href="#eyes-on-3d" class="read-link next-step">Inspect the artwork →</a>
     </section>
-
-    <!-- BAND 2: CHECKS ITS OWN HOMEWORK (Frameless Inline Diff Stream) -->
-    <section id="self-check" class="section section--band-base" aria-labelledby="selfcheck-heading">
-      <div class="container">
-        <div class="wf-split wf-split--reverse reveal">
-          <!-- Left: Clean Frameless Inline Diff Stream (Zero Chat Bubbles) -->
-          <div class="diff-stage" aria-label="Surgical code fix example">
-            <div class="diff-head">
-              <span>lighthouse.gd</span>
-              <span class="diff-status">Example patch · Godot</span>
-            </div>
-            <div class="diff-lines">
-              <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>func _process(delta: float):</span></div>
-              <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>    beacon.rotate_y(0.02)</span></div>
-              <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>    beacon.rotate_y(TAU * delta / 6.0)</span></div>
-            </div>
-            <div class="diff-foot">
-              <span>30 FPS · 180 frames</span>
-              <span>144 FPS · 864 frames</span>
-              <strong>One turn in 6 seconds</strong>
-            </div>
-          </div>
-
-          <!-- Right: Plain-English Explanation -->
-          <div>
-            <span class="chapter-eyebrow">02 / Code checks</span>
-            <h2 id="selfcheck-heading" class="section-title">A lighthouse with a frame rate problem.</h2>
-            <p class="section-lead">The beacon spins faster on a faster PC. A classic case of “works on my machine” because my machine is slow.</p>
-
-            <div class="detective-steps">
-              <div class="detective-row">
-                <span class="detective-num">01</span>
-                <div>
-                  <strong>Reproduce it</strong>
-                  <p>Run the scene at 30 and 144 FPS. Time one full turn.</p>
-                </div>
-              </div>
-              <div class="detective-row">
-                <span class="detective-num">02</span>
-                <div>
-                  <strong>Read the update loop</strong>
-                  <p>The old code turns the beacon by 0.02 radians every frame. More frames, more spins.</p>
-                </div>
-              </div>
-              <div class="detective-row">
-                <span class="detective-num">03</span>
-                <div>
-                  <strong>Check both frame rates</strong>
-                  <p>Multiply by elapsed time instead. After six seconds the angles should add up to one full turn at either frame rate.</p>
-                  <a class="guide-link" href="specs.html#page-stage">Try the timing example →</a>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section id="eyes-on-3d" data-chapter class="scene">
+      <div>
+        <h2>Inspect the scene</h2>
+        <p>Pick a detail to inspect before building it in Blender.</p>
+        <div class="spring-tabs" role="tablist" aria-label="Inspect the concept artwork">
+          <span class="spring-pill" aria-hidden="true"></span>
+          <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Full scene</button>
+          <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Lantern</button>
+          <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Water</button>
+        </div>
+        <div class="review-note" aria-live="polite">
+          <h3 id="forgeNoteTitle">Can you read it at a glance?</h3>
+          <p id="forgeNoteBody">Shrink the island to the size of an inventory icon. Can you still pick out the lighthouse, roof and tentacle?</p>
         </div>
       </div>
+      <figure class="forge-object-stage" id="forgeObjectStage" data-lens="ground">
+        <div class="forge-frame">
+          <img src="assets/concept-harbor.webp" loading="lazy" width="1536" height="1024" alt="Lighthouse on a miniature island with a kraken holding a lantern beside the dock." />
+        </div>
+        <figcaption class="forge-object-caption">AI concept art made outside Studio</figcaption>
+      </figure>
+      <a href="#self-check" class="read-link next-step">Test the beacon →</a>
     </section>
-
-    <!-- BAND 3: CONCEPT INSPECTION -->
-    <section id="eyes-on-3d" class="section section--band-alt" aria-labelledby="eyes3d-heading">
-      <div class="container">
-        <div class="wf-split reveal">
-          <div>
-            <span class="chapter-eyebrow">03 / Art review</span>
-            <h2 id="eyes3d-heading" class="section-title">Inspect the artwork.</h2>
-            <p class="section-lead">Here’s the art direction for Kraken’s Landing. Pick a detail to see what I’d check before building the scene in Blender.</p>
-
-            <div class="spring-tabs" role="tablist" aria-label="Inspect the concept artwork" style="margin-top: 26px;">
-              <span class="spring-pill" aria-hidden="true"></span>
-              <button type="button" class="spring-tab is-active" role="tab" aria-selected="true" data-spring-tab data-forge-lens="ground">Full scene</button>
-              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="vision">Lantern</button>
-              <button type="button" class="spring-tab" role="tab" aria-selected="false" data-spring-tab data-forge-lens="export">Water</button>
-            </div>
-
-            <div class="forge-callout" aria-live="polite">
-              <span class="forge-callout-kicker" id="forgeNoteKicker">Silhouette</span>
-              <h3 class="forge-callout-title" id="forgeNoteTitle">Can you read it at a glance?</h3>
-              <p class="forge-callout-body" id="forgeNoteBody">Look for three big shapes first. The lighthouse, the roof, and the tentacle should still read when the whole island is the size of an inventory icon.</p>
-            </div>
+    <section id="self-check" data-chapter class="scene">
+      <div>
+        <h2>Fix the beacon</h2>
+        <p>The beacon spins faster on a faster PC. Try the fix that uses elapsed time instead of frame count.</p>
+        <div class="diff-stage" aria-label="Surgical code fix example">
+          <div class="diff-head">
+            <span>lighthouse.gd</span>
+            <span class="diff-status">Example patch · Godot</span>
           </div>
-
-          <figure class="forge-object-stage" id="forgeObjectStage" data-lens="ground">
-            <div class="forge-frame">
-              <img src="assets/concept-harbor.webp" loading="lazy" width="1536" height="1024" alt="Lighthouse on a miniature island with a kraken holding a lantern beside the dock." />
-            </div>
-            <figcaption class="forge-object-caption">AI concept art · Made independently of Chewii</figcaption>
-          </figure>
+          <div class="diff-lines">
+            <div class="diff-line"><span class="diff-ln">08</span><span> </span><span>func _process(delta: float):</span></div>
+            <div class="diff-line diff-line--del"><span class="diff-ln">09</span><span>-</span><span>    beacon.rotate_y(0.02)</span></div>
+            <div class="diff-line diff-line--add"><span class="diff-ln">09</span><span>+</span><span>    beacon.rotate_y(TAU * delta / 6.0)</span></div>
+          </div>
+        </div>
+        <a class="read-link" href="specs.html#godot">How Studio checks a Godot scene →</a>
+      </div>
+      <div class="beacon-demo" data-fixed="true">
+        <div class="example-top"><b>Lighthouse timing</b><span>Godot example</span></div>
+        <div class="dials">
+          <div><span class="radar" aria-hidden="true"></span><b>30 FPS</b><output>6.00 s</output></div>
+          <div><span class="radar" aria-hidden="true"></span><b>144 FPS</b><output>6.00 s</output></div>
+        </div>
+        <div class="example-bottom">
+          <div role="group" aria-label="Compare beacon code">
+            <button data-fixed="false" aria-pressed="false">Before</button>
+            <button data-fixed="true" aria-pressed="true">After fix</button>
+          </div>
+          <span role="status">One turn in six seconds at both frame rates.</span>
         </div>
       </div>
-    </section>
-
-    <!-- NEXT CHAPTER RAIL -->
-    <section class="next-chapter-band" aria-label="Next page">
-      <div class="container next-chapter-inner">
-        <a href="harness.html" class="next-chapter-link">
-          <span class="next-chapter-kicker">Up next · 02 / Studio</span>
-          <span class="next-chapter-title">
-            Explore Chewii Studio
-            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
-              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
-
-        <div class="next-chapter-side">
-          <a href="specs.html" class="inline-link-btn">
-            <span>Want the exact technical numbers? Nerd Specs</span>
-            <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+      <a href="harness.html" class="read-link next-step">Explore Studio tools →</a>
     </section>
   </main>
 
-  <footer class="footer" role="contentinfo">
+  <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-left">
-        <a href="index.html" class="footer-brand">
-          <img src="assets/chewii_app_256.png" alt="" width="26" height="26" />
-          <span>chewii.dev</span>
-        </a>
-        <p class="footer-creator">
-          I built Chewii to save time. So far, it’s cost me most of my evenings. You’re welcome.
-        </p>
-      </div>
+      <a href="index.html" class="footer-brand">
+        <img src="assets/chewii_app_256.png" alt="" width="26" height="26" />
+        <span>chewii.dev</span>
+      </a>
       <div class="footer-right">
-        <a href="index.html">Home</a>
-        <a href="harness.html">Studio</a>
-        <a href="spiders.html">Models</a>
-        <a href="specs.html">Nerd Specs</a>
-        <a href="signin.html">Early Access</a>
         <a href="mailto:support@chewii.dev">support@chewii.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="motion.js?v=20261219g"></script>
-  <script src="app.js?v=20261219e"></script>
+  <script src="motion.js?v=20261219i"></script>
+  <script src="app.js?v=20261219i"></script>
 </body>
 </html>

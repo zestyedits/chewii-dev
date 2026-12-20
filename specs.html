@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/chewii_app_256.png" />
 
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261219g" />
+  <link rel="stylesheet" href="styles.css?v=20261219i" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -27,9 +27,9 @@
       </a>
 
       <div class="island-links">
-        <a href="index.html#demo" class="island-link">Playground</a>
-        <a href="workflow.html" class="island-link">Workflow</a>
         <a href="harness.html" class="island-link">Studio</a>
+        <a href="workflow.html" class="island-link">Workflow</a>
+        <a href="index.html#demo" class="island-link">Playground</a>
         <a href="spiders.html" class="island-link">Models</a>
         <a href="specs.html" class="island-link is-current" aria-current="page">Nerd Specs</a>
       </div>
@@ -54,9 +54,9 @@
   <div class="mobile-menu" id="mobileMenu" inert aria-hidden="true">
     <div class="mobile-menu-inner">
       <a href="index.html" class="mobile-link">Home</a>
-      <a href="index.html#demo" class="mobile-link">Playground</a>
-      <a href="workflow.html" class="mobile-link">Workflow</a>
       <a href="harness.html" class="mobile-link">Studio</a>
+      <a href="workflow.html" class="mobile-link">Workflow</a>
+      <a href="index.html#demo" class="mobile-link">Playground</a>
       <a href="spiders.html" class="mobile-link">Models</a>
       <a href="specs.html" class="mobile-link is-current" aria-current="page">Nerd Specs</a>
       <a href="signin.html" class="btn-primary mobile-cta-btn">
@@ -70,129 +70,42 @@
     </div>
   </div>
 
-  <main id="main-content">
-    <section id="page-stage" class="page-hero" aria-labelledby="specs-heading">
-      <div class="container spec-intro">
-        <div class="page-hero-copy">
-          <span class="chapter-eyebrow">Studio preview</span>
-          <h1 id="specs-heading" class="page-hero-title">Nerd specs</h1>
-          <p class="page-hero-lead">We prioritize quality over raw token speed. A good fix should work at 30 FPS and 144 FPS. Try the lighthouse example to see what we check, then dig into how we cut the wait.</p>
-          <a class="inline-link-btn" href="#model-specs">Compare Dart and Weaver →</a>
-        </div>
-        <div class="beacon-demo" data-fixed="true">
-          <div class="example-top"><b>Lighthouse timing</b><span>Godot example</span></div>
-          <div class="dials">
-            <div><span class="radar" aria-hidden="true"></span><b>30 FPS</b><output>6.00 s</output></div>
-            <div><span class="radar" aria-hidden="true"></span><b>144 FPS</b><output>6.00 s</output></div>
-          </div>
-          <div class="example-bottom">
-            <div role="group" aria-label="Compare beacon code">
-              <button data-fixed="false" aria-pressed="false">Before</button>
-              <button data-fixed="true" aria-pressed="true">After fix</button>
-            </div>
-            <span role="status">One turn in six seconds at both frame rates.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <nav class="section-index" aria-label="On this page">
-        <div class="container">
-          <a href="#harness-eng"><span>01</span>Features</a>
-          <a href="#model-specs"><span>02</span>Models</a>
-          <a href="#speed"><span>03</span>Speed</a>
-          <a href="#file-manifest"><span>04</span>Files</a>
-          <a href="#page-stage" class="to-top" aria-label="Back to top">↑</a>
-        </div>
+  <main id="main-content" class="container reader reference" data-book>
+    <h1 id="page-stage">Nerd specs</h1>
+    <nav class="topics" aria-label="On this page">
+      <a data-topic href="#model-specs">Models</a>
+      <a data-topic href="#speed">Speed</a>
+      <a data-topic href="#harness-eng">Studio</a>
+      <a data-topic href="#file-manifest">Files & tools</a>
     </nav>
-
-    <section id="harness-eng" class="reference-section" aria-labelledby="eng-heading">
-      <div class="container feature-guide">
-        <div class="guide-intro">
-          <span class="chapter-eyebrow">01 / Inside Studio</span>
-          <h2 class="section-title" id="eng-heading">How Studio works</h2>
-          <p class="section-lead">Follow an edit from the first draft to the moment you say “actually, undo just that one bit.”</p>
-          <a class="inline-link-btn" href="workflow.html#self-check">See the beacon fix in code →</a>
-          <button type="button" class="all-notes" hidden>Expand all details</button>
-        </div>
-        <div class="feature-notes">
-          <details id="teams">
-            <summary><strong>Background teams</strong><span>One local model, up to four workers and one reply.</span></summary>
-            <p>Choose Automatic teams or request a Background team for a text task. Workers share a local model in LM Studio and keep separate conversations. A coordinator combines their findings. You can steer the job while it runs.</p>
-            <p>For code, the team stages compatible edits together. You can inspect the file diffs in Review changes, then apply or discard the batch. Project permissions still apply. Team drafts stay on this PC. Approving a draft flags it for review without training the model.</p>
-          </details>
-          <details id="checks">
-            <summary><strong>Project tests</strong><span>Run supported tests on a disposable copy of the project.</span></summary>
-            <p>Studio maps imports and reads the relevant lines before proposing a patch. It can target exact text or use line hashes to catch stale edits. It checks that the source still matches, then stages the combined edits in a temporary workspace. Parallel reads and selective asset copying keep the setup work down.</p>
-            <p>On Windows, isolated runners can check supported Python, Node and headless Godot tests. Studio reports failed, skipped and missing tests separately. An empty run earns precisely zero victory laps. Compiler checks, including strict Luau analysis, depend on the tools installed.</p>
-          </details>
-          <details id="history">
-            <summary><strong>Selective undo &amp; recovery</strong><span>Reverse one change while keeping later edits where possible.</span></summary>
-            <p>Ask “What edits can I undo?” Pick a change and review the proposed reversal before confirming. Studio checks overlapping edits against the original version. If it can’t separate them reliably, it stops for review.</p>
-            <p>Code undo and redo run through isolated checks. A failed check can trigger a local repair proposal and another test. Shadow Git keeps local snapshots separate from the project’s Git log.</p>
-          </details>
-          <details id="godot">
-            <summary><strong>Godot scene review</strong><span>Compare previews and trace broken texture references.</span></summary>
-            <p>Studio can rehearse a GDScript edit in memory. Its review separates what changed in the source, which material the scene uses and what actually changed on screen. A different pixel doesn’t prove the chair looks better.</p>
-            <p>For supported texture ID mismatches, Studio tries the repair in a test copy. It checks the scene against the import cache and backs up affected data before applying an approved repair.</p>
-          </details>
-          <details id="forge">
-            <summary><strong>Blender geometry &amp; vision</strong><span>Check joins, grounding and four views before export.</span></summary>
-            <p>Forge checks generated Python before running headless Blender. It inspects normals, floating parts and contact between surfaces. For a spoked wheel, that means checking where the spokes meet the rim as well as the hub.</p>
-            <p>The review uses four 768 × 768 views, screens for blank frames and can propose repairs. Inspect lit, clay and wireframe turntables, then keep the editable .blend or export a GLB with packed material maps.</p>
-          </details>
-          <details id="steering">
-            <summary><strong>Routing &amp; interruptions</strong><span>Change a brief, reorder jobs or ask Dart a side question.</span></summary>
-            <p>Studio routes requests by task. With both models available, Dart can answer while Weaver works. A status question can read the running job’s progress directly. Adjust a material without asking for the whole mesh again.</p>
-            <p>The local runtime can wake a model when needed and release idle GPU memory after you leave. It defers unloading while work is still running.</p>
-          </details>
-          <details id="memory">
-            <summary><strong>Memory, taste &amp; chat history</strong><span>Recall earlier decisions and keep project lessons in their own project.</span></summary>
-            <p>Studio can look up saved chats locally and follow the active conversation branch. Paired mobile and desktop chat lists reconcile changes, including deletions. Project check results inform work on that project.</p>
-            <p>Vote on props, materials, UI and lighting in Taste Arena. The preference carries across chats. You can undo a vote when your brief stops being “more neon, somehow.”</p>
-          </details>
-          <details id="privacy">
-            <summary><strong>Permissions &amp; web research</strong><span>Choose a workspace and decide when to go online.</span></summary>
-            <p>Local tasks use your machine. Workspace permissions limit edits to the project you choose. Optional web research uses a network connection to find and read public pages, with citations so you can check the source.</p>
-            <p>Studio filters retrieved text, redacts detected API keys and tells you when a lookup fails. If you’re offline, stick to local files, saved chats and installed tools.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="model-specs" class="reference-section" aria-labelledby="arch-heading">
+    <section id="model-specs" class="reference-section" data-chapter aria-labelledby="arch-heading">
       <div class="container">
-        <span class="chapter-eyebrow">02 / Local models</span>
-        <h2 id="arch-heading" class="section-title">Dart or Weaver?</h2>
-        <p class="section-lead">These are the builds we’re testing in Studio. Choose Dart for a smaller footprint or Weaver for bigger jobs. <a href="spiders.html">Check your setup →</a></p>
+        <h2 id="arch-heading" class="sr-only">Preview model comparison</h2>
         <table class="compare-builds">
           <caption class="sr-only">Current pre-release builds. File sizes use decimal GB.</caption>
           <thead><tr><th scope="col">Preview builds</th>
-            <th scope="col"><img src="assets/spider_dart_portrait.png" loading="lazy" alt="">Dart 2.8</th>
-            <th scope="col"><img src="assets/spider_weaver_portrait.png" loading="lazy" alt="">Weaver 3.9</th>
-          </tr></thead>
+              <th scope="col"><img src="assets/spider_dart_portrait.png" loading="lazy" alt="">Dart 2.8</th>
+              <th scope="col"><img src="assets/spider_weaver_portrait.png" loading="lazy" alt="">Weaver 3.9</th>
+            </tr></thead>
           <tbody>
             <tr><th scope="row">Best for</th><td>Quick edits, screenshots, side questions</td><td>Multi-file changes, Blender scenes, visual review</td></tr>
+            <tr><th scope="row">Memory planning</th><td>Start around 12–16 GB of VRAM or 16 GB of unified memory.</td><td>Weights alone take 33.6 GiB. On a 24 GB GPU, split the load with system RAM or another GPU.</td></tr>
+            <tr><th scope="row">Disk space with vision</th><td>10.45 GB</td><td>36.98 GB</td></tr>
             <tr><th scope="row">Architecture</th><td>9B dense · 32 blocks</td><td>Mixture of experts · 41 blocks<br>8 of 256 experts per token</td></tr>
             <tr><th scope="row">GGUF weights</th><td>Q8_0 · 9.53 GB</td><td>Q4_K_M · 36.08 GB</td></tr>
             <tr><th scope="row">Vision projector</th><td>BF16 · 0.92 GB</td><td>BF16 · 0.90 GB</td></tr>
-            <tr><th scope="row">Disk space with vision</th><td>10.45 GB</td><td>36.98 GB</td></tr>
-            <tr><th scope="row">Memory planning</th><td>Start around 12–16 GB of VRAM or 16 GB of unified memory.</td><td>Weights alone take 33.6 GiB. On a 24 GB GPU, split the load with system RAM or another GPU.</td></tr>
-            <tr><th scope="row">Background teams</th><td>Up to 4 local workers</td><td>Up to 4 local workers</td></tr>
           </tbody>
         </table>
-        <p class="build-note">Leave room for context, vision and the app you’re building in. File size alone won’t tell you what fits in memory. Running both models adds to the total.</p>
+        <p class="build-note">Leave room for context, vision and your project. Both models support up to four local workers. <a class="read-link" href="spiders.html">Check your setup →</a></p>
       </div>
     </section>
-
-    <section id="speed" class="reference-section" aria-labelledby="speedTitle">
+    <section id="speed" class="reference-section" data-chapter aria-labelledby="speedTitle">
       <div class="container">
         <div class="throughput">
           <div>
-            <span class="chapter-eyebrow">03 / Performance</span>
-            <h2 class="section-title" id="speedTitle">Token speeds</h2>
-            <p>We keep a model warm for side questions, read project files in parallel and reuse loaded assets where we can. That cuts waiting time without skipping the checks.</p>
-            <p>The <strong>Dart 2.7 and Weaver 3.8</strong> averages measure how quickly each model generates output. Model loading, reading your prompt, tests and rendering take additional time.</p>
+            <h2 class="section-title" id="speedTitle">Generation speed</h2>
+            <p>Quality comes first. Studio reads files in parallel and keeps a model warm so it can answer sooner without skipping checks.</p>
+            <p>These figures cover text generation on earlier builds. Loading, prompt processing, tests and renders take extra time.</p>
           </div>
           <div>
             <div class="rates">
@@ -213,14 +126,12 @@
         </details>
       </div>
     </section>
-
-    <section id="file-manifest" class="reference-section" aria-labelledby="manifest-heading">
+    <section id="file-manifest" class="reference-section" data-chapter aria-labelledby="manifest-heading">
       <div class="container">
         <div class="page-hero-grid">
           <div>
-            <span class="chapter-eyebrow">04 / Files &amp; tools</span>
-            <h2 id="manifest-heading" class="section-title">What goes on disk</h2>
-            <p class="section-lead">Pair each GGUF with its matching vision file. These are preview filenames and sizes. Public downloads and checksums are still pending.</p>
+            <h2 id="manifest-heading" class="section-title">Preview files</h2>
+            <p class="section-lead">Pair each model with its vision file. Downloads and checksums are pending.</p>
           </div>
           <button type="button" class="btn-secondary btn-sm" id="copySpecsManifestBtn">Copy file list</button>
         </div>
@@ -252,68 +163,80 @@
           </div>
         </div>
         <div class="engine-strip">
-            <span class="engine-strip-label">Companion tools</span>
-            <div class="engine-strip-links">
-              <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
-                Blender 5.2 <span class="engine-tag">Headless Forge ↗</span>
-              </a>
-              <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.8 ↗</a>
-              <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal Engine ↗</a>
-              <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity ↗</a>
-              <a href="https://create.roblox.com/" target="_blank" rel="noopener noreferrer" class="engine-link">Roblox Studio ↗</a>
-            </div>
+          <span class="engine-strip-label">Companion tools</span>
+          <div class="engine-strip-links">
+            <a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link engine-link--req">
+              Blender 5.2 / 5.3 <span class="engine-tag">Headless Forge ↗</span>
+            </a>
+            <a href="https://godotengine.org/download/" target="_blank" rel="noopener noreferrer" class="engine-link">Godot 4.8 ↗</a>
+            <a href="https://www.unrealengine.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unreal 5.9 ↗</a>
+            <a href="https://unity.com/download" target="_blank" rel="noopener noreferrer" class="engine-link">Unity 6.7 LTS ↗</a>
+            <a href="https://create.roblox.com/" target="_blank" rel="noopener noreferrer" class="engine-link">Roblox Studio ↗</a>
           </div>
+        </div>
       </div>
     </section>
-
-    <!-- NEXT CHAPTER RAIL -->
-    <section class="next-chapter-band" aria-label="Reserve early access">
-      <div class="container next-chapter-inner">
-        <a href="signin.html" class="next-chapter-link">
-          <span class="next-chapter-kicker">Ready when you are · $0 forever</span>
-          <span class="next-chapter-title">
-            Join the free waitlist
-            <svg class="ico" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:22px;height:22px;">
-              <path d="M3.5 8H12.5M12.5 8L8.75 4.25M12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
-
-        <div class="next-chapter-side">
-          <a href="index.html" class="inline-link-btn">
-            <span>Back to Home</span>
-            <svg class="ico-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M12.5 8H3.5M3.5 8L7.25 4.25M3.5 8L7.25 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
+    <section id="harness-eng" class="reference-section" data-chapter aria-label="Studio technical notes">
+      <button type="button" class="all-notes" hidden>Expand all details</button>
+      <div class="feature-notes">
+        <details id="teams">
+          <summary><strong>Background teams</strong><span>One local model, up to four workers and one reply.</span></summary>
+          <p>Choose Automatic teams or request a Background team for a text task. Workers share a local model in LM Studio and keep separate conversations. A coordinator combines their findings. You can steer the job while it runs.</p>
+          <p>For code, the team stages compatible edits together. You can inspect the file diffs in Review changes, then apply or discard the batch. Project permissions still apply. Team drafts stay on this PC. Approving a draft flags it for review without training the model.</p>
+        </details>
+        <details id="checks">
+          <summary><strong>Project tests</strong><span>Run supported tests on a disposable copy of the project.</span></summary>
+          <p>Studio maps imports and reads the relevant lines before proposing a patch. It can target exact text or use line hashes to catch stale edits. It checks that the source still matches, then stages the combined edits in a temporary workspace. Parallel reads and selective asset copying keep the setup work down.</p>
+          <p>On Windows, isolated runners can check supported Python, Node and headless Godot tests. Studio reports failed, skipped and missing tests separately. An empty run earns precisely zero victory laps. Compiler checks, including strict Luau analysis, depend on the tools installed.</p>
+          <a class="read-link" href="workflow.html#self-check">Try the beacon timing example →</a>
+        </details>
+        <details id="history">
+          <summary><strong>Selective undo &amp; recovery</strong><span>Reverse one change while keeping later edits where possible.</span></summary>
+          <p>Ask “What edits can I undo?” Pick a change and review the proposed reversal before confirming. Studio checks overlapping edits against the original version. If it can’t separate them reliably, it stops for review.</p>
+          <p>Code undo and redo run through isolated checks. A failed check can trigger a local repair proposal and another test. Shadow Git keeps local snapshots separate from the project’s Git log.</p>
+        </details>
+        <details id="godot">
+          <summary><strong>Godot scene review</strong><span>Compare previews and trace broken texture references.</span></summary>
+          <p>Studio can rehearse a GDScript edit in memory. Its review separates what changed in the source, which material the scene uses and what actually changed on screen. A different pixel doesn’t prove the chair looks better.</p>
+          <p>For supported texture ID mismatches, Studio tries the repair in a test copy. It checks the scene against the import cache and backs up affected data before applying an approved repair.</p>
+        </details>
+        <details id="forge">
+          <summary><strong>Blender geometry &amp; vision</strong><span>Check joins, grounding and four views before export.</span></summary>
+          <p>Forge checks generated Python before running headless Blender. It inspects normals, floating parts and contact between surfaces. For a spoked wheel, that means checking where the spokes meet the rim as well as the hub.</p>
+          <p>The review uses four 768 × 768 views, screens for blank frames and can propose repairs. Inspect lit, clay and wireframe turntables, then keep the editable .blend or export a GLB with packed material maps.</p>
+        </details>
+        <details id="steering">
+          <summary><strong>Routing &amp; interruptions</strong><span>Change a brief, reorder jobs or ask Dart a side question.</span></summary>
+          <p>Studio routes requests by task. With both models available, Dart can answer while Weaver works. A status question can read the running job’s progress directly. Adjust a material without asking for the whole mesh again.</p>
+          <p>The local runtime can wake a model when needed and release idle GPU memory after you leave. It defers unloading while work is still running.</p>
+        </details>
+        <details id="memory">
+          <summary><strong>Memory, taste &amp; chat history</strong><span>Recall earlier decisions and keep project lessons in their own project.</span></summary>
+          <p>Studio can look up saved chats locally and follow the active conversation branch. Paired mobile and desktop chat lists reconcile changes, including deletions. Project check results inform work on that project.</p>
+          <p>Vote on props, materials, UI and lighting in Taste Arena. The preference carries across chats. You can undo a vote when your brief stops being “more neon, somehow.”</p>
+        </details>
+        <details id="privacy">
+          <summary><strong>Permissions &amp; web research</strong><span>Choose a workspace and decide when to go online.</span></summary>
+          <p>Local tasks use your machine. Workspace permissions limit edits to the project you choose. Optional web research uses a network connection to find and read public pages, with citations so you can check the source.</p>
+          <p>Studio filters retrieved text, redacts detected API keys and tells you when a lookup fails. If you’re offline, stick to local files, saved chats and installed tools.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer class="footer" role="contentinfo">
+  <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-left">
-        <a href="index.html" class="footer-brand">
-          <img src="assets/chewii_app_256.png" alt="" width="26" height="26" />
-          <span>chewii.dev</span>
-        </a>
-        <p class="footer-creator">
-          I built Chewii to save time. So far, it’s cost me most of my evenings. You’re welcome.
-        </p>
-      </div>
+      <a href="index.html" class="footer-brand">
+        <img src="assets/chewii_app_256.png" alt="" width="26" height="26" />
+        <span>chewii.dev</span>
+      </a>
       <div class="footer-right">
-        <a href="index.html">Home</a>
-        <a href="workflow.html">Workflow</a>
-        <a href="harness.html">Studio</a>
-        <a href="spiders.html">Models</a>
-        <a href="signin.html">Early Access</a>
         <a href="mailto:support@chewii.dev">support@chewii.dev</a>
       </div>
     </div>
   </footer>
 
-  <script src="motion.js?v=20261219g"></script>
-  <script src="app.js?v=20261219e"></script>
+  <script src="motion.js?v=20261219i"></script>
+  <script src="app.js?v=20261219i"></script>
 </body>
 </html>
